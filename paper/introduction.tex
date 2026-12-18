@@ -1,0 +1,244 @@
+\section{The storage question}\label{intro}
+
+A magnet can remember a choice of orientation long after individual spins have flipped. Could a three-dimensional material do the same for an unknown quantum state? A record of spin along one axis loses the relative phase between the two orientations. A quantum memory has to preserve that phase too, even when the spin is entangled with a distant one.
+
+There are two ways to invest more resources in a memory. Build a larger sample, or prepare a state far from equilibrium. Even together these investments cannot buy unbounded time in a plane of periodic commuting Pauli checks under the scalar bath defined in Section~\ref{scope}. A classical bit in the same setting can last exponentially long (Corollary~\ref{magnet}). A laboratory test of longevity along one axis can therefore miss the loss of a qubit entirely.
+
+For such pools the dividing dimension for superpolynomial time is four. Below it we bound time by a constant plus a multiple of the excess free energy left by the write. For cubic samples in three dimensions under the scalar bath, Theorem~\ref{h} reduces the volume bound to $O(L^2/\log(2+L))$. Thus even a writer using all $L^3$ sites cannot gain a storage time proportional to the area of one face. Stengele, Caha, Capel and Warzel \cite[Section~1]{sccw} recall the conjectured absence of self-correcting quantum memories among three-dimensional translation-invariant Pauli stabilizer Hamiltonians with local topological order. We allow arbitrary local relations and impose no topological-order hypothesis.
+
+In four dimensions there is a second question for a designer. Given a list of local penalties, can a computation certify whether a large enough cold sample will work? For periodic qubit penalties under the scalar bath, the low-temperature question is decidable given joint satisfiability on all large tori. Allowing frustration makes it undecidable. Each four-dimensional list in the reduction shares its hardware and label span with a jointly satisfiable list. Table~\ref{tab:scope} separates the time, capacity and decision questions.
+
+\subsection{The experiment and the Pauli model}
+
+In the Pauli model there are $N=L^d$ cells on $(\Z/L\Z)^d$. Each holds the same finite list of cyclic qudits. On a factor of order $m$ the shift and clock take $|j\rangle$ to $|j+1\bmod m\rangle$ and $e^{2\pi i j/m}|j\rangle$, respectively. Their products, up to phase, label the Paulis. This describes the Weyl systems of all finite abelian groups by cyclic decomposition.
+
+Choose finitely many finite Pauli patterns on $\Z^d$. The \emph{pool} consists of all their translates, which must commute pairwise, including between different types at different displacements. Reduce these patterns periodically. Any scalar phases introduced on a very small torus can be absorbed in the functions below. Write
+\[
+ H=V H_0 V^\dagger,\qquad H_0=\sum_a h_a,\qquad
+ \gamma=\frac{e^{-\beta H}}{\tr e^{-\beta H}},\qquad 0\le\beta<\infty .
+\]
+Each $h_a$ is a Hermitian function of the outcomes of a local list of pool checks. Ranges, norms, list lengths and incidence per cell are uniformly bounded. Check outcomes can be roots of unity. The functions, couplings and omissions may depend on position and size. Conjugation by $V$ sends the algebra on each region into the algebra on its fixed-radius enlargement. A bounded-depth local circuit is one example. Thus it is the list of compatible checks that must repeat. The energy need not have any translation symmetry.
+
+For a register of dimension $K$, prepare
+$|\Phi_K\rangle=K^{-1/2}\sum_j |j\rangle|j\rangle$.
+Apply any channel from the first register to the material $A$, leaving the reference $R$ alone. Denote the joint state after writing by $\rho_0$, and after time $t$ by $\rho_t$. The material evolves under the fixed generator in Section~\ref{bath}. The reader gets just the material once and may apply any channel $\mathcal D$ back to the register. We use the overlap
+\[
+ F_K(t)=\langle\Phi_K|(\mathcal D\otimes\id_R)(\rho_t)|\Phi_K\rangle,
+ \qquad \tau=\gamma\otimes I_R/K .
+\]
+All bounds allow optimization over the reader. For $K=2$ write $F=F_2$. Measuring the input in a fixed basis and perfectly storing the result would give $F=1/2$. A separable output can do no better.
+
+\subsection{Three consequences for periodic Pauli checks}
+
+Use natural logarithms for entropy, $S(\rho)=-\tr\rho\log\rho$ and $\D{\rho}{\sigma}=\tr\rho(\log\rho-\log\sigma)$. Write $z_+=\max(z,0)$. All constants may depend on the fixed pool, local bounds, dimension, spread, temperature and bath floor. They are uniform in size, allowed coefficients, encoding and recovery.
+
+Recovering a qubit above the classical threshold requires a minimum loss of joint relative entropy.
+
+\begin{mainthm}[Lifetime of a qubit]\label{a}
+Let $d\le3$. Use a complete local Davies bath with a size-independent positive rate floor on every active frequency, \emph{including zero}, as in \eqref{generator}. On every cubic torus, for some $c>0$ and all $t\ge0$,
+\begin{equation}\label{loss}
+ c\,t\,(F(t)-1/2)_+^2
+ \le \D{\rho_0}{\tau}-\D{\rho_t}{\tau}.
+\end{equation}
+In particular, if $F(t)\ge1/2+\delta$ with $0<\delta<1/2$, then
+\begin{equation}\label{lifetime}
+ t\le C_\beta\delta^{-2}\bigl[\D{\rho_{A,0}}{\gamma}+2\log 2\bigr]
+ \le C'_\beta\delta^{-2}L^d .
+\end{equation}
+For $\rho_{A,0}=\gamma$ the bound is independent of $L$.
+\end{mainthm}
+
+At $\beta>0$ the relative entropy in \eqref{lifetime} is $\beta$ times the excess free energy, since $\D{\rho}{\gamma}=\beta\tr H(\rho-\gamma)-S(\rho)+S(\gamma)$. We call the first inequality in \eqref{lifetime} the \emph{free-energy law}. The constants in \eqref{lifetime} give no practical estimate at low temperature. Section~\ref{cost} gives their dependence on $\beta$ and on the floor separately. The statement concerns a fixed temperature as $L$ grows.
+
+To count stored qubits we test the whole entangled register in one experiment.
+
+\begin{mainthm}[Dimension threshold and capacity]\label{b}
+For each fixed template in dimension $d\ge4$ under the same bath hypothesis, $t/L^d\to\infty$ and $F_K(t)\ge f_*>0$ imply
+\[
+ \log_2 K\le C L^{d-4}+O_{f_*}(1).
+\]
+In every such dimension a fixed translation-invariant model with the scalar bath of Section~\ref{scope} at sufficiently low fixed positive temperature stores $\Theta(L^{d-4})$ qubits with $F_K(t)\to1$ up to time $\exp(c' L)$, $c'>0$, with a Gibbs material marginal.
+\end{mainthm}
+
+The upper constant belongs to the template. Replicating a fixed device in each cell multiplies the achievable coefficient. In dimension four the bound permits a fixed number of qubits, in five a number proportional to the side.
+
+For the third conclusion let the encoder depend on a classical message $m$ drawn with probability $p_m$. Write $\rho_A^m(t)$ for the resulting material marginal, $\bar\rho_A(t)$ for its mean and $\chi_t=S(\bar\rho_A(t))-\sum_m p_m S(\rho_A^m(t))$ for the Holevo information. Even the final qubit decoder may depend on $m$.
+
+\begin{mainthm}[Evidence and storage time]\label{c}
+Under Theorem~\ref{a} in the same device for all messages,
+\begin{equation}\label{budget}
+ \chi_t+\D{\bar\rho_A(t)}{\gamma}
+ +c\,t\sum_m p_m(F_m(t)-1/2)_+^2
+ \le \sum_m p_m\D{\rho_A^m(0)}{\gamma}+2\log2 .
+\end{equation}
+Suppose \emph{each} post-encoding marginal $\rho_A^m(0)$ is the restriction to the cube of an equilibrium state of one finite-range spin interaction at the same $0<\beta<\infty$. For internal Hamiltonian $H_A$, crossing interaction $W_A$ and device Hamiltonian $H_A+\Delta$, the right side is at most
+\begin{equation}\label{surface}
+ \beta\osc(W_A)+\beta\osc(\Delta)+2\log2 ,
+\end{equation}
+of order at most $L^{d-1}$ for bounded interactions and ordinary periodic closure. Here $\osc$ is spectral maximum minus minimum.
+\end{mainthm}
+
+An equilibrium average alone can hide an extensive classical message (Example~\ref{mean}). The boundary term comes from the static law for evidence \cite[Corollary~1.1 and Section~6]{boundary}. The time term uses the dynamical obstruction in Theorem~\ref{a}.
+
+\subsection{Gauge models and the boundary of the law}\label{classes}
+
+Let $G$ be a fixed finite group. Put $\mathbb C[G]$ on each oriented edge of a finite graph of bounded degree. A vertex may carry a matter label from a set of bounded size on which $G$ acts by permutations. The vertex transformations $U_v(a_v)$ act together by
+\begin{equation}\label{action}
+ u_{vw}\longmapsto a_v u_{vw} a_w^{-1},\qquad s_v\longmapsto a_v s_v .
+\end{equation}
+The $u_{vw}$ and $s_v$ label a basis of the full material. Use two kinds of observables.
+\begin{itemize}
+\item The \emph{electric} observables are the central projections onto irreducible representation types of each $U_v$. For an irreducible character $\chi$ these are $\frac{\chi(1)}{|G|}\sum_{h\in G}\overline{\chi(h)}U_v(h)$.
+\item The \emph{diagonal} observables are functions of the basis labels invariant under every transformation \eqref{action}. Examples are class functions of products around short loops and invariant interactions involving matter.
+\end{itemize}
+The vertex actions at different vertices commute, and the diagonal observables commute with all of them. Thus all the listed observables commute. Use Hermitian functions of bounded local lists as energy terms, with uniformly bounded norms, ranges and incidence. The incidence bound counts the sites and vertex centers used in the lists. Terms, including their omissions, may vary with position and size. In Kitaev's quantum double \cite[Section~4]{kitaev} the energy favors the trivial representation at each vertex and identity transport around each face.
+
+Use the same Bell test and the complete bath \eqref{generator} on the physical sites of each model.
+\begin{mainthm}[Finite-group gauge models]\label{d}
+For the gauge model just defined, \eqref{loss} and the free-energy law hold on every finite graph, with constants uniform for fixed $G$, local bounds, temperature and rate floor. The volume bound is $C'_\beta\delta^{-2}$ times the number of sites. There is no restriction on spatial dimension or translation symmetry.
+\end{mainthm}
+
+Now take separate gauge and Pauli factors. A joint interaction may, for example, multiply a plaquette energy by a function of a nearby Pauli check. Keep the physical support, range, incidence, list lengths and norms uniformly bounded. The lists on each side must obey that side's locality bounds. In particular the Pauli lists have bounded diameter in the torus metric.
+
+\begin{mainthm}[Coupling to periodic Pauli checks]\label{e}
+Allow arbitrary such joint local functions of the observables in Theorem~\ref{d} and one periodic commuting Pauli pool in $d\le3$. For every joint gauge eigenvalue, the conditional Pauli terms must use the \emph{same} pool with uniform local bounds. Their coefficients may vary spatially. Then \eqref{loss} and the free-energy law hold uniformly in both system sizes and in the joint functions.
+\end{mainthm}
+
+The proof needs one Pauli averaging map and one comparison constant for all conditional energies. We prove it in Corollary~\ref{slices}. Section~\ref{coupling} also allows bounded-spread changes of basis and classical controls with a uniform description in every assignment.
+
+\paragraph{Where the law fails.}
+In the tuned hierarchical construction of Douglas and Mghirbi \cite[Theorem~A]{control} one translation-invariant three-dimensional commuting interaction at $\beta=1$ stores from an exact Gibbs marginal on every sufficiently large side for time $\exp(cL^\eta)$ with vanishing error under complete contact. At $\delta=1/4$, \eqref{lifetime} would instead give $32 C_\beta\log 2$. The classical letters in that construction select checks that need not constitute a single commuting pool.
+
+\subsection{Every preparation in the plane}\label{scope}
+
+Call the bath \emph{scalar} if it consists of the independent onsite Davies--Metropolis terms of \eqref{generator}, including frequency zero, with fixed positive scalar strength on each site type and optionally the Hamiltonian evolution generated by $H$. Equivalently one can sum the frequency pieces of the complete normalized onsite Weyl basis. The unitary part commutes with the dissipator by covariance and can be absorbed into the reader. In Theorems~\ref{twelve} and~\ref{h}, $V$ is a bounded-spread Clifford, optionally followed by unitaries on the individual bath sites. The energy terms may have either sign, with arbitrary values and omissions subject to the fixed local bounds. The proof gives no numerical lifetime constant. It depends on the pool, those bounds (including the norm bound $J$), spread, $\beta$, rates and margin.
+
+We retain the archive designation Theorem~12 for the planar bound. Its proof is in Section~\ref{planeproof}.
+
+\begin{plane}[Two-dimensional lifetime]\label{twelve}
+On the square torus under the scalar bath, at fixed $0<\beta<\infty$ and $0<\delta<1/2$, every write and reader with $F(t)\ge1/2+\delta$ satisfy $t\le C$. This holds also for any fixed polynomial bound on the number of independent layers with the same pool and uniform local and rate bounds, with joint writing and reading, for mixed cyclic orders and with the changes of basis just specified.
+\end{plane}
+
+The proof constructs two approximate outputs of the same time evolution on one input. Iteration would distribute an entangled state to many recipients if the qubit survived. The difficulty is to make the approximation uniform over inputs. A rare preparation might start in a region to which equilibrium assigns exponentially little weight.
+
+\begin{cor}[Chains and the lower-dimensional test]\label{chain}
+Theorem~\ref{twelve} holds in dimension one on periodic chains. In $d\le3$ the superpolynomial storage test for periodic pools under \eqref{generator} always returns no, for either write convention. At fixed whole-register overlap $f>1/2$ the number of qubits stored for such times is zero.
+\end{cor}
+\begin{proof}
+Run independent copies of a chain on the rows of a square. They use a single two-dimensional pool with no vertical checks. Prepare the other rows independently and discard them on reading. Any success on the chain gives the same success on the square. For polynomially many chains use one such square per chain. For the last claims use Proposition~\ref{recovery} with $r_L=1$ and $K\ge2$, giving $F_K\le 1/2+O(\sqrt{L^d/t})$.
+\end{proof}
+
+\subsection{Deciding storage from a list}\label{tests}
+
+Here the energy is periodic too. Give a finite list of Pauli patterns whose translates all commute and sum all translates of positive rational multiples of $I-\Pi_1(P)$, where $\Pi_1$ projects onto outcome one. We use the scalar bath in the original physical coordinates. Fix a rational $1/2<f_*<1$. A \emph{thermal} write sends the maximally mixed input to $\gamma$ exactly. In the unrestricted test any writing channel is eligible. In either test we ask for a write and a single reader per size with $F\ge f_*$ throughout the interval from zero to $L^j$, for every integer $j>0$, on all sufficiently large sides or on infinitely many sides. The quantifier over sides follows $j$. The low-temperature test requires this for every sufficiently large fixed finite $\beta$. The fixed-temperature test specifies a positive rational $\beta$.
+
+We call the matrix size $r_L=\sqrt{|\cB/\cB_0|}$ in \eqref{twirl} the \emph{index}. It measures the quantum information left by the Pauli average of Section~\ref{bath}. Its calculation in Section~\ref{algebra} uses only labels, forgetting scalar phases.
+
+\begin{mainthm}[Jointly satisfiable penalties]\label{f}
+In dimension four assume a common outcome one on all large tori. At sufficiently low fixed temperature, every large side with $r_L>1$ admits a write and reader achieving exponential storage. If $r_L$ is even the write can be thermal. On sides with $r_L=1$ all writes have at most volume time. The index $r_L$ has a computable period. Hence both low-temperature tests are decidable for arbitrary writes, and for thermal writes on 2-primary sites.
+\end{mainthm}
+
+Here 2-primary means that every cyclic order is a power of two. The per-side estimates in Theorem~\ref{goodpaths} separate exponential time from volume time. This does not decide storage at a prescribed $\beta$. Off the promise the same computation returns the tests for $r_L>1$. These can give the wrong storage answer (Corollary~\ref{equalspan}).
+
+\begin{mainthm}[Allowing frustration]\label{g}
+For each $d\ge4$ both size tests are undecidable for positive penalties allowing relations with phase $-I$, with either write convention, at low temperature or at each prescribed positive rational $\beta$. For each test there is a recognizable family of qubit lists on which it is co-halting-complete. Only one displacement varies within the family. The alphabet, pattern count, strengths and arities are fixed.
+\end{mainthm}
+
+In four dimensions the hard family admits jointly satisfiable generators of the same label spans on the same hardware. At low temperature the two generating lists can give opposite storage answers. A product of commuting observables can be $-I$ even when none has an explicit minus sign. This permits a thermal bias controlled by the existence of a finite computation. On the other side of the distinction, a common ground sector gives a direct probability bound on defects.
+
+\paragraph{The remaining three-dimensional question.}
+Let $D_{\rm in}=\D{\rho_0}{\gamma\otimes I_R/2}$ and write
+\[
+         b_L(D)=1+\log(1+D)+D/(L\log(2+L)).
+\]
+Theorem~\ref{h} gives $O(b_L(D_{\rm in}))$ for the scalar bath. Indeed $D_{\rm in}=\D{\rho_{A,0}}{\gamma}+I(A:R)$, where the mutual information is at most $2\log2$. Thus bounded material excess gives constant time and the volume bound $D_{\rm in}\le C L^3$ gives the stated area divided by a logarithm. Whether every write has bounded lifetime remains open.
+
+\begin{table}[tb]
+\centering\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}l@{\hspace{1em}}>{\raggedright\arraybackslash}p{.155\linewidth}>{\raggedright\arraybackslash}p{.237\linewidth}>{\raggedright\arraybackslash}p{.148\linewidth}>{\raggedright\arraybackslash}p{.29\linewidth}@{}}
+\toprule
+$d$ & Thermal write & Unrestricted write & Qubits & Decision from penalties\\
+\midrule
+1 & $O(1)$ (A) & $O(L)$ (A)\newline $O(1)$ (S, \ref{chain}) & 0 (\ref{chain}) & Always no (\ref{chain})\\[3pt]
+2 & $O(1)$ (A) & $O(L^2)$ (A)\newline $O(1)$ (S, \ref{twelve}) & 0 (\ref{chain}) & Always no (\ref{chain})\\[3pt]
+3 & $O(1)$ (A) & $O(L^3)$ (A)\newline $O(b_L(D_{\rm in}))$ (S, H)\newline $O(1)$? Open (S) & 0 (\ref{chain}) & Always no (\ref{chain})\\[3pt]
+4 & $e^{cL}$ (S, B) & $e^{cL}$ (S, B) & $\Theta(1)$ (B) & Undecidable (S, G)\newline Decidable$^*$ (S, F)\\[3pt]
+$\ge5$ & $e^{cL}$ (S, B) & $e^{cL}$ (S, B) & $\Theta(L^{d-4})$ (B) & Undecidable (S, G)\\
+\bottomrule
+\end{tabular}
+\caption{Periodic commuting Pauli pools on cubic tori, with arbitrary readers. A, B, F, G, H and 12 denote theorems. Entry \ref{chain} is a corollary. Times test one qubit at fixed margin and temperature. Upper bounds use complete contact \eqref{generator} unless marked S (scalar bath, Section~\ref{scope}). Thermal upper bounds extend to bounded material relative entropy. Exponentials are examples at low temperature. Qubits give the sharp order at superpolynomial time for whole-register overlap above $1/2$ by a fixed margin, under \eqref{generator} for the bound and S for attainment. Decisions use periodic penalties and S, with both write and size tests of Section~\ref{tests}. G covers both temperature tests, with completeness on the stated family. $^*$F requires joint satisfaction on all large tori and low temperature. For thermal writes it covers 2-primary sites and all orders for $f_*<3/4$. In dimension four F leaves the prescribed temperature and the general odd-order thermal test at high overlap unresolved. Jointly satisfiable lists in $d\ge5$ are not covered by these theorems.}\label{tab:scope}
+\end{table}
+
+
+\subsection{Why slow thermalization does not suffice}
+
+An apparent objection is that we can put an ordered Ising magnet next to any of these codes. Its orientation can mix extremely slowly. But every local clock commutes with its energy, and averaging over these clocks removes every off-diagonal entry in the spin basis. The orientation survives this averaging. Entanglement with a reference does not.
+
+In both proofs the observables that survive a suitable averaging operation form an algebra. If they commute, the averaged state carries at most classical correlations with the reference. Entropy production controls the error in this approximation. For a non-Abelian gauge group the usual vertex averages leave matrix degrees of freedom. We obtain a second action by transporting to vertices whose electric terms are absent from a summand of the Gibbs weight.
+
+For a Pauli pool the averaging works differently. We compare dissipation to an average over Pauli conjugations, called a \emph{twirl}. Its range describes which observables escape the comparison. In low dimensions these observables all commute. In higher dimensions the largest matrix block in their algebra determines the upper bound in Theorem~\ref{b}.
+
+Why should local noise control a twirl by large Pauli operators? In a positive expansion of the Gibbs weight, each summand ignores certain energy terms. A Pauli word can change a prescribed check pattern and leave the compensating changes entirely at ignored terms. One distance scale at a time may require an unaffordable search. With two scales the number of disjoint trials grows quadratically in the number of scales (Figure~\ref{fig:pairs}). The resulting failure probability pays for the length and energy cost of the words.
+
+\begin{figure}[tb]
+\centering
+\begin{tikzpicture}[font=\small]
+\begin{scope}[x=.52cm,y=.52cm]
+\foreach \h in {1,...,6}{
+  \node[anchor=east] at (-.55,-\h) {$\h$};
+  \foreach \l in {0,...,5}{
+    \ifnum\l<\h
+      \fill[black!32] (\l,-\h) circle (.135);
+      \ifnum\h<5 \fill[rust] (\l,-\h) circle (.135);\fi
+    \fi
+  }
+}
+\foreach \l in {0,...,5}{\node at (\l,-.12) {$\l$};}
+\node[anchor=east] at (-.55,-.12) {$h\backslash\ell$};
+\fill[rust] (0,-5) circle (.135);
+\fill[rust] (1,-5) circle (.135);
+\fill[sea] (2,-5) circle (.21);
+\draw[sea,thick] (2.3,-4.93) -- (4.45,-4.45) -- (5.6,-4.45);
+\node[sea,anchor=west] at (5.65,-4.45) {success};
+\end{scope}
+\begin{scope}[shift={(6.2,-.27)}]
+\node[anchor=west] at (0,0) {\textbf{One trial at scales $\ell<h$}};
+\node[anchor=west] at (0,-.72) {Test the offsets at scales $\ell$ and $h$.};
+\node[anchor=west] at (0,-1.44) {Each pair has its own set of terms.};
+\node[anchor=west] at (0,-2.28) {\textcolor{rust}{12 failures} before \textcolor{sea}{success at $(\ell,h)=(2,5)$}.};
+\node[anchor=west] at (0,-3) {The grey trials are never needed.};
+\end{scope}
+\end{tikzpicture}
+\caption{Search for a correction at one location, with the initial scale numbered zero. Before row $h$ there are $\binom h2$ trials. The probability of reaching that row is at most $(1-\zeta)^{\binom h2}$ for independent trials with success probability at least $\zeta$. The estimate holds separately in every joint check eigenstate.}\label{fig:pairs}
+\end{figure}
+
+\subsection{Relaxation, memory and computability}\label{related}
+
+\paragraph{What a mixing estimate buys.}
+There are three distinct questions. Does an observable decorrelate at equilibrium? Do \emph{all} initial states approach equilibrium? Can a reader preserve entanglement? The following conversion uses a reference of dimension just two.
+
+\newpage
+\begin{lem}[From mixing to a Bell test]\label{mixtest}
+For a primitive semigroup on $N$ bounded sites with full-rank fixed state $\gamma$ and $\log\|\gamma^{-1}\|=O(N)$, a size-independent modified logarithmic Sobolev constant, in the convention $\D{T_t\rho}{\gamma}\le e^{-\alpha t}\D{\rho}{\gamma}$ with $\alpha>0$ uniform, gives $O(\log(N+1))$ arbitrary-write qubit time. A uniform Poincar\'e gap for the Heisenberg generator in the Gibbs norm gives $O(N)$. Both give $O(1)$ for a thermal write. In the norm $\|O\|_\gamma^2=\tr O^\dagger O\gamma$ the gap means $-\operatorname{Re}\tr O^\dagger\mathcal L^*(O)\gamma\ge c\|O\|_\gamma^2$ for centered $O$, with $c>0$ uniform. For a reversible generator, i.e.\ one self-adjoint in the GNS inner product $\tr O^\dagger B\gamma$ on observables, this is the spectral gap condition. A worst-input trace-norm mixing bound at error $1/4$ gives an arbitrary-write bound of a constant times that mixing time.
+\end{lem}
+\begin{proof}
+Subtract the replacement channel with output $\gamma$. With state error $\eps$, each encoded diagonal qubit matrix unit then has output norm at most $\eps$, and each off-diagonal unit at most $2\eps$ by polarization into four pure states. Thus the Bell output differs from $\gamma\otimes I/2$ by at most $3\eps$ in trace norm. The recovered product has overlap $1/4$. On traceless Hermitian inputs the contraction at mixing error $1/4$ is at most $1/4$ by positive and negative parts, so a constant number of periods suffices. The initial relative entropy is $O(N)$, so entropy contraction and Pinsker's inequality give logarithmic time \cite[Theorem~22, (105)]{kt}. For a gap, center any norm-one readout observable by its Gibbs mean. Differentiating its squared Gibbs norm gives decay of the norm as $O(e^{-ct})$. The operator norm costs at most $\|\gamma^{-1}\|^{1/2}$, giving the linear time. For a thermal write each encoded pure input is bounded by $2\gamma$, so the initial relative entropy is at most $\log2$ and Cauchy--Schwarz against this state costs at most $\sqrt2$ in Gibbs norm.
+\end{proof}
+
+Alicki, Fannes and Horodecki \cite[Theorem~2]{afh} give a uniform Davies gap for the two-dimensional toric model. Lucia, P\'erez-Garc\'ia and P\'erez-Hern\'andez \cite[Theorem~1.1]{lucia} give one for standard two-dimensional quantum doubles of finite groups with irreducible local coupling, including non-Abelian groups. Lemma~\ref{mixtest} gives volume time from these gaps for arbitrary writes and constant time for thermal writes. K\'om\'ar, Landon-Cardinal and Temme \cite[Theorems~6--7]{klt} give an Arrhenius mixing bound for cyclic doubles, with the volume times a path length as prefactor at fixed temperature and a constant generalized barrier. Hayakawa et al.\ \cite[Theorem~2]{hayakawa} prove, for every fixed nontrivial finite group, a Davies gap uniform in graph size for vertex terms on finite simple three-regular graphs of girth at least six when $0\le\beta J<\log(5/3)$, and for $S_3$ uniformly on $0\le\beta J\le\log3$. The same volume and constant times follow in those ranges. Theorem~\ref{d} covers joint electric and diagonal interactions even with slow classical relaxation.
+
+Stengele, Capel, Gao, Lucia, P\'erez-Garc\'ia, P\'erez-Hern\'andez, Rouz\'e and Warzel prove modified logarithmic Sobolev inequalities for CSS models including the two-dimensional toric model \cite[Theorem~1.5 and Corollary~1.6]{css} and for two-dimensional Abelian doubles \cite[Theorem~1.1]{doubles}. For the respective dynamics, the full inequalities give logarithmic time for arbitrary writes and constant time for thermal writes. In the three-dimensional toric model their star-sector estimate bounds logical $X,Y$ expectations by a polynomial times a decaying exponential \cite[Corollary~1.7 and Section~6.3]{css}. This sector estimate concerns specified coherences. Stengele, Caha, Capel and Warzel \cite[Theorem~1.1]{sccw} prove the size-independent entropy inequality and logarithmic worst-case mixing for Haah's cubic code. This gives the same two Bell bounds for their dynamics. Yin, Li, Placke and Khemani \cite[Supplement, Theorem~1, (1.5)]{yin} obtain $O(N)$ single-site heat-bath mixing for local stabilizer Hamiltonians with no nonempty identity relation shorter than $(\log N)^d(\log\log N)^{d+1}$, and $O(\log N)$ heat-bath block mixing under their induced-relation condition \cite[Supplement, Theorem~11, (6.1)--(6.4)]{yin}. The same time orders bound the Bell test for those dynamics.
+
+The planar result for general bounded commuting Hamiltonians of Douglas and Mghirbi \cite[Theorem~A]{sheet} gives constant time for a Gibbs marginal and volume time for any preparation. Theorem~\ref{twelve} removes the volume cost for periodic Pauli pools under the scalar bath. Its proof does not require rapid mixing. In the bare $X,Z$ model of \cite[Theorems~H and I]{old}, diagonal energies admit a constant bound for every encoder, and bounded-width commuting Pauli chains admit one for syndrome-diagonal encoders, also for all encoders under a coloring condition. Corollary~\ref{chain} removes the preparation and coloring conditions for periodic chains with the scalar bath.
+
+\paragraph{Which rules repeat?}
+Cubitt, P\'erez-Garc\'ia and Wolf \cite{cpw} study undecidability of the Hamiltonian spectral gap. Bausch, Cubitt and Watson \cite[Section~1]{bcw} construct uncomputable phase diagrams. Our decision predicate concerns transmission through a thermal channel. In computable, spatially varying three-dimensional layouts Douglas and Mghirbi \cite[Theorems~A and C]{old} obtain $\Pi^0_2$-complete weak storage (diverging lifetime) at fixed sufficiently low computable temperature and a $\Sigma^0_2$-complete set of rational inverse temperatures for stretched-exponential storage in a fixed layout, with their bare $X,Z$ bath and threshold $7/8$. In \cite[Theorem~C]{crystal} a rational three-dimensional crystal with letter-selected rows and growing local dimension has undecidable thermal-write storage at $\beta=1$. Section~\ref{bank} keeps the alphabet fixed by varying an offset. In contrast, a single periodic Pauli pool in three dimensions obeys Theorem~\ref{a}. In four dimensions periodicity lets us replace an infinite sequence of tests by finitely many when the checks admit simultaneous satisfaction.
+
+
+A short relation need not be disposable. With independent signs $P,Q$, the three local terms $P,Q,PQ$ have a relation of length three. Dropping the last generally changes both the equilibrium law and the jump rates. More intrinsically, compactifying one direction of the four-dimensional face code to fixed width gives a three-dimensional pool with local relations in both sectors. Appendix~\ref{checks} includes this test. Haah's original no-string construction \cite{haah} illustrates a different issue. Bravyi and Haah prove a logarithmic barrier lower bound under topological-order and no-strings assumptions \cite[Theorem~1]{bhenergy} and a lifetime lower bound in a temperature-dependent size window \cite[Eq.~(7)]{bhmemory}. Xu and Xu use curve valuations to certify partial self-correction \cite{xu}. These statements are compatible with rapid asymptotic mixing at fixed temperature.
+
+\paragraph{Reading guide.}
+Section~\ref{bath} reduces recovery to a weighted inequality and a matrix size. For periodic Pauli checks, Sections~\ref{algebra} and~\ref{comparison} supply these inputs. Sections~\ref{layers} and~\ref{evidence} give the attaining memory and the evidence bound. For the gauge theorem one can go from Section~\ref{bath} directly to Section~\ref{gauge}, using the elementary estimates \eqref{order} and \eqref{local}. Section~\ref{coupling} combines the two comparisons and treats two-site interactions.
+
+For the planar theorem one can read Sections~\ref{erasure}--\ref{planeproof} after the torus algebra. For the promise algorithm start with Section~\ref{promise} and use \eqref{annihilator} and \eqref{factor} in Section~\ref{period}. The undecidability argument in Sections~\ref{program}--\ref{extensions} needs the entropy estimate and the elementary geometry of the attaining memory, independently of the planar proof. Section~\ref{three} uses input erasure, the two-scale construction and the local exactness of Lemma~\ref{charge}.

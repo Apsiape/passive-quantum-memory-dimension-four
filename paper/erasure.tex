@@ -1,0 +1,131 @@
+\section{Independent erasures before the noise}\label{erasure}
+
+We turn to Theorem~\ref{twelve}. The first step works on any fixed-dimensional lattice, including the cubic tori used later. For the scalar bath let $\Phi_h$ denote its dissipative channel for time $h$ and let $E_x$ replace site $x$ by normalized identity, tracing out its input. All factorizations are identities of channels and thus hold with any reference. Work in physical coordinates. A bounded-spread Clifford takes the pool to commuting Pauli checks with bounded support and incidence, and onsite unitary rotations can be undone by basis independence.
+
+\begin{thm}[Physical input erasure]\label{inputerase}
+For each fixed $h>0$ there exist $p>0$ uniform in volume and allowed energies, and a channel $\Psi$ covariant under every Weyl centralizing the checks, with
+\begin{equation}\label{erasures}
+               \Phi_h=\Psi\circ\prod_x((1-p)\id+pE_x).
+\end{equation}
+\end{thm}
+
+In particular, some of the noise acts as a complete erasure \emph{before} the rest of the channel. An onsite component among the jump operators alone would not give this ordering. We prove positivity of the inverse product applied on the input side.
+
+\subsection{The space of jump records}
+
+Rescale time to $[0,1]$. On a check tuple $z$, a physical Weyl $P$ adds a syndrome $\sigma(P)$. Use its energy increase $u=H(z+\sigma(P))-H(z)$, the negative of the frequency convention in \eqref{generator}. For each nonidentity onsite Weyl the jumps have form
+\[
+        \sqrt{h\gamma(u)}P1_{\{\Delta_P H=u\}},\qquad
+  \gamma(u)=(\kappa_x/d_x)\min(1,e^{-\beta u}),
+\]
+where $d_x$ is site dimension. Their number per proposal is bounded by $n_*$ and their rates below by $\gamma_0>0$ before time rescaling. Mix this list by an isometry on its label index with first row $a/\sqrt{h\gamma(u)}$ for one common $0<a\le\min(1,\sqrt{h\gamma_0/n_*})$. Such a row has norm at most one, so append a square root of the residual column Gram matrix. This preserves the generator and gives a distinguished unfiltered jump $aP$ for each proposal.
+
+Write the resulting jumps as $P_\ell f_\ell(\hat z)$, with commuting check operators denoted by hats. At each site the number of labels is at most $L_0$, the filters have modulus at most $c_{\max}$ and the total intensity $D_x=\sum_{\ell\text{ at }x}|f_\ell|^2$ is bounded by $D_{\max}$. Use $R_0$ in this section for a fixed positive integer radius containing the check supports read at any center, so changes at distance greater than $R_0$ do not affect these functions.
+
+The record $r$ consists at each site of a time-ordered list of labels, with Lebesgue measure on each ordered simplex and counting measure on labels and counts. The record Hilbert space is the tensor product of the corresponding $L^2$ spaces. Interleave jumps chronologically with $e^{-\Delta t\sum_x D_x/2}$ on \emph{every} intervening interval including the ends. The Dyson expansion gives the isometry $\mathcal V\psi=(K_r\psi)_r$ with $\Phi_h$ obtained by tracing out records. On the joint eigenspace of $z$,
+\begin{equation}\label{record}
+ K_r=\Delta_r(z)W_r,\qquad
+ \Delta_r(z)=\prod_i f_{\ell_i}(z(t_i^-))
+       \prod_x\exp\left(-\tfrac12\int_0^1D_x(z(t))\,dt\right).
+\end{equation}
+Here $W_r$ is the ordered Weyl product and $z(t)$ includes precisely the preceding jumps. This follows by moving Weyls left through the diagonal functions.
+
+\begin{lem}[Uniform exponential evaluation]\label{eval}
+For a list of at most $K_0$ real numbers $\mu$ in a fixed compact interval and a subinterval $I$ of length $0<\ell\le1$, let $o$ be within $C\ell$ of $I$. There is a measurable choice of real $k$ on $I$ such that
+\[
+         \int_I k(t)e^{-\mu(t-o)/2}\,dt=1
+             \quad\text{for every listed }\mu,\qquad
+         \|k\|_2^2\le C'/\ell .
+\]
+\end{lem}
+\begin{proof}
+Use $s=(t-\inf I)/\ell$ and the corresponding $s_o$. Pad the roots $-\mu\ell/2$ to degree $K_0$ with zeros, allowing repetitions. In derivative coordinates for the scalar equation with this monic characteristic polynomial write $A$ for the companion matrix, $b(s)=e^{sA^t}e_1$ and $G=\int_0^1 b(s)b(s)^t ds$. Every solution is $b(s)^t y$ for initial derivative vector $y$. If $y^tGy=0$ this solution vanishes identically and all those derivatives vanish. Thus $G$ is positive definite on a compact family of companion matrices, with uniformly bounded inverse. Set $k(t)=\ell^{-1} b(s)^tG^{-1}b(s_o)$. Integration evaluates every solution at $s_o$, proving both assertions. The compactness proof is uniform at collisions. The numerical Gram matrix in the unscaled exponential basis becomes ill-conditioned there. No comparison of clustered and generic maxima is used.
+\end{proof}
+
+\subsection{Changing a local part of a record}
+
+Fix a nonnegative integer cutoff $m$. Write $U+b$ for a closed graph neighborhood. Set $b_1=b_3=3R_0$ and $b=b_1+2R_0+b_3$. For $S\subset U$ put $B_1=U+b_1$, $B=U+b$, and denote site counts by $n_x$. Let
+\[
+ \mathcal R(U,S)=\{n_x>m\ (x\in U\setminus S),\
+                    n_x\le m\ (x\in B\setminus U)\},
+\]
+with unrestricted counts on $S$.
+
+\begin{lem}[Local replacement]\label{recordreplace}
+For any product $P$ of onsite Weyls in $S$ there is a bounded record operator $T$ on the factors in $B$ such that
+\begin{align}
+ (T\otimes I)\mathcal V&=(1_{\mathcal R(U,S)}K_r P)_r,\label{replaceid}\\
+ \|T\|^2&\le e^{C_*(m+1)|U|}((m+1)!)^{-|U\setminus S|}.\label{replacenorm}
+\end{align}
+For groups with disjoint $b$-neighborhoods one can perform the replacements simultaneously by tensor product.
+\end{lem}
+\begin{proof}
+Write $P_x=I$ on $U\setminus S$. At \emph{every} site of $U$ write the chronological product of its Weyls times $P_x$ on the right as $c_x w_x$, taking $w_x=I$ for a scalar product. Keep $\chi=\prod_{x\in U} c_x$, including the scalar cases. Form a base record $r^\flat$ by deleting all jumps in $U$, inserting one $aw_x$ at an independent time $\tau_x\in(0,1/2)$ on $U'=\{x:w_x\ne I\}$, and replacing every label in $B_1\setminus U$ by its unfiltered version with unchanged time and Weyl. Retain all other entries.
+
+Call factors in \eqref{record} centered in $B_1$ near. Outside it the two trajectories have identical factors, including possible zeros, since the target starts after $P$ and the discrepancy is confined to $U$. Factor out these common terms. Then
+\[
+ K_r P=\chi K_{r^\flat}g(\hat z),\qquad
+ g(z)=\Delta_r^{\rm near}(z+\sigma(P))/\Delta_{r^\flat}^{\rm near}(z).
+\]
+The denominator is at least $a^{|U'|+n_{B_1\setminus U}}e^{-D_{\max}|B_1|/2}$, with regional counts summed. The numerator is bounded by $\max(1,c_{\max})^{n_U+n_{B_1\setminus U}}$. The ratio uses only record data in $B$ and a bounded number of initial checks per center near $B_1$. Extend it by zero on other local tuples and Fourier expand on the product of the check alphabets. Orders are bounded by a fixed multiple of the least common multiple of the onsite orders, after choice of phases. There are at most $e^{C|U|}$ words $\prod_j C_j^{\alpha_j}$ and each coefficient $\widehat g(\alpha)$ is bounded by $\exp(C((m+1)|U|+n_U))$.
+
+For each nonempty check power use a fixed word in onsite Weyls. Color checks so that same-color $b_3$-neighborhoods of supports are disjoint, using boundedly many colors. Split the second half into equal color bands. In a check's band choose the longest gap without a base jump in its neighborhood, breaking ties by order. Its length is at least $c/(m+1)$ since the replacements in $U$ lie in the first half and the collar counts are bounded. Divide the gap among the letters in order, using equal consecutive intervals. Insert unfiltered jumps at times there, forming $r^\sharp$.
+
+We detail the drift correction. With $o$ the gap origin, $z^b$ the \emph{base trajectory there} and $d_i$ the syndrome of the first $i$ letters of that word, put
+\[
+ \Delta_i=\sum_{x\ {\rm affected}}\big[D_x(z^b+d_i)-D_x(z^b)\big],
+               \qquad \mu_i=\Delta_{i-1}-\Delta_i .
+\]
+Every affected center is within $R_0$ of the word and every site changing its arguments within $2R_0$. On these arguments the background stays fixed in the gap. Completed words centralize all checks, and simultaneous partial words have disjoint neighborhoods. Thus for word length $l$,
+\[
+ \Delta_0=\Delta_l=0,\qquad
+ \sum_{i=1}^{l-1}\Delta_i(t_{i+1}-t_i)=\sum_{i=1}^l\mu_i(t_i-o).
+\]
+Use all possible background tuples to list the $\mu_i$ for each letter. Their numbers and magnitudes are uniformly bounded. Lemma~\ref{eval} applies since each origin is at boundedly many letter lengths. All affected filters are unchanged. Moving a completed word to the input accumulates its representative phase and the commutation phases with all preceding base Weyls. Include scalar-only phases. Their total $\chi'$ is independent of times inside the intervals, since all intervening nearby jumps were excluded and completed words commute. Consequently integrating $K_{r^\sharp}$ against the product of the kernels gives $a^{n(\alpha)}\chi' K_{r^\flat}\prod_j C_j^{\alpha_j}$ where $n(\alpha)$ counts inserted letters.
+
+For a record function $v$ take
+\[
+ (Tv)(r)=1_{\mathcal R(U,S)}\chi\,2^{|U'|}
+  \int d\tau\sum_\alpha \widehat g_{r,\tau}(\alpha)
+     a^{-n(\alpha)}(\chi')^{-1}
+      \int\prod_{j,i} k_{j,i}(t_{j,i})\,v(r^\sharp)\,dt .
+\]
+The time cube in the outer integral is the first half at each replaced site. Substitution proves \eqref{replaceid}. Use open gap interiors and deterministic tie breaking. On each discrete list of counts and labels, time coincidences form null sets also for the added continuous variables. Fubini gives the identity almost everywhere.
+
+For the norm, Cauchy--Schwarz in the sum and integrals costs the maximum over Fourier choices of the product of squared kernel norms, times the coefficient, normalization and counting bounds. Each of $O(|U|)$ letters costs at most $C(m+1)$. Thus $|Tv|^2$ is bounded by the corresponding sum of integrated $|v(r^\sharp)|^2$ with factor $\exp(C((m+1)|U|+n_U))$. Retain full labels outside $B_1$ and times and Weyl classes on $B_1\setminus U$. Summing erased collar labels costs at most $L_0^{m|B|}$. After this bound the deleted records on $U$ matter only through the net classes, with at most $C^{|U|}$ choices. At each site their weighted time volume is bounded by
+\[
+ \sum_{n\ {\rm allowed}}\frac{A^n}{n!},\qquad A=L_0e^C.
+\]
+The unrestricted sum is $e^A$, and the tail above $m$ is at most $e^AA^{m+1}/(m+1)!$.
+
+Mark each merged list by retained entries, replacements and letter roles. On $B$ at most $m+C$ entries per site have boundedly many roles by incidence. These marks, net classes and Fourier choice recover the retained coordinates, then the chosen gaps and the integration times. Each merge is a coordinate permutation on the surviving times, with unit Jacobian even on the restricted domain. Thus the remaining multiplicity is at most $e^{C(m+1)|U|}$. This proves \eqref{replacenorm} and shows that the construction respects $L^2$ equivalence classes. For disjoint neighborhoods no changed drift, phase or filter sees two groups. Their ratio functions multiply and their independent insertions give the simultaneous identity.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{inputerase}]
+Set $q=p/(1-p)$. Since $E_x^2=E_x$, it suffices to show complete positivity of
+$\Psi=\Phi_h\circ\prod_x[\id+q(\id-E_x)]$ for some $q>0$. The signed Weyl expansion of $\id-E_x$ has coefficients $1-d_x^{-2}$ at identity and $-d_x^{-2}$ otherwise, of total variation at most two. Let $S$ be the set of sites where the product expansion selects $q(\id-E_x)$, including those where its Weyl expansion uses the identity. Join sites of $S\cup\{x:n_x>m\}$ at distance at most $b$. Take $U$ to be the union of components meeting $S$. For each possible $U$ whose $b$-components meet $S$, this is exactly the event $\mathcal R(U,S)$. These events partition records.
+
+Group $U$ further at distance $2b$, giving groups $\gamma$ with disjoint supports $B_\gamma=U_\gamma+b$. Conversely any family of these marked groups with disjoint supports is allowed. Lemma~\ref{recordreplace} and partial trace on the record space give
+\[
+ \Psi(\rho)=\tr_{\rm rec}[(Z\otimes I)\mathcal V\rho\mathcal V^\dagger],
+ \quad Z=\sum_{\text{disjoint families}}\bigotimes_\gamma W_\gamma,\quad
+ W_\gamma=q^{|S_\gamma|}\sum_P c_P T_{\gamma,P}^\dagger T_{\gamma,P}.
+\]
+Unused factors are identities, $c_P$ are the product coefficients, and the empty family contributes identity. The Hermitian weights obey
+\[
+ \|W_\gamma\|\le(2q)^{|S_\gamma|} e^{C_*(m+1)|U_\gamma|}
+                            ((m+1)!)^{-|U_\gamma\setminus S_\gamma|}.
+\]
+Through a support site at most $C^n$ groups of $n$ vertices are possible by a rooted tree traversal and binary marking. Supports have size at most $C'n$. First fix $m$ large, then $q$ small. The factorial on unmarked sites and $2q$ on marked sites make
+$\sup_x\sum_{\gamma:x\in B_\gamma}2^{|B_\gamma|}\|W_\gamma\|\le1/2$.
+
+Let $Z_D$ use only groups supported in $D$. Induct on $|D|$ to get $Z_D\ge\frac12 Z_{D\setminus x}\ge0$ for every $x\in D$, starting at identity. Split off families covering $x$. Each added term is $W_\gamma\otimes Z_{D\setminus B_\gamma}$, bounded below by $-\|W_\gamma\|Z_{D\setminus B_\gamma}$ on extending by identity. By induction the latter positive factor is at most $2^{|B_\gamma|-1}Z_{D\setminus x}$. The total relative loss is at most $1/4$. This proves positivity without commuting overlapping record effects. Insert $Z^{1/2}$ on both sides under partial trace. The inverse factors preserve trace. Centralizing Weyls multiply jumps by phases and preserve all diagonal filters, so both $\Phi_h$ and the inverse factors are covariant. The proof uses only bounded local alphabets, neighborhoods and incidence, in particular no planarity.
+\end{proof}
+
+\begin{cor}[Local averages with independent flags]\label{localflags}
+For a bounded-weight, bounded-incidence list of Pauli generators centralizing the checks, a fixed time window can be written as a mixture of channels absorbing the twirl over each generator except for independent misses of any prescribed probability $0<u<1$. All branches are covariant under every check-centralizing Weyl.
+\end{cor}
+\begin{proof}
+First take a unit window. Assign an independent coin to every generator-site incidence. Choose a small common rate so the union probability at each site is at most $p$, adding independent coins to reach $p$. When every incidence of a generator fires, the erasures absorb its power average. These events are independent across generators and can be thinned to a common positive probability. All conjugation averages commute, and covariance moves them to the input through previous branches. If the one-window success probability is $v$, after $j$ independent windows the miss probability is $(1-v)^j$. Choose $j=O(1+\log(1/u))$ making this at most $u$ and thin successes. Unused flags can be sampled conditionally in the later channel with input-independent probabilities.
+\end{proof}
+

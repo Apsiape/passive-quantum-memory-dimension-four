@@ -1,0 +1,211 @@
+[
+ {
+  "kind": "slab",
+  "L": 2,
+  "R": 1,
+  "w": 1,
+  "qubits": 48,
+  "logical": 6,
+  "dimWZ": 24,
+  "dimWX": 24,
+  "rankXchecks": 21,
+  "rankZchecks": 21,
+  "coisotropic": true,
+  "log2_B_over_B0": 0,
+  "vars": 1536,
+  "dimU": [
+   360,
+   360
+  ]
+ },
+ {
+  "kind": "slab",
+  "L": 3,
+  "R": 1,
+  "w": 1,
+  "qubits": 162,
+  "logical": 6,
+  "dimWZ": 81,
+  "dimWX": 81,
+  "rankXchecks": 78,
+  "rankZchecks": 78,
+  "coisotropic": true,
+  "log2_B_over_B0": 0,
+  "vars": 3000,
+  "dimU": [
+   804,
+   804
+  ]
+ },
+ {
+  "kind": "slab",
+  "L": 4,
+  "R": 1,
+  "w": 1,
+  "qubits": 384,
+  "logical": 6,
+  "dimWZ": 192,
+  "dimWX": 192,
+  "rankXchecks": 189,
+  "rankZchecks": 189,
+  "coisotropic": true,
+  "log2_B_over_B0": 0,
+  "vars": 5184,
+  "dimU": [
+   1500,
+   1500
+  ]
+ },
+ {
+  "kind": "slab",
+  "L": 5,
+  "R": 1,
+  "w": 1,
+  "qubits": 750,
+  "logical": 6,
+  "dimWZ": 375,
+  "dimWX": 375,
+  "rankXchecks": 372,
+  "rankZchecks": 372,
+  "coisotropic": true,
+  "log2_B_over_B0": 0,
+  "vars": 8232,
+  "dimU": [
+   2502,
+   2502
+  ]
+ },
+ {
+  "kind": "slab",
+  "L": 2,
+  "R": 1,
+  "w": 2,
+  "qubits": 96,
+  "logical": 6,
+  "dimWZ": 48,
+  "dimWX": 48,
+  "rankXchecks": 45,
+  "rankZchecks": 45,
+  "coisotropic": true,
+  "log2_B_over_B0": 0,
+  "vars": 3072,
+  "dimU": [
+   720,
+   720
+  ]
+ },
+ {
+  "kind": "slab",
+  "L": 3,
+  "R": 1,
+  "w": 2,
+  "qubits": 324,
+  "logical": 6,
+  "dimWZ": 162,
+  "dimWX": 162,
+  "rankXchecks": 159,
+  "rankZchecks": 159,
+  "coisotropic": true,
+  "log2_B_over_B0": 0,
+  "vars": 6000,
+  "dimU": [
+   1608,
+   1608
+  ]
+ },
+ {
+  "kind": "slab",
+  "L": 3,
+  "R": 2,
+  "w": 2,
+  "qubits": 324,
+  "logical": 6,
+  "dimWZ": 162,
+  "dimWX": 162,
+  "rankXchecks": 159,
+  "rankZchecks": 159,
+  "coisotropic": true,
+  "log2_B_over_B0": 0,
+  "vars": 16464,
+  "dimU": [
+   3996,
+   3996
+  ]
+ },
+ {
+  "kind": "slab",
+  "L": 4,
+  "R": 1,
+  "w": 2,
+  "qubits": 768,
+  "logical": 6,
+  "dimWZ": 384,
+  "dimWX": 384,
+  "rankXchecks": 381,
+  "rankZchecks": 381,
+  "coisotropic": true,
+  "log2_B_over_B0": 0,
+  "vars": 10368,
+  "dimU": [
+   3000,
+   3000
+  ]
+ },
+ {
+  "kind": "slab",
+  "L": 3,
+  "R": 1,
+  "w": 3,
+  "qubits": 486,
+  "logical": 6,
+  "dimWZ": 243,
+  "dimWX": 243,
+  "rankXchecks": 240,
+  "rankZchecks": 240,
+  "coisotropic": true,
+  "log2_B_over_B0": 0,
+  "vars": 9000,
+  "dimU": [
+   2412,
+   2412
+  ]
+ },
+ {
+  "kind": "full",
+  "L": 2,
+  "R": 1,
+  "w": null,
+  "qubits": 96,
+  "logical": 6,
+  "dimWZ": 45,
+  "dimWX": 45,
+  "rankXchecks": 45,
+  "rankZchecks": 45,
+  "coisotropic": false,
+  "log2_B_over_B0": 12,
+  "vars": 8192,
+  "dimU": [
+   1614,
+   1614
+  ]
+ },
+ {
+  "kind": "full",
+  "L": 3,
+  "R": 1,
+  "w": null,
+  "qubits": 486,
+  "logical": 6,
+  "dimWZ": 240,
+  "dimWX": 240,
+  "rankXchecks": 240,
+  "rankZchecks": 240,
+  "coisotropic": false,
+  "log2_B_over_B0": 12,
+  "vars": 20000,
+  "dimU": [
+   4730,
+   4730
+  ]
+ }
+]

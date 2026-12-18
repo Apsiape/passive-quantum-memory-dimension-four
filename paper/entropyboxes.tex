@@ -1,0 +1,182 @@
+\section{Local entropy at a random cut}\label{boxes}
+
+After the successful check averages of Corollary~\ref{localflags}, we can follow classical errors far from missed checks. We need a bound on their law even if their surroundings are observed. The goal is small divergence \emph{per site} in a large fixed box. A uniform mixing time in the box would be much stronger.
+
+\subsection{A classical part at the front of the channel}
+
+Let $U$ be a fixed set of missed checks. The domain consists of states commuting with the other checks, possibly with further Pauli conjugation invariances as specified below. Pinch into the measured joint blocks $\Pi_z$ of those checks. Omit, in an auxiliary process only, all energy terms using a missed check. Start the full classical configuration of onsite error labels $e$ at zero and evaluate the remaining energy $H_z(e)$ at $z+\sigma(e)$. All error configurations are allowed. Its reference is the full classical Gibbs law $\pi\propto e^{-\beta H_z}$.
+
+Call a center bad if its proposals might read an omitted term or a missing outcome. Use independent rate-$\Gamma$ clocks everywhere, including auxiliary clocks on bad sites. At a ring at $x$ use probabilities
+\[
+  \Gamma^{-1}(\kappa_x/d_x)\min(1,e^{-\beta\Delta_P H_z})
+\]
+for nonidentity shifts $P$ at that site and assign the rest to holding. Choose $\Gamma$ strictly larger than the uniform sum bound, giving a positive floor on every choice including holding. Write $U_x$ for this reversible update. On the physical domain, at good sites every frequency projection commutes with the input. The gain terms for a proposal therefore combine to $P\sqrt a\,\rho\sqrt a P^\dagger$ and the loss to $-a\rho$ where $a$ is its rate. The clock kernel can measure the relevant good checks and use the displayed probabilities, since pinching is harmless. At bad sites keep the original continuous quantum generator. These operations preserve the domain and are covariant under conjugation by centralizing Paulis.
+
+Choose a fixed dependence distance $l$ so kernels farther apart have disjoint supports, and enlarge it to cover all read stencils. Order ringing attempts at distance at most $l$ earlier to later and take transitive closure. An order ideal contains every predecessor of every member.
+
+\begin{lem}[A classical initial segment]\label{front}
+For fixed clocks and an order ideal $I$ chosen without using the moves, let $I_c$ consist of members for which the member and all predecessors are farther than $l$ from every bad site. On initial block $z$ the physical channel conditional on the clocks is
+\begin{equation}\label{frontlaw}
+           \E_z\,\mathcal R\circ\operatorname{Ad}(W_{h|I_c}),
+\end{equation}
+where $h$ is the auxiliary classical history on $I$, $W$ its indicated Weyl product, and the remaining channel $\mathcal R$ depends only on the exogenous geometry.
+\end{lem}
+\begin{proof}
+$I_c$ is an order ideal even with dummy clocks. Move its physical attempts to the front in chronological order. Every earlier attempt crossed is disjoint, and these kernels commute with the bad semigroup by separation. Leave all remaining physical attempts and bad semigroup pieces in their old relative order, dropping dummy rings. This defines $\mathcal R$. At the front all filters are scalar on the current measured block. Their probabilities read only earlier adjacent moves, all in $I_c$. The auxiliary process gives the identical marginal, since it too can execute $I_c$ first and sum out the rest. This proves the formula even across two consecutive clock intervals. No particular record of the continuous quantum part has been conditioned upon.
+\end{proof}
+
+\subsection{Conditional entropy with observations}
+
+For a box $B$ of side comparable to $r$ let the filter $\nu$ be the current conditional law of its error configuration given the initial block, the observed exterior history and the clocks revealed so far. Write $\pi$ also for the box Gibbs law at the current exterior. For an interior $C$ separated from the exterior and $O=B\setminus C$ use
+\[
+ D_C(\nu)=D(\nu\Vert\pi)-D(\nu_O\Vert\pi_O)
+  =\sum_o\nu_O(o)D(\nu(\cdot\mid o)\Vert\pi(\cdot\mid o)).
+\]
+Here $\pi_O$ is the true marginal. The single-site conditional floor and chain rule give $0\le D_C\le C'|C|$. Let $R_x$ denote a conditional Gibbs refresh, and write
+\[
+ \mathcal H_x(\nu)=d_H^2(\nu,\nu R_x),\qquad
+              d_H^2(p,q)=\sum_e(\sqrt{p(e)}-\sqrt{q(e)})^2 .
+\]
+
+\begin{lem}[Entropy and a single attempt]\label{clockcost}
+For a hidden attempt at $x\in C$ the decrease $e_x$ of $D_C$ equals the full entropy decrease and is at least $\theta\mathcal H_x(\nu)$ for some uniform $\theta>0$. A hidden update in $O$ whose kernel ignores $C$ cannot increase $D_C$. Any other hidden update in $O$ costs at most a constant. An observed attempt outside $B$ has zero mean effect on $D_C$ when its stencil misses $C$. For the hidden kernels, distant updates cannot increase $\sqrt{\mathcal H_x}$, and a nearby update at $y$ can increase it by at most $4\sqrt{\mathcal H_y}$.
+\end{lem}
+\begin{proof}
+The move and holding floors give $U_x=\theta R_x+(1-\theta)V_x$ for a Gibbs-preserving $V_x$. The outside marginal stays fixed. Use convexity, data processing and
+$D(\nu\Vert\pi)-D(\nu R_x\Vert\pi)=D(\nu\Vert\nu R_x)\ge \mathcal H_x$. Also $(\nu U_x)R_x=\nu R_x$ and $\nu R_x$ is stationary for $U_x$, giving $\mathcal H_x(\nu U_x)\le\mathcal H_x(\nu)$.
+
+For a hidden update in $O$ ignoring $C$, detailed balance makes the Gibbs conditionals on $C$ equal across each allowed transition. The updated conditional law is a mixture against that same reference, so convexity applies. In general,
+\[
+ D_C(\nu U_y)\le D_{C\cup\{y\}}(\nu U_y)
+ \le D_{C\cup\{y\}}(\nu)\le D_C(\nu)+C_0 .
+\]
+The final one-site reference floor survives marginalizing the interior. Observations with likelihood $l(o)$ leave both conditional distributions on $C$ unchanged, and exterior changes do not reach its Gibbs conditional. Multiplication by the observation probability leaves weights $\nu_O(o)l(o)$, which sum back including holding. Finally distant updates commute with $R_x$. In general the triangle inequality and contractivity give an increase at most $2d_H(\nu,\nu U_y)\le4d_H(\nu,\nu R_y)$ by insertion of the refreshed law.
+\end{proof}
+
+\begin{lem}[Preparation with revealed clocks]\label{prepare}
+For $d$-dimensional boxes $C\subset B$ of sides comparable to $r$ with a collar of width comparable to $r$, at time $\alpha r$ for fixed $\alpha>0$,
+\[
+                  \E D_C\le\epsilon(r)r^d,\qquad \epsilon(r)\to0.
+\]
+The bound is uniform in initial measured values and omitted terms. It averages over the revealed clocks. For boxes separated so no update stencil meets two boxes, from a deterministic start and observing the common exterior, the corresponding expected product is bounded by $(\epsilon(r)r^d)^j$ for $j$ boxes. The same estimates hold with internal clock times hidden.
+\end{lem}
+\begin{proof}
+Condition on $O=o$ and partition $C$ into blocks with sides in $[a,2a]$ for fixed $a$ and large $r$. Delete interactions involving two or more blocks while retaining exterior fields. This costs $O(r^d/a)$ in energy and log partition function. For the resulting product reference $\prod q_i$,
+\[
+ D(\mu\Vert\textstyle\prod q_i)
+ \le\sum_i\E_\mu D(\mu_i(\cdot\mid\text{other blocks})\Vert q_i)
+\]
+by the chain rule and convexity. To pass back to the true reference, let $b_i$ be the sum of the oscillations of the deleted log weights touching block $i$. At fixed values of the other blocks, the log density ratio between $q_i$ and the true conditional is bounded in absolute value by $b_i$. Indeed the normalizing factor lies between the smallest and largest reweighting factors. Thus replacing the reference in the $i$th divergence costs at most $b_i$, even if $\mu$ gives zero mass to some configurations. Each deleted term meets only boundedly many blocks, so $\sum_i b_i=O(r^d/a)$ with a constant independent of $a$. The joint divergence on the left has the same error bound. Average over $o$ after this comparison.
+
+ For a true block conditional $q$ every atom has mass at least $c_a>0$. With $f=\sqrt{\mu/q}$, $D(\mu\Vert q)\le C_a\operatorname{Var}_q f$ by the chi-square bound, boundedness of $f$ and $\sum q(f-1)^2\le2\operatorname{Var}_q f$. Join pairs by coordinate paths and use Cauchy--Schwarz and the atom floor to bound the variance by $C_a$ times the sum of single-site conditional variances. These are at most the corresponding Hellinger costs, by testing the conditional constant $\sqrt{\mu_{-x}/q_{-x}}$. Those costs average exactly on restoring the conditioning. Hence
+\begin{equation}\label{seams}
+             D_C\le C_a\sum_{x\in C}\mathcal H_x+C_1r^d/a
+\end{equation}
+with $C_1$ independent of $a$. By Lemma~\ref{clockcost}, taking expected rate-$\Gamma$ drift gives an upper bound $-\lambda D_C+b_r$, with $\lambda>0$ depending on $a$ and
+$b_r=\lambda C_1 r^d/a+C_0 r^{d-1}$. Only $O(r^{d-1})$ hidden exterior sites can increase the divergence.
+
+We give also the continuous hidden-clock calculation. With $f=\nu/\pi$ and rates $c$ the full derivative at fixed exterior is $-\sum_{x\in B} I_x$, with
+\[
+ I_x=\tfrac12\sum_{e,e':x}\pi(e)c(e,e')
+          (f(e')-f(e))(\log f(e')-\log f(e)).
+\]
+This controls the same conditional variances by the move floor and
+$(s-t)(\log s-\log t)\ge4(\sqrt s-\sqrt t)^2$. For an outer transition $o\to o'$ let $\bar c$ and $\bar c_*$ average its rate over the current and Gibbs interior conditionals. The latter is reversible for $\pi_O$. With $u=\nu_O(o)\bar c(o,o')$ and $v$ the reverse flux, differentiation gives on directed pairs
+\[
+ \frac{d}{dt}D(\nu_O\Vert\pi_O)
+   =-\sum u\log(u/v)+
+           \sum u\log\frac{\pi_O(o)\bar c(o,o')}{\pi_O(o')\bar c(o',o)} .
+\]
+The projected production is at most $\sum_{x\in O}I_x$ by log-sum over the unchanged hidden coordinate. The second logarithm is a difference of logs of $\bar c/\bar c_*$, uniformly bounded and zero off the boundary of $C$. Subtracting proves the same drift with adjusted constants. The observation identity uses both the jump likelihoods and the complementary no-jump likelihood to first order. One can start at positive time for positive filters and truncate the observation count, then remove the truncation by Poisson tails and pass to time zero by boundedness of $D_C$.
+
+For separated boxes a fixed exterior history gives a product of likelihoods by locality, including additivity of no-jump hazards. Hidden evolutions act separately, and each observation reweights at most one box. With $M_S=\E\prod_{i\in S}D_{C_i}$ under this same filtration,
+\[
+ M_S'\le-|S|\lambda M_S+b_r\sum_{i\in S}M_{S\setminus i}.
+\]
+Starting from $M_\varnothing=1$, induction compares to powers of the solution of $v'=-\lambda v+b_r$, $v(0)=Cr^d$. At $\alpha r$ the per-box bound is
+$Cr^de^{-\lambda\alpha r}+C_1r^d/a+C_0r^{d-1}/\lambda$.
+Take $r\to\infty$ first and then $a\to\infty$. The single-box instance with clocks revealed suffices below.
+\end{proof}
+
+\subsection{The cut and the cost of recent moves}
+
+In the plane partition each cyclic axis into intervals of lengths $r$ or $r+1$ (possible for all large sides at fixed $r$). Within each interval form $\lfloor s/b_0\rfloor$ nearly equal strips for length $s$, with common cuts across the other axis. This gives aligned microscopic cells of sides in $[b_0,2b_0]$ inside coarse cells. For coarse cell $i$ let $\varphi_i$ be one within distance $4r$ and zero beyond $6r$, interpolating linearly in maximum distance. Independently of all clocks draw $u_i$ uniform on $[0,\alpha r]$ at \emph{every} cell and put
+\[
+                 h_x=\alpha r+\sum_i u_i\varphi_i(x).
+\]
+These heights are bounded by $C_2\alpha r$ with Lipschitz constant $C_2\alpha$ by bounded overlap. Follow the preparation of length $\alpha r$ by a second interval of length $C_2\alpha r$, with its own time origin. Take $I$ to consist of the preparation, the attempts in the second interval up to each local height, and all their predecessors. This is the order ideal for Lemma~\ref{front}.
+
+Around $i$ use $D_i,C_i,B_i$ extending respectively $10r,15r,20r$. Work with local clock tests on a fixed enlargement of $B_i$. Reject a test if either interval contains there a chronological chain of $\lceil c_2 r\rceil$ steps at distances at most $l$, taking $c_2$ so shorter chains move less than $r/4$. Test also an outer margin of several coarse cells. For small fixed $\alpha$ the rejection probability is bounded by
+\begin{equation}\label{guard}
+        Cr^2\sum_{j\ge c_2 r}(C\Gamma C_2\alpha r)^j/j!
+                     \le C'e^{-cr}
+\end{equation}
+by ordered Poisson factorial moments. A chain entering from outside must have a forbidden segment before reaching the box. Trace successors to determine inclusion, and predecessors to generate the required moves and nearby exterior likelihoods. Two short chains, one in each interval, travel less than $r/2$ up to one step. Thus away from a fixed coarse collar of bad sites all attempts of $I$ in an available $B_i$ belong to $I_c$ and their relevant data use only a fixed enlargement.
+
+\begin{lem}[Entropy at entry]\label{entry}
+Fix regular second-interval clocks for $i$ and all amplitudes except $u_i$. At the common ideal for $u_i=0$, reveal moves off $B_i$ through that ideal and the current values on $B_i\setminus D_i$. Let $D_i^0$ be the divergence of the remaining law in $D_i$ from its Gibbs conditional. Then
+\[
+                  \E D_i^0\le\epsilon(r)r^2,\qquad \epsilon(r)\to0 .
+\]
+All subsequent additions as $u_i$ increases can be applied in a single order inside $D_i$ with that exterior fixed.
+\end{lem}
+\begin{proof}
+\emph{1. Order the rings before revealing any moves.}
+Write $I(v)$ for the ideal with $u_i=v$ and $I(0)$ for its common part. Membership is increasing in $v$. Assign each ring outside $I(0)$ its least entry value, omitting rings that never enter. The minimum exists because there are finitely many rings almost surely and the height tests are closed. Predecessors have no larger entry value. Break ties by chronological order. Every $I(v)$ is now the common part followed by a prefix of this list, including entire tied groups. This rearrangement preserves the joint law of the labeled moves. Indeed swapping incomparable rings leaves both transition probabilities unchanged for every pair of outcomes.
+
+Each added ring precedes or equals a newly requested ring, whose location has $\varphi_i>0$ and so lies within $6r$ of $i$. The guard confines the whole predecessor chain, including one more read stencil, to $D_i$. In particular no exterior outcome changes when a prefix is added. All statements here are conditional on the second clocks and the other heights, independently of the preparation and of the moves.
+
+\emph{2. Bound the information available at entry.}
+Process the common second interval in chronological order, observing the rings off $B_i$ and hiding the moves inside it. Number these operations $1,\ldots,n$ and write $\nu_j$ for the filter just after operation $j$. The reference in each divergence uses the then current exterior. Set $A_n=D_i$ and form $A_{j-1}$ backwards. For a hidden update outside $A_j$ whose stencil meets $A_j$, adjoin its site to $A_j$. In all other cases leave $A_j$ unchanged. An added site links by a time-increasing chain to $D_i$, so $A_j\subseteq C_i$ throughout. The sets depend only on the clocks and geometry. In particular every observed update misses them by the outer collar.
+
+For a hidden update inside $A_{j-1}$, monotonicity in the region followed by entropy contraction gives
+\[
+ D_{A_j}(\nu_j)\le D_{A_{j-1}}(\nu_j)
+                  \le D_{A_{j-1}}(\nu_{j-1}).
+\]
+For any remaining hidden update use the exterior contraction in Lemma~\ref{clockcost}. For an observation use the equality in conditional expectation there, summing over all outcomes including holding. Iteration, then monotonicity at the preparation time, give
+\[
+ \E D_{D_i}(\nu_n)\le \E D_{A_0}(\nu_0)
+               \le \E D_{C_i}(\nu_0)\le\epsilon(r)r^2
+\]
+by Lemma~\ref{prepare}. This last expectation includes the independent preparation clocks. If a later estimate retains only a passed preparation guard, drop its indicator against the nonnegative divergence before averaging.
+
+\emph{3. Freeze the collar.}
+Revealing the final values on $B_i\setminus D_i$ disintegrates $D_{D_i}(\nu_n)$ into the conditional divergences $D_i^0$ with exactly their actual probabilities. This proves the stated mean bound. The remaining kernels act with that boundary fixed and preserve the same Gibbs conditional for every prefix. No later observation is used in forming the entry law.
+\end{proof}
+
+Near $i$, including both cells of an incident edge and all fixed microscopic stencils used below, require $u_i\ge5M$. Here $M,M'$ are fixed large integers. For each required site $x$ ask for a ring at $x$ in $[h_x-M,h_x]$, at most $M'$ nearby rings in $[h_x-2M,h_x+2M]$, and two further conditions.
+\begin{itemize}
+\item every kept nearby ring has time at most $h_x+M$,
+\item every nearby ring at time at least $h_x-M$ was absent at amplitude $u_i-4M$.
+\end{itemize}
+Nearby includes the interaction neighborhood in Lemma~\ref{clockcost}. Take $l$ to cover it and $\alpha$ small enough for height differences there below $M/4$. In this region $\varphi_i=1$. Call sites passing these tests usable for the clocks.
+
+\begin{lem}[Integrated local gradients]\label{recent}
+For the conditional law on $D_i$ after the hidden additions,
+\begin{equation}\label{gradient}
+ \E_{u_i} 1_{\{u_i\ge5M\}}\sum_{x\ {\rm usable\ for\ the\ clocks}}
+                    \mathcal H_x\le C D_i^0/r .
+\end{equation}
+Constants may depend on the fixed microscopic choices.
+\end{lem}
+\begin{proof}
+\emph{1. Track entropy loss in one order.}
+Fix all entry data, including the revealed collar. In the order of Lemma~\ref{entry} let $\nu_j$ be the conditional law after $j$ additions, $y_j$ the updated site and $v_j$ its entry amplitude. With $\pi_D$ the fixed Gibbs conditional set
+\[
+ e_j=D(\nu_{j-1}\Vert\pi_D)-D(\nu_j\Vert\pi_D).
+\]
+The same list works for every stopping amplitude $u=u_i$. Lemma~\ref{clockcost} gives $e_j\ge\theta\mathcal H_{y_j}(\nu_{j-1})$ and $\sum_j e_j\le D_i^0$. In particular, stopping need not be independent of the clock tests.
+
+\emph{2. Locate all contributions to a usable site.}
+Let $k$ be the last index present at $u$. Choose a ring $j\le k$ at $x$ with time in $[h_x-M,h_x]$. It was absent at $u-4M$, so $u-4M<v_j\le u$. Each nearby index $j<q\le k$ has time at least that of $j$, since an earlier neighboring ring would have been a predecessor. Its time is at most $h_x+M$ by usability. Hence these indices and $j$ itself form a set $J_x$ of at most $M'+1$ indices, all with $u-4M<v_q\le u$. This argument also covers rings admitted as predecessors, whose own height cutoff may be later.
+
+The update at $x$ contracts its own Hellinger cost, so $\sqrt{\mathcal H_x(\nu_j)}\le\sqrt{e_j/\theta}$. Distant updates cannot increase the square root. At each later nearby update the increase is at most $4\sqrt{e_q/\theta}$. Summing and squaring gives
+\[
+ \mathcal H_x(\nu_k)\le 16(M'+1)\theta^{-1}\sum_{q\in J_x}e_q .
+\]
+
+\emph{3. Integrate before choosing the routes.}
+At a fixed amplitude any $q$ can be charged only by the bounded number of $x$ near $y_q$. Its possible amplitudes are in $[v_q,v_q+4M)$, even if usability is lost and regained. Thus the integral of the sum is at most $C M\sum_q e_q$. Dividing by $\alpha r$ proves \eqref{gradient}. Tied entries use their fixed internal order and the same interval bound for each ring.
+\end{proof}
+

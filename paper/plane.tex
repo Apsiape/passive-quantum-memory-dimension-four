@@ -1,0 +1,119 @@
+\section{Two outputs from one planar sample}\label{planeproof}
+
+We now identify the Pauli labels that can remain in a branch of Theorem~\ref{loopflags}. An important point for composite orders is that correcting a relation must not spread an error over a large region.
+
+\begin{lem}[Local correction of relations]\label{repair}
+For $D$ in \eqref{pmaps} in dimension two, every $y$ admits $y_1$ with
+\[
+ D_L^\dagger y_1=D_L^\dagger y,\qquad
+ \supp y_1\subseteq(\supp D_L^\dagger y)^{+C}
+\]
+for a fixed radius, with no linearity required of the choice.
+\end{lem}
+\begin{proof}
+$J=S^*$ is a second syzygy by dualizing a presentation. Hence $\Ext^{>0}(J,R)=0$ in dimension two by the injective dimension bound of Lemma~\ref{syz}. With $Q=\ker\pi$ this makes $F^*\to Q^*$ onto. Dualizing the resolution of $Q$ embeds $X=\coker D^\dagger=G^*/Q^*$ in a free module with successive cokernels again embedding in free modules indefinitely.
+
+Over $A'=\Z[x_1^{\pm1},x_2^{\pm1}]$ the middle free $R$-modules have projective dimension one by multiplication by $m_*=p^a$. For every $Y$, shift $\Ext^j_{A'}(X,Y)$ for $j\ge2$ along the embeddings beyond degree three. These groups vanish because $A'$ has global dimension at most three. Indeed subgroups of free abelian groups are free, and the two-term induced sequence of Lemma~\ref{syz} raises the projective dimension bound by at most one per variable. Thus $X$ has projective dimension at most one.
+
+Lift $D^\dagger$ coefficientwise to $D'$ over $A'$ and set $H'=[D',m_*I]$. Its image $I'$ in the free target is projective since the quotient is $X$. Choose a splitting $S'$ of $H'$ onto $I'$. The fixed Laurent matrix $R'=S'(m_*I)$ satisfies
+\[
+         H'R'=m_*I,\qquad R'H'=m_* S'H'.
+\]
+Lift $D_L^\dagger y$ to integer residues with zero represented by zero. This lift is $D'_L\widetilde y+m_*v$ for some integral periodic $v$. By the second identity its image under $R'_L$ is divisible by $m_*$. Divide coefficientwise and take the first block modulo $m_*$. The first identity and torsion-freeness of the integer periodic target give the desired equation. The stencil of $R'$ gives the support bound.
+\end{proof}
+
+\begin{lem}[Surviving labels]\label{survive}
+With $S_{\rm inv}=W^\perp$ for the enlarged span, every label in the simultaneous commutant of the successful local and prescribed flow averages belongs to
+\[
+                          S_{\rm inv}+P(A),
+\]
+where $P(A)$ denotes the physical label subgroup in a bounded coarse enlargement $A$ of failed edges and misses, in original coordinates. Moreover $\partial=K_L^\dagger B_L^\dagger$ kills $S_{\rm inv}$ and
+\begin{equation}\label{smallcycle}
+ \partial a=0,\quad \supp a\ \text{inside a connected region of diameter }
+               <c\ell\quad\Longrightarrow\quad a\in S_{\rm inv}
+\end{equation}
+for coarse side $\ell$ and fixed small $c>0$.
+\end{lem}
+\begin{proof}
+\emph{1. The local test.}
+Work at one prime. Since $M_LK_L=0$, $B_LK_L$ takes values in $W=B_L\ker M_L$. Pulling back the pairing shows that $\partial$ kills $W^\perp$. Conversely, for a support as in \eqref{smallcycle} choose a lift of the whole region and its fixed stencil inside a box shorter than a period in each direction. This is possible for small $c$ since coarse side lengths are comparable. No distinct stencil outputs in the lift coincide on reduction. Thus the zero equation holds over the Laurent ring. By Lemma~\ref{charge}, $B^\dagger\widetilde a=M^\dagger y$ for some finite $y$. Reduction annihilates $\ker M_L$, proving \eqref{smallcycle}.
+
+\emph{2. Potentials at representatives.}
+Use additive characters with values in $\Z/p^a$. Put $z=B_L^\dagger a$ and $\chi=J_{1,L}^\dagger z$. Away from missed local averages $K_L^\dagger z=0$. Let $Q$ send the free list of surviving edge letters and vertex relations to their prescribed columns in $C_L$. The flow condition is $\ker(N_{0,L}Q)\subseteq\ker(\chi Q)$. Consequently
+\[
+             N_{0,L}Qb\longmapsto\chi Qb
+\]
+is a well-defined character on the image of the boundary. It extends to the whole free vertex alphabet at the representatives by finite character duality, also at composite exponent. Indeed a circle-valued extension takes values in the $p^a$th roots by the exponent bound. Denote its components by $\lambda_v$. Thus each prescribed path from $v$ to $w$ has value $\lambda_w(T_\gamma t)-\lambda_v(t)$ on a letter $t$, and the prescribed vertex equations hold as well. This step imposes the consistency around long cycles, including the seam permutations.
+
+\emph{3. Fill in the fine vertices.}
+In an intact cell lift to a rectangle and transport from its representative $v$. For a path $\gamma$ to $x$ define
+\[
+             \lambda_x(T_\gamma t)=\lambda_v(t)+\chi(c_\gamma(t)).
+\]
+Transport is invertible. Two paths give the same result. After trivializing the permutations in this rectangle their difference is a cycle on the square grid, hence a sum of elementary square boundaries, by successively removing plaquettes from one side. Each such boundary lies in $\ker N_0$ on the infinite grid. Its $J_1$ image lies in $\ker M=\im K$ by \eqref{comparisonmaps}. Choose fixed expressions for the finitely many types. Then $\chi$ vanishes on these differences wherever the required local averages succeeded.
+
+Appending a single step proves the edge equation. For a vertex relation $b$ at $x$, the difference between its column at $x$, the edge carrying $b$ to $y$ and its transported relation at $y$ has zero boundary, with signs given by
+$N_0c_{xy}(b)=(T_{xy}b)_y-b_x$. Thus the sum of the old relation column and the edge minus the new column has zero $\chi$ by the same local argument. This propagates the vertex equation to every fine vertex. For adjacent good cells repeat the construction in their two-cell lift, using the prescribed path to reach the second representative. Its endpoint value already agrees by step 2. Path independence now gives every interface equation, including across a seam. Only a fixed coarse collar of failures is needed for these expressions. Extend $\lambda$ arbitrarily through the remaining cells.
+
+\emph{4. Return to the physical pairing.}
+Off a bounded enlargement we have $\chi=N_{0,L}^\dagger\lambda$. Pull back $I=J_1J_2+P_1M+KQ'$ for a fixed lift $Q'$ from \eqref{comparisonmaps}. The last term pulls back to zero there, and $N_0J_2=uM$ gives
+\[
+       z=M_L^\dagger y,\qquad y=P_{1,L}^\dagger z+u_L^\dagger\lambda
+\]
+on shrinking the good region by the fixed stencils. The $G$ component of $z$ is zero. Hence $D_L^\dagger y$ is supported in the enlarged failure set. Lemma~\ref{repair} gives a locally supported $y_1$ with this same image.
+
+Now $M_L^\dagger(y-y_1)$ vanishes everywhere on $G_L$ and annihilates $\ker M_L$. It descends through $B_L$, since $A_L\ker b_{P,L}\subseteq\im D_L$ by right exactness. By perfect pairing its descended character is a physical label in $W^\perp$. Its pullback agrees with $z$ outside a further fixed collar. Surjectivity of the onsite cover at each cell confines the difference of the physical labels to that collar. Take the union over the finitely many primes.
+\end{proof}
+
+\begin{lem}[Intersection of sparse supports]\label{intersect}
+On a bounded-degree grid of side $\ell$ and polynomially many cells $M'$, let $P$ be the direct sum of the finite abelian cell groups. Let $q:P\to P/S_{\rm inv}$ be the quotient by a subgroup killed by a homomorphism $\partial$ of bounded range and stencil degree satisfying \eqref{smallcycle}. For sufficiently small $p>0$ depending only on the stencil graph degree, and each $0<q_0\le1$, there exists a fixed $m$ such that independent Bernoulli-$p$ sets $A_1,\ldots,A_m$ can be coupled to a Bernoulli-$q_0$ set $E$ with
+\[
+          V=\bigcap_{j=1}^m qP(A_j)\subseteq qP(E)
+\]
+except with probability $O(M'e^{-c'\ell})$. The density restriction on $p$ is independent of $q_0$ and of the cell alphabets.
+\end{lem}
+\begin{proof}
+It suffices to treat $q_0\le1/2$. Stack the sets on $m$ layers. Join sites in the same or consecutive layers within a bounded distance so every constraint $\partial v_j=\partial v_{j+1}$ is supported on a clique. A tuple representing a common class satisfies these equations separately on each occupied component. On a component $D$ of size $n<c_4\ell$ the consecutive differences are in $S_{\rm inv}$ by \eqref{smallcycle}, for small enough $c_4$. The restricted tuple thus represents one class, zero if a layer is missed. Otherwise all classes it contributes have representatives on the projection $B_D$ of a sparsest layer, $|B_D|\le n/m$. Subtracting the restriction shows that even with other large components, clearing $D$ loses at most the additional group $qP(B_D)$.
+
+For any upward closed family of subgroups with indicator $f$, use stack density $s$ and independent extra sites $E_a$ of density $a$. Differentiate the finite product law
+\[
+                    F(s,a)=\E f(V+qP(E_a)).
+\]
+Each derivative is the sum of pivotal probabilities for its own bits. For a stack bit test the component when the bit is one. Components of size at least $c_4\ell$ cost in total at most $CmM'\sum_{n\ge c_4\ell} (C_5)^n s^{n-1}$ by tree walks. A smaller pivotal component must have $n\ge m$.
+
+For a fixed such component and pivot, clear the whole component, making the event false. Adding the extra sites of $B_D$ in fixed order makes it true, so some $y\in B_D$ is pivotal during addition. The ratio charging the original probability to that pivotal event is at most
+\[
+                 \frac{s^{n-1}}{(1-s)^n}
+                    [\min(a,1-a)]^{-n/m}.
+\]
+The pivot was omitted in the original test, with all other $n-1$ sites on. The target has all $n$ off. Hold everything else outside $B_D$ in the extra layer fixed, summing out all original choices in $B_D$. A target assignment witnessing pivotality has probability at least $\min(a,1-a)^{|B_D|}$. For fixed $y$ there are at most $mn (C_5)^n$ choices of shape and pivot rooted above $y$. Thus for $s\le p$, $q_0/2\le a\le q_0$,
+\[
+ \partial_s F\le
+ \left[\sum_{n\ge m}mn (C_5)^n
+   \frac{p^{n-1}}{(1-p)^n}(2/q_0)^{n/m}\right]\partial_a F
+                             + C_m M'e^{-c'\ell}.
+\]
+First choose $p$ small at fixed degree. Then the geometric tail makes the bracket at most $q_0/(2p)$ for large fixed $m$. Integrate along $a=q_0-s q_0/(2p)$, dropping the remaining extra sites at $s=p$. The excess probability of any upward closed family for $V$ over $qP(E_{q_0})$ is at most $C_m M'e^{-c'\ell}$. In the finite bipartite flow problem join ordered pairs by infinite-capacity arcs, with the two laws as supplies and demands. Taking upward closures bounds every cut deficit by this same error. Couple leftover mass arbitrarily.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{twelve}]
+Use a unit physical erasure window from Theorem~\ref{inputerase}, then $m$ intervals of Theorem~\ref{loopflags}, then the local averages of Corollary~\ref{localflags} for the checks and $BK$. Move the successful local averages to the input by covariance of the original channel. The middle intervals now act on their invariant domain. Their branches preserve it, and each successful flow average moves to the input through all earlier branches by covariance. The original erasure branch is covariant too. Equivalently extend the middle branches by the prescribed input pinching and move the local averages with them. A channel absorbing an input twirl has Heisenberg range in its commutant. All these expectations are diagonal on Pauli labels, including the initial site erasures. Thus a surviving label avoids its own erased sites and belongs to $S_{\rm inv}+P(A_j)$ in every interval by Lemma~\ref{survive}.
+
+Here is the order of choices. Choose $p$ in Lemma~\ref{intersect} from the coarse degree. The collars in Lemma~\ref{survive} have bounded coarse radius independently of the mesh. The dependency graph in Theorem~\ref{loopflags} uses a fixed number of colors and coarse neighborhoods, and the finitely many Laurent witnesses for elementary squares and relations have fixed fine radius. Each interval flag therefore forces boundedly many coarse sites, with boundedly many flags per site. Allocate small independent coins to all incidences, with union probability at most $p/2$ per stack site. Choose the prescribed flag density small enough to obtain the flag by thinning the all-coins event. This fixes the mesh $r$ and interval length. Choose $q_0>0$ as below, then $m$ by Lemma~\ref{intersect}. Only now choose the common fine miss probability $u$. A miss can force sites on every layer, but has at most $Cm$ incidences and the number reaching each site is now bounded. Allocate new independent incidence coins with union probability at most $p/2$ per site, taking $u$ small enough for the same thinning. Supplement the site unions independently to $p$. This constructs a product dominating stack with the right joint flag law, including the common misses. Each interval's flag law was independent of its input conditional on the miss set.
+
+For two copies enlarge the physical domain of each coarse cell by Clifford spread. The inverse Clifford also has bounded spread, since commuting with images of distant site algebras confines the inverse image. Orient every possible conflict between intersecting domains of opposite copies by an independent fair coin. Each cell wins all its conflicts with probability at least $g>0$ by bounded overlap. At every physical site allocate independent coins of small probability $p_0$ to incident cells of the opposite copy, supplementing their union to the exact physical erasure probability. A cell is selected only if it wins all orientations and all its opposite erasure coins fire. Its probability is at least $g p_0^{Cr^2}$. Thin to a common $q_0>0$. Within each copy the selection events use disjoint randomness across cells and are independent of its own erasures. The two selected domains are disjoint and each is erased in the other copy.
+
+Given its selection $E$, draw each copy's stack and flags by the conditional laws of Lemma~\ref{intersect} and the incidence construction. This preserves the required within-copy independence from its physical erasures. Except with exponentially small probability up to a polynomial factor, every surviving label has the form $a=s_a+d_a$ with $s_a\in S_{\rm inv}$ and $d_a$ supported in the selected domains. For labels $a,b$ of opposite copies,
+\[
+ \langle s_a,s_b\rangle=\langle d_a,d_b\rangle
+      =\langle a,d_b\rangle=\langle d_a,b\rangle=0 .
+\]
+These follow respectively by coisotropy, disjointness and the opposite erasures. Thus $\langle a,b\rangle=0$. The two retained Pauli algebras commute elementwise. In Heisenberg form compose the tensor product of the two unital completely positive maps into those algebras with the multiplication representation $X\otimes Y\mapsto XY$. This gives a joint channel. Replace both outputs by fixed states on coupling failure. Each marginal approximates the actual channel at a fixed time $t_0$ in trace norm, with arbitrary reference, to at most twice the failure probability. Polynomially many independent layers multiply the error by at most a polynomial, by union bound and tensoring these joint channels.
+
+Iterate to depth $k$. Each of $2^k$ leaves has error at most $k\,o_L(1)$ by telescoping. Apply the same reader to each leaf. The Bell insertion isometries with shared reference have off-diagonal Gram blocks of norm $1/2$ by contraction of the two normalized Bell vectors. The sum of their range projections therefore has norm at most $1+(2^k-1)/2$ by the block row sum bound. Averaging yields
+\[
+                  F(kt_0)\le1/2+2^{-k-1}+k\,o_L(1).
+\]
+Choose $2^{-k-1}<\delta$. This gives a strict gap for large sides. Later evolution is part of a possible reader. At the finitely many remaining sides, each fresh unit window has fixed positive probability of total erasure by \eqref{erasures}, after which entanglement is lost. The probability of avoiding total erasure decays geometrically. This proves the uniform ceiling.
+\end{proof}
+

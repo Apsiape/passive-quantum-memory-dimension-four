@@ -1,0 +1,256 @@
+{
+ "D9": {
+  "commuting_pairs": 108,
+  "divides_18_power": false,
+  "orbits_bruteforce": 44,
+  "sum_over_classes": 44
+ },
+ "digon_superoperators": [
+  {
+   "anchors": [
+    0
+   ],
+   "max_commutator": 3.3306690738754696e-16,
+   "max_selfadjoint_defect": 2.787522182230478e-14,
+   "ops": [
+    "left0",
+    "left1",
+    "pinch0",
+    "pinch1",
+    "right1"
+   ]
+  },
+  {
+   "anchors": [
+    1
+   ],
+   "max_commutator": 4.449557262054371e-16,
+   "max_selfadjoint_defect": 3.552713678800501e-14,
+   "ops": [
+    "left0",
+    "left1",
+    "pinch0",
+    "pinch1",
+    "right0"
+   ]
+  },
+  {
+   "anchors": [
+    0,
+    1
+   ],
+   "max_commutator": 2.2887833992611187e-16,
+   "max_selfadjoint_defect": 2.842170943040401e-14,
+   "ops": [
+    "left0",
+    "left1",
+    "pinch0",
+    "pinch1"
+   ]
+  }
+ ],
+ "edge_with_matter_at_both_ends": {
+  "B_dim": 16,
+  "configs": 54,
+  "gauge_orbits": 2,
+  "graph": "one edge + matter at 0 and 1",
+  "runs": [
+   {
+    "anchors": [
+     0
+    ],
+    "fixed_dim": 6,
+    "max_path": 1,
+    "max_residual_outside_B": 1.6653345369377348e-16
+   },
+   {
+    "anchors": [
+     1
+    ],
+    "fixed_dim": 6,
+    "max_path": 1,
+    "max_residual_outside_B": 1.6653345369377348e-16
+   },
+   {
+    "anchors": [
+     0,
+     1
+    ],
+    "fixed_dim": 2,
+    "max_path": 0,
+    "max_residual_outside_B": 1.6653345369377348e-16
+   }
+  ]
+ },
+ "path3_with_matter_at_2": {
+  "B_dim": 23,
+  "configs": 108,
+  "gauge_orbits": 1,
+  "graph": "path 0-1-2 + matter at 2",
+  "runs": [
+   {
+    "anchors": [
+     0
+    ],
+    "fixed_dim": 9,
+    "max_path": 3,
+    "max_residual_outside_B": 5.551115123125783e-16
+   },
+   {
+    "anchors": [
+     1
+    ],
+    "fixed_dim": 9,
+    "max_path": 1,
+    "max_residual_outside_B": 5.551115123125783e-16
+   },
+   {
+    "anchors": [
+     2
+    ],
+    "fixed_dim": 9,
+    "max_path": 2,
+    "max_residual_outside_B": 2.220446049250313e-16
+   },
+   {
+    "anchors": [
+     0,
+     1
+    ],
+    "fixed_dim": 3,
+    "max_path": 1,
+    "max_residual_outside_B": 5.551115123125783e-16
+   },
+   {
+    "anchors": [
+     0,
+     2
+    ],
+    "fixed_dim": 3,
+    "max_path": 1,
+    "max_residual_outside_B": 2.220446049250313e-16
+   },
+   {
+    "anchors": [
+     1,
+     2
+    ],
+    "fixed_dim": 3,
+    "max_path": 1,
+    "max_residual_outside_B": 2.220446049250313e-16
+   },
+   {
+    "anchors": [
+     0,
+     1,
+     2
+    ],
+    "fixed_dim": 1,
+    "max_path": 0,
+    "max_residual_outside_B": 2.220446049250313e-16
+   }
+  ]
+ },
+ "theta": {
+  "B_dim": 71,
+  "configs": 216,
+  "gauge_orbits": 11,
+  "graph": "theta (2 vertices, 3 parallel edges)",
+  "runs": [
+   {
+    "anchors": [
+     0
+    ],
+    "fixed_dim": 33,
+    "max_path": 1,
+    "max_residual_outside_B": 3.3306690738754696e-16
+   },
+   {
+    "anchors": [
+     1
+    ],
+    "fixed_dim": 33,
+    "max_path": 1,
+    "max_residual_outside_B": 3.3306690738754696e-16
+   },
+   {
+    "anchors": [
+     0,
+     1
+    ],
+    "fixed_dim": 11,
+    "max_path": 0,
+    "max_residual_outside_B": 3.3306690738754696e-16
+   }
+  ]
+ },
+ "triangle": {
+  "B_dim": 49,
+  "configs": 216,
+  "gauge_orbits": 3,
+  "graph": "triangle",
+  "runs": [
+   {
+    "anchors": [
+     0
+    ],
+    "fixed_dim": 27,
+    "max_path": 3,
+    "max_residual_outside_B": 5.551115123125783e-16
+   },
+   {
+    "anchors": [
+     1
+    ],
+    "fixed_dim": 27,
+    "max_path": 1,
+    "max_residual_outside_B": 5.551115123125783e-16
+   },
+   {
+    "anchors": [
+     2
+    ],
+    "fixed_dim": 27,
+    "max_path": 2,
+    "max_residual_outside_B": 3.3306690738754696e-16
+   },
+   {
+    "anchors": [
+     0,
+     1
+    ],
+    "fixed_dim": 9,
+    "max_path": 1,
+    "max_residual_outside_B": 5.551115123125783e-16
+   },
+   {
+    "anchors": [
+     0,
+     2
+    ],
+    "fixed_dim": 9,
+    "max_path": 1,
+    "max_residual_outside_B": 3.3306690738754696e-16
+   },
+   {
+    "anchors": [
+     1,
+     2
+    ],
+    "fixed_dim": 9,
+    "max_path": 1,
+    "max_residual_outside_B": 3.0531133177191805e-16
+   },
+   {
+    "anchors": [
+     0,
+     1,
+     2
+    ],
+    "fixed_dim": 3,
+    "max_path": 0,
+    "max_residual_outside_B": 3.0531133177191805e-16
+   }
+  ]
+ }
+}

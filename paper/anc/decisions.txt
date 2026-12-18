@@ -1,0 +1,11 @@
+face {"period": 2, "tested": {"1": true, "2": true}, "cofinite": true, "infinite": true}
+edge {"period": 1, "reason": "E=0", "cofinite": false, "infinite": false}
+haah_stack {"period": 1, "reason": "E=0", "cofinite": false, "infinite": false}
+sheared {"period": 2, "tested": {"1": true, "2": true}, "cofinite": true, "infinite": true}
+order_three {"period": 6, "tested": {"1": false, "2": false, "3": true}, "cofinite": false, "infinite": true}
+thick {"period": 4, "tested": {"1": true, "2": true, "4": true}, "cofinite": true, "infinite": true}
+even_only {"period": 4, "tested": {"1": false, "2": true}, "cofinite": false, "infinite": true}
+filtered {"period": 2, "tested": {"1": true, "2": true}, "cofinite": true, "infinite": true}
+mixed_degree {"period": 14, "tested": {"1": true, "2": true}, "cofinite": true, "infinite": true}
+face_and_edge {"period": 4, "tested": {"1": true, "2": true, "4": true}, "cofinite": true, "infinite": true}
+stars_only {"period": 2, "tested": {"1": false, "2": false}, "cofinite": false, "infinite": false}

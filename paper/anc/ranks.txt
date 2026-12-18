@@ -1,0 +1,16 @@
+Pauli triple signs and six exact partition ratios agree.
+Five cyclic picture sums agree. L=6, offset 3 has two false pictures of size 6.
+Two star species leave exactly one parity at sides 2, 3 and 4.
+Doubled-label shear: two overlapping rows, 256 labels and 65536 pairings pass.
+face independent log2(r_L), L=1..4 [6, 6, 6, 6]
+sheared independent log2(r_L), L=1..4 [6, 6, 6, 6]
+order_three independent log2(r_L), L=1..4 [0, 0, 12, 0]
+thick independent log2(r_L), L=1..4 [6, 12, 6, 12]
+even_only independent log2(r_L), L=1..4 [0, 6, 0, 6]
+filtered independent log2(r_L), L=1..4 [6, 6, 6, 6]
+mixed_degree independent log2(r_L), L=1..4 [6, 6, 6, 6]
+edge independent log2(r_L), L=1..4 [0, 0, 0, 0]
+haah_stack independent log2(r_L), L=1..4 [0, 0, 0, 0]
+stars_only independent log2(r_L), L=1..4 [0, 0, 0, 0]
+face_and_edge independent log2(r_L), L=1..4 [6, 6, 6, 6]
+All 44 independent log2(r_L) values match half the finite commutator rank.

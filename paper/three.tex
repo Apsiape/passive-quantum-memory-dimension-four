@@ -1,0 +1,390 @@
+\section{The cost of storing a qubit in three dimensions}\label{three}
+
+The entropy budget of a write can be spent unevenly. For instance a writer might prepare a single sheet inside a three-dimensional sample. We will charge for retaining incompatible observables wherever they are carried, without choosing a sheet or a reader in advance.
+
+Here $I_R$ is the reference identity. In the module arguments $R$ denotes the Laurent ring over $k=\Z/p^a$. Use the scalar bath and the Clifford scope of Section~\ref{scope} on a cubic torus. Define
+\[
+ D_{\rm in}=\D{\rho_0}{\tau},\qquad \tau=\gamma\otimes I_R/2,\qquad
+ W_0=B_L\im K_L\subseteq W
+\]
+at each prime in \eqref{pmaps}. We call a joint write \emph{locally invariant} if it is invariant under the power averages of the translates of the bounded columns $BK$ at every prime. These generate the reductions of all finite Pauli labels commuting with the check translates on the infinite lattice. Indeed a zero syndrome lifts through $D$, and $S^\perp=S_0^\perp$. Invariance under all bounded local Pauli symmetries thus suffices. No converse about lifetime is intended.
+
+A \emph{planar component} means a dimension-one minimal prime of the support of $T$ from Lemma~\ref{charge} containing two binomials $x^u-1,x^v-1$ with linearly independent exponent vectors. This definition uses original lattice coordinates and is unchanged under unimodular monomial substitutions.
+
+\begin{mainthm}[Three-dimensional preparation bound]\label{h}
+For $0<\beta<\infty$, $0<\delta<1/2$ and every periodic commuting Pauli pool on cubic three-tori under the scalar bath with the basis changes of Section~\ref{scope}, $F(t)\ge1/2+\delta$ implies
+\begin{equation}\label{threebound}
+ t\le C\left(1+\log(1+D_{\rm in})+
+                  \frac{D_{\rm in}}{L\log(2+L)}\right).
+\end{equation}
+For locally invariant writes one may omit $\log(1+D_{\rm in})$. In the absence of planar components at every prime one may replace the denominator by $L^{1+\xi/2}$ for some $\xi>0$. Constants depend only on the pool, local bounds, spread, temperature, rates and margin, uniformly in the energy coefficients, side, write and reader.
+\end{mainthm}
+
+For example, locally invariant writes with $D_{\rm in}=O(L\log(2+L))$ have bounded lifetime. The proof will extract a random sample of short commutation tests from the noise. The samples are used only to expand a density matrix. There is no communication to the decoder. A statistical estimate explains the logarithm in the denominator.
+
+\subsection{Estimating a product from a fraction of its letters}
+
+\begin{lem}[Common product]\label{estimator}
+Consider $N$ finite lists of roots of unity of bounded order, each list with the same product. Sample each occurrence independently with probability $0<p_*<1$. If the total number of nonidentity letters is at most $c_*N\log N$, a rule recovers the common product with error at most $C e^{-c\sqrt N}$ for sufficiently small fixed $c_*>0$. The guarantee is uniform over deterministic lists.
+\end{lem}
+\begin{proof}
+Use the group of roots of a fixed common order. For a nonidentity letter $\lambda$ take a disk automorphism $z_\lambda$ fixing $1$ and sending $-1$ to $\lambda$. Conjugate an imaginary translation by $(1+w)/(1-w)$, which takes $1$ to infinity and $-1$ to zero. Since the derivative at $1$ is positive, on a fixed small disk about a real $a_0<1$ close to one all $u_\lambda=(z_\lambda-1+p_*)/p_*$ have modulus at most $r<1$. With true and sampled counts $k_{i\lambda},B_{i\lambda}$ write
+\[
+ F_0(w)=N^{-1}\sum_i\prod_{\lambda\ne1} z_\lambda(w)^{k_{i\lambda}},
+ \qquad
+ \widehat F_0(w)=N^{-1}\sum_i\prod_{\lambda\ne1} u_\lambda(w)^{B_{i\lambda}} .
+\]
+Independent thinning makes the second function unbiased for the first. Its summands there have modulus at most one and uniformly bounded derivatives since $\sup_j jr^{j-1}<\infty$. Use a mesh of spacing a small multiple of $N^{-1/5}$. The bounded-variable exponential tail on real and imaginary parts gives failure at most $C N^{2/5}\exp(-cN^{3/5})$ for uniform error $N^{-1/5}$, by interpolation. Indeed a centered variable from an interval of length two has log moment generating function at most $s^2/2$ since the variance under every exponential tilt is at most one.
+
+Search the finite list of possible nonidentity counts within budget for any common-product explanation with this accuracy, returning an arbitrary answer if none exists. The half-difference $G$ of two fitting functions is bounded by one on the unit disk and by $N^{-1/5}$ on the small disk. In the coordinate $\zeta=(w-a_0)/(1-a_0 w)$ the latter contains $|\zeta|\le r_*$ for fixed $r_*>0$. Comparing $\log|G|$ to its harmonic radial majorant on the intervening annulus gives
+\[
+ |G(w)|\le (N^{-1/5})^{\log|\zeta|/\log r_*}.
+\]
+At $w=-1+d$ the exponent is at least $c d$ for small $d$. Choose $d=C_*/\log N$ so the difference of the two functions there is less than a third of the minimum distance between distinct roots. Telescoping each product, its average differs from its value at $-1$ by at most $C d\sum k_{i\lambda}/N$. Choose $c_*$ sufficiently small that each such error is less than a third of that distance. Thus the predictions agree. Enlarge $C$ for small $N$.
+\end{proof}
+
+\subsection{Labels in a noisy state}
+
+Work at a faithful joint state $\rho$ along the evolution. Use $Z_\rho=\sqrt\rho\,\tau^{-1/2}$, the entropy production $\calP$ of Lemma~\ref{production}, and the positive expansion $\tau=\sum_\omega\tau_\omega$ of Section~\ref{expansion}. Put
+\[
+ v_\omega=Z_\rho\tau_\omega^{1/2},\qquad
+ \rho=\sum_\omega v_\omega v_\omega^\dagger .
+\]
+Expand the vectors in orthonormal material Paulis tensored with a reference matrix basis. Their squared coefficients define a law on masks and labels. Use original labels, conjugating physical operators by the prescribed change of basis. Under local invariance every occurring material label $a$ lies in $W_0^\perp$. The dynamics is covariant under these conjugations and each summand of the Gibbs expansion is invariant.
+
+\begin{lem}[Sampling and representative size]\label{sample}
+For a mask-dependent list of bounded local Pauli words preserving $\tau_\omega$, with bounded incidence per site counting occurrences, the expected number of nontrivial commutation phases with $a$ is at most $C\calP$. One unit of scalar evolution permits orthogonal splitting of each $v_\omega$ by the phases of an independently sampled fraction $p_*>0$ of the words before summing outer products and applying the remaining channels.
+
+Except on masks of probability at most $CL^3e^{-c\log^2 L}$, each primary label has a representative
+\begin{equation}\label{repr}
+ e=B_L^\dagger a-M_L^\dagger y,\qquad
+ \E\left[1_{\rm good}\sum_{\rm primes}|\supp e|\right]\le C\calP .
+\end{equation}
+Here $y$ is linear in the label on a fixed mask.
+\end{lem}
+\begin{proof}
+\emph{1. Count the visible phases.}
+The coefficient law has total mass $\sum_\omega\|v_\omega\|_2^2=\tr\rho=1$. Write $q_\omega(a)$ for the mass at a material label after summing over the reference index. A word $U$ in the list for $\omega$ commutes with $\tau_\omega^{1/2}$. Its conjugation eigenvalue on label $a$ is a root of unity $\chi_U(a)$. Hence
+\[
+ \sum_a q_\omega(a)|1-\chi_U(a)|^2
+    =\|Uv_\omega U^\dagger-v_\omega\|_2^2
+    =\|[U,Z_\rho]\tau_\omega^{1/2}\|_2^2 .
+\]
+Nonidentity phases have distance from one bounded below by the fixed alphabet. For each possible local word at a position, sum the weights of the masks selecting it, with repetitions. This sum is at most $C\tau$ by the incidence bound. There are boundedly many words at that position since the support radius and alphabet are fixed. Apply \eqref{local} to each fixed word after the basis change, sum using bounded overlap, and use \eqref{prod}. This gives the first expectation without any independence of the mask and label.
+
+\emph{2. Sample occurrences using physical erasures.}
+Use the unit window of Theorem~\ref{inputerase}, whose bounded-neighborhood and incidence arguments apply in this dimension. In physical coordinates there are still at most $D$ incidences at a site and $b$ sites per word, for fixed $D,b$. Conditional on $\omega$, give each occurrence at each site an independent Bernoulli coin of parameter $q$ so small that $1-(1-q)^D\le p$, the erasure probability. Declare a site erased if any of its coins fires. If its current erasure probability is $p_x$, erase it also on a fresh coin of parameter $(p-p_x)/(1-p_x)$ when still unerased. The resulting site law is independent Bernoulli-$p$ for every mask. An occurrence succeeds if all its own coins fire. Thin with fresh randomness to probability $p_*=q^b$. These samples are independent even for repeated words, and conditionally independent of the label given the mask.
+
+For a fixed outcome let $E$ be the product of the selected site erasures. Then $E\circ\operatorname{Ad}(U)=E$ for each successful word. Split $v_\omega=\sum_\lambda v_{\omega,\lambda}$ into the simultaneous conjugation eigenspaces of the sampled words. Conjugation by a distinguishing word multiplies $v_{\omega,\lambda}v_{\omega,\mu}^\dagger$ by a nonidentity phase when $\lambda\ne\mu$, so $E$ kills that cross term. Thus one may sum the separate outer products after splitting. Averaging the unchanged erasure law on each mask and applying the remaining channel recovers the original evolution. The split is an identity for this decomposition of $\rho$.
+
+\emph{3. Construct the representative.}
+Work at one prime with the enlarged $S$ and the cover $F$ in \eqref{pmaps}. The support bound of Lemma~\ref{charge} puts $(p)$ outside $\supp T$. Thus $\operatorname{ann}T$ contains a polynomial with a unit coefficient. Normalize as in \eqref{frobenius}. For a translated basis vector $f$ of $F_L$ use Lemma~\ref{word} on $c_f=\pi f$, evaluating its residuals on the original checks. Each residual needs only boundedly many deletions at a translated stencil. Choose the first pair of scales hiding every residual, in the order of Section~\ref{comparison}. When the digit set is empty use the fixed exact word.
+
+For one call the separated offsets give at least $c h^2$ disjoint trials through large level $h$, up to a cutoff proportional to $\log L$. At each check eigenvector each trial has success probability at least a fixed positive constant. Thus \eqref{tail} and a union bound over $O(L^3)$ calls and finitely many primes give failure probability at most $CL^3e^{-c\log^2 L}$. To pass to the present law use \eqref{order} and
+\[
+        \sum_{\omega\in\mathcal A}\|v_\omega\|_2^2
+        =\tr Z_\rho^\dagger Z_\rho\sum_{\omega\in\mathcal A}\tau_\omega .
+\]
+On a good mask define $r:F_L\to P_L$ on the coefficient basis by these choices, extending linearly over $k=\Z/p^a$. No translation invariance of $r$ is required. The syndrome of $B_L-rM_L$ equals $(\pi_L-\eps_Lr)M_L$, supported on hidden patterns. Its columns preserve $\tau_\omega$. Their commutation exponents with $a$ are exactly the entries of
+\[
+             (B_L-rM_L)^\dagger a=B_L^\dagger a-M_L^\dagger r^\dagger a .
+\]
+In particular $y=r^\dagger a$ is linear at fixed mask.
+
+\emph{4. Sum over the long corrections.}
+The columns just used can be long. For one column type at $x$ fix the tuple $\alpha$ of choices in its bounded stencil, of largest level $h$. On a good mask giving this tuple some specified call reached $h$, so \eqref{tuple} bounds the sum of its selecting weights by $Ce^{-ch^2}\tau$. Apply step 1 to the fixed column $U_{x,\alpha}$ with this sum \emph{before} expanding the word. Its contribution is at most $Ce^{-ch^2}\|[U_{x,\alpha},Z_\rho]\|_\tau^2$.
+
+For a tuple of level $h$ there are $n\le Ce^{Ch}$ letters with peak at most $C(1+h)$. Write $U_{x,\alpha}=u_n\cdots u_1$. The prefix bound following \eqref{regroup} and Cauchy--Schwarz give
+\[
+ \|[U_{x,\alpha},Z_\rho]\|_\tau^2
+    \le n e^{C(1+h)}\sum_{i=1}^n\|[u_i,Z_\rho]\|_\tau^2 .
+\]
+At each step the original letter is at a fixed offset from $x$. Its physical image has bounded support by the spread assumption. Thus summing \eqref{local} over $x$ at that step costs at most $C\calP$ by \eqref{prod}, extending the formal word to all translates even where it was never chosen. There are at most $C(1+h)^C$ tuples through level $h$. The total is bounded by
+$C\calP\sum_{h\ge0}(1+h)^C e^{-ch^2+C'h}$.
+Each occupied site has a nonzero entry, so the phase gap and the finite sum over types and primes prove \eqref{repr}. Only the bounded words of step 2 are sampled.
+\end{proof}
+
+
+\subsection{Routing relations with a finite cokernel}
+
+There is one extra obstruction to the local repair of Lemma~\ref{repair} in three dimensions. Set $Q=\ker\pi$, $D=i b_Q$ with $i:Q\hookrightarrow F$, $b_Q:G\to Q$. The obstruction is
+\[
+ A_0=\coker(i^*:F^*\to Q^*)\simeq\Ext^1(J,R)
+\]
+up to inversion. Since $J$ is a second syzygy, this Ext is supported in height at least three by dimension shifting as in Section~\ref{tor} and \cite[Lemma~59]{ry}. Thus $A_0$ is finite. Indeed the Noetherian annihilator quotient has dimension zero, hence finite length, and the residue fields are finite by the Nullstellensatz over $\F_p$ (Stacks Project, \href{https://stacks.math.columbia.edu/tag/00FV}{Tag 00FV}). A finite generating set finishes the argument.
+
+Consider any presentation $N:C_1\to C_0$ of such a finite module by finite free Laurent modules over $k=\Z/p^a$. Use the graph presentation $D':H_1\to H_0$ of Section~\ref{alphabet} with symbols for elements of $A_0$, now with three directions. Onsite columns list every relation in the free coefficient module on these symbols. Choose free lifts $u_j:C_j\to H_j$, $v_j:H_j\to C_j$ inducing the identity on cokernels in degree zero, and a correction $P_1:C_0\to C_1$ satisfying
+\[
+ D'u_1=u_0 N,\qquad Nv_1=v_0D',\qquad NP_1=1-v_0u_0 .
+\]
+These lifts exist columnwise. All their stencils are fixed.
+
+\begin{lem}[Routing sources]\label{sources}
+If $t\in\im N_L$, one can solve $N_L z=t$ within a fixed collar of any connected lattice network containing $\supp t$ and three coordinate windings through one common vertex.
+\end{lem}
+\begin{proof}
+Move each term of $u_0t$ to the network by a bounded path, then along it to the common vertex. Each subtraction of a graph boundary carries the symbol by the corresponding permutation. Let $a$ be the sum of the resulting symbols evaluated in $A_0$. Evaluation modulo $\sum_i(x_i^L-1)A_0$ descends to the torus cokernel, which is exactly this quotient by right exactness. Thus $a$ is a sum of differences under period permutations. More explicitly, $a=\sum_i(x_i^{-L}-1)a_i$ since inverse and forward differences have the same image. Send $[a_i]$ once around winding $i$ using inverse transport for a positive step. The resulting differences leave a relation at the base, supplied by an onsite column. This gives $D'_L z'=u_0t$ on the thickened network. Now $v_1z'+P_1t$ solves the desired equation with only bounded extra spread. Here and below fixed matrices acting on periodic arrays are implicitly reduced.
+\end{proof}
+
+\begin{lem}[Routing a kernel]\label{winds}
+Every element of $\ker N_L$, modulo reductions of $\ker N$, has a representative within a fixed collar of the three coordinate loops through any specified vertex.
+\end{lem}
+\begin{proof}
+First work in the graph presentation. Cut a fundamental cube at the specified base and choose a rooted spanning tree using no seam edge. Fix the lift of each vertex given by the cube. Replace each oriented edge carrying a symbol by the path from its tail back along the tree to the base, then around the corresponding signed coordinate loop if the edge crosses a seam, then down the tree to its head. Transport the initial symbol along the replacement. In the lift the endpoints, including the final symbol, are exactly those of the original edge. The difference of these chains therefore reduces from $\ker D'$. The argument applies linearly, including to reversed edges.
+
+An onsite relation $r$ at a vertex can be carried to the base as well. On its path to the base the chain with input $r$ has boundary $T_{\rm path}r-r$ at the two ends. The transported sum is another onsite relation since transport permutes symbols by an automorphism of $A_0$. Replace the original column by that relation at the base minus the path chain. Again the difference lifts to the infinite kernel. The resulting conserved chain has only tree edges off the loops and relations only at the base. Separate the complete loop chains, whose boundaries are supported at the base. On the remaining tree each leaf away from the base has zero net symbol in the free alphabet, so its edge coefficient vanishes by invertibility of transport. Successively stripping leaves removes the tree. This leaves exactly the claimed support.
+
+For $z\in\ker N_L$, apply this construction to $u_1 z$. Mapping back by $v_1$ preserves reductions of infinite kernels. Finally $1-v_1u_1-P_1N$ has columns in $\ker N$ and $P_1N_Lz=0$. This proves the claim for the original presentation.
+\end{proof}
+
+\subsection{How often can sparse representatives fail to commute?}
+
+\begin{lem}[Sparse commutations]\label{sparse}
+For $a_1,a_2\in W_0^\perp$ admitting representatives \eqref{repr} of sizes $n_1,n_2=o(L^2)$, both labels are in $W$ for sufficiently large $L$, and with $\theta_v$ denoting translation,
+\[
+ |\supp H|\le C n_1 n_2,\qquad
+                 H(v)=\langle a_1,\theta_v a_2\rangle .
+\]
+The bracket is the finite-period commutation exponent at this prime.
+\end{lem}
+\begin{proof}
+\emph{1. Discard locally exact components.}
+For either label write $z=B_L^\dagger a$ and $e=z-M_L^\dagger y$. Then $K_L^\dagger e=0$. Join occupied sites within a fixed distance greater than twice the stencil radius of $K^\dagger$. Each component solves that equation separately. A component of diameter below $cL$ for small fixed $c$ lifts with its stencil and can be removed by changing $y$, using Lemma~\ref{charge}. All such components may be removed at once since their equations are separate and the corrections add. A remaining component has at least $c'L$ sites, since its spanning paths have bounded steps. Thus only $O(n/L)$ components remain, where $n$ is the original size. Keep the notation $e,y$ for the reduced representative and its potential.
+
+\emph{2. Put the correction on a network.}
+Take a free cover $L_0:F_0\to Q^*$. For the auxiliary block $e_G=D_L^\dagger y$ we can choose $t$ with
+\[
+ (b_Q^*L_0)_L t=e_G,\qquad (L_0)_L t=(i^*)_Ly,\qquad
+                   \supp t\subseteq(\supp e_G)^{+C}.
+\]
+Indeed $X_0=G^*/b_Q^*Q^*$ embeds indefinitely as in Lemma~\ref{syz}, which also gives the reduced injection of $b_Q^*$. Over the integer Laurent ring shift Ext of degrees at least two beyond degree four along these embeddings. The global dimension is at most four by adjoining three variables as in Lemma~\ref{repair}. Thus $X_0$ has projective dimension at most one there. Apply the integer splitting proof of that lemma to $b_Q^* L_0$ in place of $D^\dagger$ to get the support and the first equality. Injection gives the second.
+
+In particular no sparse preimage under $i^*$ is being assumed. It is the right hand side $t$ that has been localized. Lift $i^*$ through $L_0$ to $I_0$, and take $L_1$ generating $\ker L_0$. Now $N=[I_0,L_1]$ presents $A_0$. By right exactness $t\in\im N_L$. Any solution $N_L(y',u)=t$ has $D_L^\dagger y'=e_G$. In particular
+\[
+                 e+M_L^\dagger y'=B_L^\dagger a',\qquad
+                              a'-a\in W^\perp .
+\]
+For the descent, the auxiliary block is zero and $A_L\ker b_{P,L}\subseteq\im D_L$ by $\pi A=\eps b_P$ and right exactness. Thus $M_L^\dagger(y'-y)$ kills $\ker B_L$. Perfect onsite duality gives $a'$, supported near $e,y'$, and pairing with $\ker M_L$ proves the membership. Lemma~\ref{sources} lets us choose the network carrying this correction.
+
+\emph{3. Route the annihilator on a triple.}
+Conversely for $w\in W^\perp$ finite character extension gives $B_L^\dagger w=M_L^\dagger y$. Then $(i^*)_L y=0$ by reduced injection. Complete $y$ to an element of $\ker N_L$. Lemma~\ref{winds} represents $w$ near any loop triple modulo $W_0$. Indeed infinite kernel terms descend by the same argument before reduction, and their physical images pair trivially with $B\ker M=S^\perp$. They belong to $S^{\perp\perp}=S\subseteq S^\perp$ and so reduce into $W_0$.
+
+\emph{4. Prove membership in $W$.}
+Choose a fixed mesh length $b$ large compared with the preceding collars. On each axis take cyclic intervals of lengths between $b$ and $2b$. Use their endpoints for the first grid and rounded midpoints for the second. A line from each grid has at least one common fixed coordinate direction and in it the two values differ by at least $b/2-1$. Thus the grid lines, including their routing collars, are disjoint across the grids. Each grid contains $\asymp L^3$ vertices and $\asymp L^2$ lines of each direction, with constants depending on $b$.
+
+Write $S_i$ for the retained occupied sites. Connect each site and all nearby sources of step 2 to a nearest vertex of its grid by paths of length $O(b)$, choosing ties deterministically. These connectors and their routing collars lie within a fixed radius of $S_i$. Route $a_1$ using the entire first grid and these connectors. At a uniform vertex of the second grid, each coordinate loop has its transverse pair uniform among $\asymp L^2$ choices. The probability that the loop triple with its collar meets the first support or its connectors is at most $C n_1/L^2=o(1)$. It misses the first grid automatically. Step 3 therefore represents any $w\in W^\perp$ disjointly from the repaired $a_1$. Replacing $w$ modulo $W_0$ does not affect its pairing with $a_1\in W_0^\perp$. Replacing $a_1$ modulo $W^\perp$ then has no effect because the new representative of $w$ lies in $W^\perp+W_0\subseteq W$. Thus $a_1$ pairs trivially with $W^\perp$, proving $a_1\in W$ by perfect duality. Interchanging the grids gives $a_2\in W$.
+
+\emph{5. Find a connected grid after deletions.}
+Delete $m=o(L^2)$ vertices of either abstract grid, together with incident edges. Let $U,V$ be independent uniform original vertices. Move from $U$ to $V$ by changing coordinates successively along grid lines. On each of the three segments the two fixed coordinates are independent uniforms, even when one comes from $U$ and one from $V$. At most $m$ transverse pairs in a direction lie on a damaged line. The path therefore survives with probability at least $1-Cm/L^2$. If $f_j$ are the component sizes divided by the original vertex count, then
+\[
+                  1-Cm/L^2\le\sum_j f_j^2\le\max_j f_j .
+\]
+This counts a deleted endpoint as a failure. A uniform original vertex has all three lines intact with probability at least $1-C'm/L^2$ by the same line count. The largest component therefore contains such a vertex, hence a full loop triple. These conclusions hold for every deletion set of this size.
+
+\emph{6. Count the exceptional translations.}
+Translate $S_2$ by a uniform $v$ and the grid pair by an independent uniform $u$. In the common grid frame the two support translations are $-u$ and $v-u$. They are independent uniform translations because this change of variables is bijective. Delete from each grid all vertices within a fixed large multiple of $b$ of the opposite occupied sites. Choose this radius to keep surviving edges and their collars clear of the opposite sites, sources and connectors, whose extents are bounded in mesh units. The deletion counts are at most $C n_2$ and $C n_1$, respectively.
+
+Mark one site in each retained component before translating. Conditional on the second translated support, the first grid's deletions and largest component are fixed. Each translated first mark is uniform. A nearest grid vertex has at most $C b^3$ sites projecting to it, so by step 5 the probability that any first mark misses the largest component is at most
+\[
+                  C(n_1/L)(n_2/L^2).
+\]
+No independence of marks is needed. The reverse estimate follows by the other conditioning. For a sufficiently large fixed $C_0$ the probability that the two translated supports come within $C_0$ is at most $C n_1n_2/L^3$ by a union bound over pairs of sites.
+
+Outside these events all occupied sites project to their respective largest components. Indeed consecutive sites along a component have bounded separation. Their projections join by a bounded number of coordinate edges staying in a fixed collar of the sites. Choose $C_0$ after the deletion radius so none of these edges meets a deletion, and follow the path to the mark. With this choice the two sets of connectors also miss each other. Each surviving network carries a triple by step 5. The two repairs are disjoint by construction, and preserve the pairing by step 4 and $W^\perp\subseteq W$. Thus $H(v)\ne0$ forces an exceptional event for every grid translation $u$. Averaging over both translations gives $|\supp H|/L^3\le Cn_1n_2/L^3$, as claimed.
+\end{proof}
+
+
+\subsection{A recurrence with more than linear growth}
+
+The array $H$ of Lemma~\ref{sparse} is killed by $\operatorname{ann}T$, with translations acting forward on the argument. For $c$ in that ideal lift $M J_c=cI$. The columns of $J_cM-cI$ are in $\ker M$. Thus for $z=B_L^\dagger a_1$ we have $c^\dagger z=M_L^\dagger J_{c,L}^\dagger z$. It follows that $c^\dagger a_1\in W^\perp$, while every translate of $a_2$ lies in $W$.
+
+If $H\ne0$, multiply by the largest power of $p$ leaving a nonzero array. Identify $p^{a-1}k$ with $\F_p$, obtaining $h$ killed by the reduction $I$ of $\operatorname{ann}T$ modulo $p$, with $\supp h\subseteq\supp H$. Use $X,Y,Z$ for Laurent variables here. In suitable unimodular coordinates $I$ contains
+\[
+                         f(X,Z),\quad g(Y,Z)
+\]
+monic of positive degree in the indicated first variables with unit constant coefficients. To see this, take relatively prime elements of $I$ by height at least two and prime avoidance. The unit ideal already excludes $h$. Separate the exponents of the first element by a primitive functional and complete it to coordinates. Monomial scaling makes it monic in $X$ with unit constant term. In its quotient, finite free over the remaining two variables, the determinant of multiplication by the second element is nonzero by coprimality and belongs to $I$ by the adjugate identity. Separate its exponents similarly in the two remaining variables. The quotient by $I$ is now finite over $\F_p[Z^{\pm1}]$. Take monic relations for $X,X^{-1}$ by the determinant trick. Shift the latter to have constant term one, adding a sufficiently high shift of the former to get both required ends. Do the same for $Y$. The cubic period lattice is unchanged by each substitution.
+
+Write $f=f_1f_2$ with $f_1$ the product of all factors having collinear exponent support, with multiplicities. Define $g_1,g_2$ similarly. Each factor has unit ends after normalization. We will show for some $0<\xi<1$ that
+\begin{equation}\label{growth}
+        |\supp h|<c L^{2+\xi}\quad\Longrightarrow\quad
+                             f_1 h=g_1 h=0 .
+\end{equation}
+
+\begin{lem}[Spreading on a line]\label{width}
+For nonunit $f_2$, use the state of $\deg_X f_2$ consecutive columns in the recurrence $f_2 u=0$ on the infinite $Z$-line. There is $\eta>0$ such that a nonzero finite state of width at most $\eta q$ has width greater than $\eta q$ after $q=p^j$ steps, for all sufficiently large $j$.
+\end{lem}
+\begin{proof}
+Both directions have finite propagation speed $v_0$ since both ends are units. Use multiplication by $X$ in the quotient by $f_2$. Its transpose companion is conjugate to it by the pairing taking the coefficient of $X^{\deg_X f_2-1}$ in a product. That pairing has antidiagonal ones and zeros on one side, so both changes have bounded range. Failure would give a sequence
+\[
+                    X^q P=Z^b Q\pmod{f_2}
+\]
+with nonzero representatives of $X$-degree below $\deg_X f_2$, $Z$-exponents $o(q)$ in absolute value after centering and $|b|=O(q)$ by propagation. Pass to a subsequence with $b/q\to\theta$. Choose a fixed irreducible $f_0$ whose multiplicity in $P$ falls short of its multiplicity in $f_2$. Cancel that power, also the exact power in $Q$ since both shifts are units. Widths still satisfy the same bounds by additivity of extreme degrees. Both sides are now nonzero modulo $f_0$.
+
+Write $f_0=\sum c_{ij}X^i Z^j$ with $0\le i\le d_0$. Frobenius and substitution give
+\[
+                  \sum c_{ij} Z^{qj+bi}Q^i P^{d_0-i}=0\pmod{f_0}.
+\]
+Reduction in the $X$-basis adds only bounded range to the $o(q)$ widths. Distinct values of $j+\theta i$ thus occupy disjoint groups of intervals. The extreme group vanishes separately. Substituting back, cancelling $P^{d_0}$ and using injectivity of Frobenius in the domain shows that $f_0$ divides its extreme face polynomial. That face has width zero in this functional, while $f_0$ has positive width by noncollinearity. Widths add under multiplication, a contradiction.
+\end{proof}
+
+\begin{lem}[Growth across scales]\label{scalegrowth}
+A nonzero periodic solution of $f_2 u=0$ on an $L$ by $L$ torus occupies at least $c L^{1+\xi}$ sites for some $\xi>0$. Consequently \eqref{growth} holds.
+\end{lem}
+\begin{proof}
+Let $S_t$ be the occupied positions in the consecutive-column state at $t$, always nonempty by invertibility. For $2r+1\le L$ the circular count
+\[
+             N_r(S)=\frac{|S+[-r,r]|}{2r+1}
+                  =\sum_{\text{cyclic gaps }a}\min\{1,a/(2r+1)\}
+\]
+decreases weakly in $r$. Take sufficiently large $q=p^j\le c_0L$. Split at gaps greater than $bq$ for fixed $b>4v_0+4$. Write $D$ for the span of one cluster, using $D=L$ if no gap splits. Evolve each cluster separately for $q$ steps. Distinct images are separated by at least $(b-2v_0)q$, so their counts add at $r=\lfloor c_2 q\rfloor$ with $c_2$ small.
+
+The sum of a cluster's count and its image count at $r$ is at least three. For $D\le\eta q$ lift the propagation cone to the line and apply Lemma~\ref{width}. The image contains two sites more than $2r$ apart in circular distance. For $D>\eta q$ the original cluster has two such sites. Indeed follow it from one end until distance $\eta q/2$ is reached, overshooting by at most $bq$, choosing $c_2\ll\eta$ and $c_0$ small. The image is nonempty. Truncating the internal gaps, each at most $bq$, gives the further lower bound $D/(C_3q)$ for the original count.
+
+At $R'=\lceil C_4 q\rceil$ the two containing intervals give an upper bound $2+(2D+2v_0 q)/(2R'+1)$, also valid without a splitting gap. Choose $C_4\ge10\max(C_3,v_0,1)$ and then decrease $c_0$ so $2R'+1\le L$. With $x=D/(C_3q)$ the coarse and fine sums $A,B$ satisfy
+\[
+ A\le 2.1+0.1x
+ \le\begin{cases}2.4 & x\le3,\\ 0.8x & x\ge3,\end{cases}
+ \qquad B\ge\max(3,x)\ge\tfrac54 A .
+\]
+Fine counts add, coarse counts are subadditive, and $t\mapsto t+q$ permutes columns. Thus with $V(r)=\sum_t N_r(S_t)$,
+\[
+ V(0)\ge V(r_1)\ge\tfrac54 V(R'_1)\ge\tfrac54 V(r_2)
+       \ge\cdots\ge(5/4)^m V(R'_m)\ge(5/4)^m L .
+\]
+Here we keep every fixed sufficiently widely spaced power of $p$ so $R'_i\le r_{i+1}$ and $m\ge c\log L$. Each occupied site enters at most $\deg_X f_2$ states. This proves the power bound.
+
+If $f_1h\ne0$, the $g$ recurrence with unit ends forces at least $L/\deg_Y g$ nonempty $Y$-slices, each killed by $f_2$. Multiplication by $f_1$ expands support by at most a fixed factor. A unit $f_2$ gives $f_1 h=0$ directly. Interchange $X,Y$ for the other assertion, decreasing $\xi$ if necessary.
+\end{proof}
+
+\subsection{Two tests at each planar component}
+
+Each dimension-one prime over $I+(f_1,g_1)$ is minimal over $I$ by the dimension bound. It contains a collinear factor from each product. Up to a unit such a factor is a polynomial in a primitive monomial whose nonzero roots over the finite field have finite order. The two directions are independent since one factor involves $X$ but no $Y$, the other $Y$ but no $X$. Complete a basis of the saturation of their lattice to coordinates. In these coordinates the prime contains $X^d-1,Y^d-1$ for some positive integer $d$, now a step length.
+
+At the corresponding prime over $k$, the localized quotient by $\operatorname{ann} T$ is zero-dimensional with nilpotent maximal ideal. Thus powers of both binomials vanish there. Enlarge $d$ by a power of $p$ so the binomials themselves vanish, using divisibility of $\binom{p^j}{i}$ by $p^a$ for each fixed $i>0$ and large $j$. Clear denominators by a common $s$ outside the prime. Since $\coker M=T$, we have lifts
+\begin{equation}\label{planeprime}
+ U=X^d-1,\qquad V=Y^d-1,\qquad MJ_1=sU I_F,\qquad MJ_2=sV I_F .
+\end{equation}
+The prime contains no $c(Z)$ nonzero modulo $p$, since $X,Y$ already have finite order and its dimension is one. We seek $c(Z)s^2H=0$ for such a $c$.
+
+
+Put $d'=\gcd(d,L)$. In each horizontal plane, steps $d$ in the coordinate directions give one graph per residue pair modulo $d'$. Fix a basis row of $F$. Apply $J_1,J_2$ to the corresponding oriented edges, taking negatives at the other end on reversal. A path sum $J(P)$ has $M$-image $s$ times its endpoint difference in that row. Use the following two sets of physical tests.
+\begin{enumerate}
+\item For each basis row, height and residue pair take $BJ(P)$ for each of the two coordinate windings, with $L/d'$ steps in straight form. Path replacements with identical lifted endpoints differ by $W_0$ since their difference lifts to the infinite kernel before applying $B$. Changing the base by a step $d$ preserves the class by inserting a connecting path and its translated reverse.
+\item Reduce $M$ only horizontally on a $d'$ by $d'$ torus, giving a matrix $\cM$ over $k[Z^{\pm1}]$. Take a finite list $r$ generating $\ker\cM$ and lift each to a finite patch $\widetilde r$ with one occurrence per horizontal residue. At each height and row, $M\widetilde r$ has coefficient sum zero within each residue. Pair each term with an opposite term at a chosen representative, splitting the differences into horizontal coordinate segments. Realize the differences by a weighted collection $P_r$ of step-$d$ paths on the $L$-torus. For a signed segment displacement $\Delta$ prescribe lifted displacement $\Delta+mL$ where $0\le m<d/d'$ and $d\mid\Delta+mL$. The test at each anchor height and residue is
+\[
+            B s R_r,\qquad R_r=s\widetilde r-J(P_r)\in\ker M_L .
+\]
+The path boundary is $M\widetilde r$, proving membership. Translating the test by a step $d$ changes it only by $W_0$ since $sU I-J_1M$ and $sV I-J_2M$ have columns in the infinite kernel. This is the reason for the outer factor $s$.
+\end{enumerate}
+All these tests belong to $W$.
+
+\begin{lem}[What the tests determine]\label{transporttest}
+If $a_1\in W_0^\perp$ pairs trivially with both sets of tests, then for a fixed $c(Z)$ nonzero modulo $p$ we have $(cs^2)^\dagger a_1\in W^\perp$. Thus $c(Z)s^2 H=0$ for every $a_2\in W$. The polynomial can be chosen independently of $L$.
+\end{lem}
+\begin{proof}
+\emph{1. Integrate the horizontal differences.}
+Suppress period subscripts where unambiguous and put $z=B_L^\dagger a_1$. It annihilates all reductions of $\ker M$ by the definition of $W_0$. View $J_1^\dagger z,J_2^\dagger z$ as edge values on the step graphs. The columns of $J_1V-J_2U$ are in $\ker M$ by \eqref{planeprime}, so the sum around every square vanishes. At each height and residue pair the graph is a square torus with $L/d'$ vertices in either direction. The first tests kill its two coordinate periods, including all basis rows. Any closed walk lifts to a path with endpoint differing by whole periods. Subtract coordinate circuits for those periods, then commute steps across squares and cancel backtracks. Thus every closed walk has zero sum. Integrate from one base in each component, obtaining $t$ with
+\[
+              J_1^\dagger z=U^\dagger t,\qquad
+              J_2^\dagger z=V^\dagger t .
+\]
+The choice of additive constant can be arbitrary. For $w=s^\dagger z-M^\dagger t$ the identity $(sU I-J_1M)^\dagger z=0$ gives
+$U^\dagger w=M^\dagger(J_1^\dagger z-U^\dagger t)=0$.
+The other direction gives $V^\dagger w=0$. Since steps of size $d$ generate the multiples of $d'$ modulo $L$, $w$ repeats with horizontal period $d'$.
+
+\emph{2. Read the remaining horizontal constants.}
+By \eqref{planeprime},
+$J_1^\dagger w=s^\dagger J_1^\dagger z-(MJ_1)^\dagger t=0$,
+and likewise $J_2^\dagger w=0$. For each lifted relation the second test gives
+\[
+ 0=\langle z,sR_r\rangle=\langle w,R_r\rangle
+                      =\langle s^\dagger w,\widetilde r\rangle .
+\]
+The middle equality uses $M_LR_r=0$ and the last one uses the two identities just proved on every step of $P_r$. The same holds for every translate by the anchor rule. Let $v$ be the restriction of $s^\dagger w$ to one horizontal period. Since $\widetilde r$ uses each residue once, the last pairing is exactly the small-torus pairing with $r$, without a multiplicity $(L/d')^2$. In particular the vertical translates test every coefficient even when $p\mid L/d'$.
+
+\emph{3. Clear denominators before imposing the vertical period.}
+Write $A=k[Z^{\pm1}]$, $A_L=A/(Z^L-1)$ and let $R_*$ be the matrix of the chosen generators of $\ker\cM$ over $A$. Step 2 says $R_{*,L}^\dagger v=0$. This need not test a new kernel arising after period reduction. We show directly that a fixed multiplier suffices.
+
+In $A_{(p)}$ each nonzero element is $p^j$ times a unit, by extracting the least coefficient valuation. Elements of $A$ outside $(p)$ are non-zero-divisors. Indeed extract the largest common power of $p$ from a nonzero proposed factor and reduce its remaining product modulo $p$, a Laurent domain. Thus $A$ injects into the localization. Choose an entry of least valuation, normalize it to $p^j$ and clear the other entries of its column and row by subtraction of multiples. Induction gives $P\cM Q=D_*$ diagonal with $P,Q$ invertible in the localization. Use $j=a$ for a zero or unused domain column. The diagonal kernel has generating matrix $K_*=\diag(p^{a-j})$ since the annihilator of $p^j$ is $(p^{a-j})$.
+
+Localization is exact, so the columns of $QK_*$ are combinations of $R_*$. Choose $b\notin(p)$ clearing both these coefficients and the entries of $Q$. Thus $Q'=bQ$ and $Q'K_*=R_*T_*$ are integral with $T_*$ integral. Reduce this last identity in $A_L$ and take adjoints. It gives $K_*^\dagger(Q')^\dagger v=0$. Since $A_L$ is free over $k$ on the $L$ residues, annihilation by $p^{a-j}$ means divisibility by $p^j$ coefficientwise, including the zero and unit cases. Hence $(Q')^\dagger v=D_*^\dagger u$ for some periodic $u$.
+
+Choose $b'\notin(p)$ so $H_*=b'(Q')^{-1}$ and $G_*=b'b^{-1}P$ are integral. The identities
+\[
+             Q'H_*=b'I,\qquad D_*H_*=G_*\cM
+\]
+hold in $A$ by injectivity. Reduce them and apply $H_*^\dagger$ to the last equation for $v$. This yields $(b')^\dagger v=\cM_L^\dagger G_*^\dagger u$. No division has taken place in $A_L$.
+
+\emph{4. Lift back.}
+Repeat the potential $G_*^\dagger u$ horizontally with period $d'$. Local stencil evaluation commutes with repetition, giving $(b')^\dagger s^\dagger w\in\im M_L^\dagger$. Substitute $w=s^\dagger z-M^\dagger t$. Scalars commute with the matrix, so $(b's^2)^\dagger z$ annihilates $\ker M_L$. Since $W=B_L\ker M_L$ this is $(b's^2)^\dagger a_1\in W^\perp$. Multiply the finitely many $b'$ for $d'\mid d$ to get one $c$ nonzero modulo $p$. Pairing with translates of $a_2\in W$ proves the array identity.
+\end{proof}
+
+\begin{lem}[Bounded words for every side]\label{rounding}
+Except on masks of probability at most $C L^C e^{-cL}$, each of the $O(L)$ tests for \eqref{planeprime} has $N\asymp L$ realizations modulo $W_0$. Each realization is a sum of bounded local words preserving $\tau_\omega$, with bounded total incidence over all tests and realizations. This holds also for $d\nmid L$.
+\end{lem}
+\begin{proof}
+\emph{1. Prepare hidden anchors in the physical lattice.}
+Use the unimodular coordinates of \eqref{planeprime} with unit spacing. All changes of coordinates have bounded distortion. There are only finitely many possibilities for $d'$, relation lifts, row stencils and shifts of $s$ and $s^2$. Fix a patch large enough to contain the affected energy terms at an endpoint for all these choices, including every segment offset, the fixed vertical shifts and rounding by several $d$'s. Its radius is independent of the block size.
+
+Partition the two horizontal cycles into intervals of lengths between $b$ and $2b$ with $b$ large and fixed. A block is open if each residue pair modulo $d'$ has an anchor in it with every term in the patch deleted. For each pair one may pack at least $c b^2$ candidate anchors with disjoint term sets. At a fixed joint check eigenvector each patch succeeds with probability at least a constant by Section~\ref{expansion}. A union bound over residues gives closure probability at most $Ce^{-cb^2}$. Nonneighboring enlarged blocks use disjoint deletion variables and the dependence degree stays bounded as $b$ grows. By Lemma~\ref{dominate} one can cover closed blocks by independent indicators of arbitrarily small fixed density $\rho$ by increasing $b$.
+
+\emph{2. Produce many windings with bounded incidence.}
+Write $n$ for the smaller number of blocks along an axis, so $n\asymp L/b$ and the two counts are comparable. Cut the vertical seam to form a cylinder periodic horizontally. On the dual graph include the two end faces as vertices. Give an edge cost one if the crossed primal edge joins two open blocks and zero otherwise. Any simple path between the ends has length $l\ge n-O(1)$. If its cost is less than $c_0n$ for small $c_0$, at least a fixed fraction of its edges touch a closed block on the primal side. Each such block accounts for at most four edges. Thus at least $c_1l$ distinct blocks among at most $2l$ candidates are closed. The initial end offers $O(n)$ choices and the interior degree is bounded. A union bound over lengths, paths and candidate subsets costs at most
+\[
+                  \sum_{l\ge n-O(1)} Cn C_2^l\,2^{2l}\rho^{c_1l}
+                         \le Ce^{-cn}.
+\]
+Choose $b$ to make this last geometric estimate valid.
+
+Let $D$ be the minimum cost between ends. Label the faces of the primal graph by distance from the bottom clipped at $D$. Across an oriented primal edge use the left face value minus the right face value as flow, with the global sign chosen for positive horizontal flux. This integer has magnitude at most the edge cost by the shortest-path inequality. The sum at any vertex telescopes around the incident faces, including at the boundary. Thus the nonzero edges form a circulation on open blocks, of capacity one per edge. Along a dual path between ends its signed flux telescopes to $D$. Follow directed edges until a vertex repeats, remove the simple directed cycle obtained, and continue. Conservation is preserved. Each simple cycle in the cylinder is contractible or separates the ends, so has signed winding zero or $\pm1$. At least $D$ cycles have positive winding. They have displacement $(L,0)$ on the lift after restoring the seam.
+
+Interchange the axes and trim both families to the same deterministic $N=\lfloor c_0n\rfloor$, taking deterministic ties. Pair them bijectively. A horizontal and vertical cycle have algebraic intersection one on the torus. Grid edges meet only at vertices or along shared edges, so the two cycles share a block. Use an anchor of the prescribed residue in one such block as their common base. In either family the cycles are simple and edge-disjoint, so the degree bounds visits to each block, including visits as a base.
+
+\emph{3. Realize the first tests.}
+Choose a hidden waypoint in each visited block, using the common base at both ends, and lift along the cycle. Consecutive waypoints are at distance $O(b)$. For a horizontal test traverse the cycle $d/d'$ times, rounding both coordinates of each lifted waypoint to the step-$d$ lattice through the base. The last displacement is exactly $((d/d')L,0)$ because $d\mid(d/d')L$. This is one circuit of $L/d'$ horizontal steps in the residue graph. Connect consecutive rounded points by coordinate steps of size $d$, of total length $O(b)$ per transition. Use $BJ$ on the entire transition as a single word. By \eqref{planeprime} its syndrome is evaluated only at the two ends with the fixed shifts of $s$. The rounding errors are $O(d)$ and the patches hide both ends. No deletion along the intervening path is required. The difference from a straight path with the same lifted endpoints has zero $M$-image on the infinite lattice, so the physical difference is in $W_0$. Apply the same construction vertically.
+
+\emph{4. Realize the second tests even when $d\nmid L$.}
+For a signed coordinate segment of the chosen relation let $\Delta$ be its bounded displacement. Since $d'\mid\Delta$, solve
+\[
+       m(L/d')\equiv-\Delta/d'\pmod{d/d'},\qquad 0\le m<d/d'.
+\]
+The coefficient is invertible, with $m=0$ for modulus one. For example $d=2$ and odd $L$ require an extra turn for a unit segment. Offset the chosen cycle by the bounded displacement of the segment start from the common base, including its height. Traverse it $m$ times on the lift and append $\Delta$ in that direction. Round waypoints to the step grid through the segment start. The start and end remain exact since $d\mid \Delta+mL$. For $m=0$ a bounded connection suffices.
+
+Use $-BsJ$ on each transition with the prescribed coefficient and include $Bs^2\widetilde r$ at the anchor. The patches cover the extra shifts, so every word preserves the masked weight. Summing gives $BsR_r$ modulo $W_0$ by equality of the lifted endpoints, and changing the anchor within its residue is allowed by the outer $s$ identity preceding Lemma~\ref{transporttest}.
+
+\emph{5. Count all uses.}
+There are boundedly many segment types, turns, rows, residues and coordinate systems. Each paired cycle is traversed boundedly often per type. A site is within the bounded transition range of only boundedly many blocks and heights, and each block receives boundedly many visits per family. Thus all occurrences together have bounded incidence. These choices can be made from the actual mask. The independent cover was used only to bound failures. A union bound over heights, coordinates and primes gives $C L^C e^{-cL}$ uniformly at every check eigenvector, hence also in the coefficient law by \eqref{order}.
+\end{proof}
+
+\subsection{From successful reading to a lower bound on production}
+
+\begin{proof}[Proof of Theorem~\ref{h}]
+Suppose first the write is locally invariant. On the good masks of Lemmas~\ref{sample} and~\ref{rounding}, sample the short words. For each test the $N$ lists of phases have the same product since the label kills $W_0$. Within each split vector predict that product by Lemma~\ref{estimator}. Discard coefficients on failed masks, with representative size above $L\log L$ at any prime, violating the letter budget in any family, or disagreeing with any prediction. By Markov's inequality applied to the two totals in Lemma~\ref{sample}, and a union bound on estimation errors, the squared norm discarded, averaged over erasures and coins, is at most
+\[
+             \varepsilon_L\le C\calP/(L\log L)+CL^C e^{-c\log^2 L}.
+\]
+Indeed exceeding the budget of any one family forces at least $c L\log L$ nonidentity occurrences in the sum over all families. Above the representative cutoff the total support is likewise at least $L\log L$. Conditional on the mask and a fixed coefficient within both budgets, the failure probability is at most $Ce^{-c\sqrt L}$ per test. Summing these bounds against the coefficient masses gives the display. The bound uses no independence between families. Each uses $N\asymp L$ lists with independent sampling of occurrences.
+
+Differences of retained labels within one split vector have representatives of size at most $2L\log L$ and pass all zero tests. For any two differences Lemma~\ref{sparse} gives $|\supp H|\le C L^2\log^2 L$. If $H$ were nonzero, \eqref{growth} and Lemma~\ref{transporttest} would force $h$ to be killed by
+\[
+        I+(f_1,g_1)+(\overline{c(Z)s^2}\text{ for each listed prime}),
+\]
+each generator expressed back in common coordinates. No dimension-one prime remains, since the generator for that prime lies outside it. There are only finitely many such minimal primes in a Noetherian ring. The quotient is finite by the same finite-length argument used for $A_0$. Thus all three translation units have bounded order there, forcing a nonzero array to have support at least $c L^3$. Indeed if a common order is $b$, translations by $b$ on each axis generate an orbit of size $(L/\gcd(L,b))^3$ through any nonzero entry. This contradicts the support bound. With no planar component omit the predictions and keep sizes up to $c_2 L^{1+\xi/2}$ for sufficiently small $c_2$, minimizing $\xi$ over the finite list. The same reasoning applies by \eqref{growth} and changes the denominator in $\varepsilon_L$ to $L^{1+\xi/2}$.
+
+Within each split vector all label differences therefore commute. After orthogonal truncation $v\mapsto v'$ the material factors of $v'v'^\dagger$ lie in an abelian matrix algebra. Simultaneous diagonalization makes this positive operator separable, with its own trace. The total trace norm cost is at most $2\sqrt{\varepsilon_L}$ by summing
+\[
+       \|vv^\dagger-v'v'^\dagger\|_1
+        \le(\|v\|_2+\|v'\|_2)\|v-v'\|_2
+\]
+and using Cauchy--Schwarz. Erasure and postprocessing preserve separability. Hence any read at least one unit later has overlap at most $1/2+2\sqrt{\varepsilon_L}$. Success forces $\calP\ge c_\delta L\log L$ until one unit before the read for large $L$, with the analogous power improvement. Integrate, using nonnegativity of final divergence. Mixing the initial state slightly with $\tau$ gives faithfulness at all times, retaining half the margin and increasing no divergence by convexity.
+
+For a general write take a final window of Corollary~\ref{localflags} with the $BK$ list. Move the successful twirls to the input by covariance. Write $E_S$ for their product, $E$ for the full product and $u$ for the common miss probability. Then
+\[
+ \E_S\D{E_S\rho_0}{E\rho_0}
+       \le u\D{\rho_0}{E\rho_0}\le uD_{\rm in}.
+\]
+Indeed each twirl increases entropy by the relative entropy to its output, by trace-preserving conditional expectation. Add missing twirls in fixed order. Each increment is at most its increment in the full ordering from $\rho_0$ by data processing through the already applied later twirls. Sum and use $E\tau=\tau$. Pinsker's inequality and contractivity through the branches give trace error at most $\sqrt{2uD_{\rm in}}$ on replacing the input by $E\rho_0$. Repeating independent unit windows makes this at most $\delta/2$ within $C_\delta(1+\log(1+D_{\rm in}))$ time. If less time is available we are done. Otherwise the invariant bound applies to the full evolution of $E\rho_0$ at half margin. For finitely many small sides Theorem~\ref{inputerase} gives a uniform positive probability of erasing the entire material in one window. Iteration gives a geometric bound on the excess overlap.
+\end{proof}
+
+Two features of dimension three explain the result. The charge support has dimension at most one, allowing reduction to the planar tests. Then $L^2\log^2 L=o(L^3)$ excludes the remaining bounded-period commutation array. In dimension four the support bound allows surfaces, as in the face code. Theorem~\ref{h} leaves open whether arbitrary writes can have diverging lifetime in three dimensions.
+

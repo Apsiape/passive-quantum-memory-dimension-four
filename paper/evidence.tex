@@ -1,0 +1,49 @@
+\section{Classical evidence and elapsed time}\label{evidence}
+
+A sample may reveal which equilibrium state it came from. The static boundary law bounds this information by the interaction across the cut \cite[Corollary~1.1]{boundary}. In the present experiment some of the same initial free energy can be spent keeping a qubit recoverable. We first separate the dynamical and equilibrium inputs.
+
+\subsection{The dynamical accounting}
+
+For each message apply \eqref{loss} with its own initial state and recovery. In \eqref{decompose} the initial mutual information is at most $2\log2$ and the final mutual information is nonnegative. Average over $m$ and use
+\begin{equation}\label{donald}
+ \sum_m p_m\D{\rho_A^m(t)}{\gamma}=
+ \chi_t+\D{\bar\rho_A(t)}{\gamma},
+\end{equation}
+obtained by adding and subtracting $S(\bar\rho_A(t))$. This proves \eqref{budget}. Convexity bounds its quantum term below by $ct(\sum_m p_m F_m(t)-1/2)_+^2$. By data processing, $\chi_t$ bounds the mutual information with the outcome of every common measurement on the material. Both terms refer to the state before readout. They do not require a measurement attaining $\chi_t$ while preserving the best quantum recovery.
+
+\subsection{Local replacement in an equilibrium state}
+
+For completeness we derive the equilibrium estimate, using the replacement argument of \cite[Section~6]{boundary}. Let $\omega$ be a positive-temperature Kubo--Martin--Schwinger (KMS) state of the infinite spin interaction, $\rho=\omega_A$, and $\sigma$ any state of the cube. Denote the locally replaced state by $\omega'=\sigma\otimes\omega_{A^c}$. We claim
+\begin{equation}\label{replace}
+ S(\sigma)-S(\rho)\le\beta(\omega'-\omega)(H_A+W_A).
+\end{equation}
+The Araki--Sewell energy--entropy balance inequality \cite{as}, in the form of Fawzi, Fawzi and Scalet \cite[Theorem~3.1]{ffs}, gives for local $X$
+\[
+ \beta\omega(X^\dagger[H_\infty,X])
+ \ge \omega(X^\dagger X)\log
+ \frac{\omega(X^\dagger X)}{\omega(XX^\dagger)} .
+\]
+Only terms meeting the support enter the commutator. In eigenbases $|i\rangle,|f_j\rangle$ of $\rho,\sigma$ with eigenvalues $r_i,s_j$, apply this to $X_{ji}=\sqrt{s_j}|f_j\rangle\langle i|$. The operators satisfy $\sum X_{ji}^\dagger X_{ji}=I$ and implement local replacement, so the summed left side is the right side of \eqref{replace}. With $b_j=\langle f_j|\rho|f_j\rangle$ the scalar sum is
+\[
+ \sum_{ij}s_jr_i\log(r_i/b_j)
+ =S(\sigma)-S(\rho)+\sum_j s_j\log(s_j/b_j).
+\]
+Omit zero-weight terms. Local faithfulness also follows from the balance inequality by taking a matrix unit from an occupied vector to any putative kernel vector. Dropping the nonnegative classical divergence proves \eqref{replace}.
+
+Now choose $\sigma=\gamma$, the finite Gibbs state for $H_A+\Delta$. The internal energy cancels in
+\begin{align*}
+ \D{\rho}{\gamma}
+ &=S(\gamma)-S(\rho)+\beta\tr(\rho-\gamma)(H_A+\Delta)\\
+ &\le\beta(\omega'-\omega)(W_A)+\beta\tr(\rho-\gamma)\Delta\\
+ &\le\beta\osc(W_A)+\beta\osc(\Delta).
+\end{align*}
+Apply this to every post-write marginal in \eqref{budget}. This proves \eqref{surface} and Theorem~\ref{c}. With bounded range and incidence only $O(L^{d-1})$ terms cross the cut or implement ordinary periodic closure. Alternatively, replacing each marginal by their mean in \eqref{replace} and averaging cancels the internal terms directly and gives the static $\chi_0\le\beta\osc(W_A)$ in any dimension. The dynamical step also applies under Theorems~\ref{d} and~\ref{e} since it uses only \eqref{loss}. For unrestricted periodic Pauli pools the dimension restriction matters. A single Gibbs-marginal layer from Section~\ref{layers} would violate \eqref{budget} at exponential times.
+
+\begin{ex}[An equilibrium mean is insufficient]\label{mean}
+Let $H=0$ on $N$ qubits with independent complete onsite depolarization. Write the input qubit into the first spin and a uniformly chosen $(N-1)$-bit string into basis states of the other spins. Tracing out the reference and averaging over strings gives $I/2^N=\gamma$, also the restriction of the infinite product equilibrium state. Yet $\chi_0=(N-1)\log2$. At time $t$ let the Bloch contraction be $\lambda_t=e^{-\nu t}$ for $\nu>0$. Then
+\[
+ \chi_t=(N-1)\bigl[\log2-h((1-\lambda_t)/2)\bigr],
+ \qquad F(t)=(1+3\lambda_t)/4 ,
+\]
+where $h(p)=-p\log p-(1-p)\log(1-p)$ and the decoder takes the first spin. The evidence is still extensive at a fixed short time with $\lambda_t>1/3$. If only the mean is an equilibrium restriction, \eqref{donald} at zero adds precisely $\chi_0$ to the initial relative entropy of the mean. For a common decoder and only average quantum fidelity one can instead apply \eqref{loss} to the mean joint state.
+\end{ex}

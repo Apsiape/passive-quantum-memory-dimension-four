@@ -1,0 +1,54 @@
+\section{When every penalty can vanish}\label{promise}
+
+In this section the penalty lists are four-dimensional. The comparison in \eqref{comp} is one-sided. To reverse its storage implication we must exhibit a decoder. The ingredient provided by joint satisfiability is a bound on the probability of any prescribed defects, even when their syndromes obey many relations.
+
+\begin{lem}[Defects on a subgroup]\label{defects}
+For a positive list with a common satisfying state, the Gibbs probability of one specified nonzero value at each of $k$ distinct list positions is at most $\exp(-\beta J_{\min} k)$, where $J_{\min}>0$ is the least failure penalty. More precisely one can use the sum of the individual penalties in the exponent, allowing even zero penalties in this latter bound.
+\end{lem}
+\begin{proof}
+Write outcomes additively, with zero for satisfaction. Weyl translation of the zero sector reaches the subgroup of consistent syndromes, with equal multiplicities. Indeed their relative characters on the label span extend to the full label group and are implemented by the perfect pairing. With specified coordinates fixed the remaining sum is over a coset of a subgroup, or is empty. Each weight $e^{-\beta J}+(1-e^{-\beta J})1_0$ has nonnegative Fourier coefficients. After averaging the product over the subgroup only annihilator characters remain, so the largest sum is at the zero coset. Use the zero specification in the denominator. This argument uses a full outcome per check, even if it has several primary parts.
+\end{proof}
+
+\begin{thm}[Transport on good syndromes]\label{goodpaths}
+In dimension four, for the penalty lists of Section~\ref{tests} on sides satisfying the promise, at every sufficiently large fixed $\beta$ there is $c>0$ such that for all sufficiently large $L$ with $r_L>1$ there exist a write and a reader achieving $F\ge1-O(e^{-cL})$ through $e^{cL}$. If $r_L$ is even the write can be thermal. At $r_L=1$ every write obeys $F\le 1/2+C_\beta\sqrt{L^d/t}$ at every finite $\beta$.
+\end{thm}
+\begin{proof}
+Use finite presentations of $S$ on the given checks at each prime, including order relations. Join all positions read by any translate of one relation, and all positions touched by one cell error, into cliques of a fixed bounded-degree graph. Call a syndrome good if every connected component of nonzero outcomes has fewer than $\eta L$ positions for small fixed $\eta>0$. A larger component contains a connected subset of size $\lceil\eta L\rceil$. A root and a doubled tree walk give at most $CN C_1^k$ such sets of size $k$. Including choices of nonzero values costs another fixed factor per vertex. Lemma~\ref{defects} makes the bad mass $O(e^{-c_0 L})$ at low temperature.
+
+Lift each small component to the infinite lattice with zero values elsewhere. A spanning tree puts its diameter below $C\eta L$ and all additional edges lift consistently. Every relation reading a nonzero entry reads just this component and can be lifted around that entry. The actual syndrome is a Pauli translate of zero, so the primary evaluations satisfy those relations. The lifted entries therefore specify a functional in $J=S^*$ by their values on generators, with coefficients in the convention of \eqref{virtual}. Reduce in $J/IJ$ and sum over components, obtaining $v(s)$ independently of the chosen lifts. An individual component need not be a physical excitation by itself.
+
+For a one-site Weyl error $P$ between good syndromes,
+\[
+                      v(s')-v(s)=\eps_L(P).
+\]
+Indeed all touched old and new components fit in one contractible box around the site, by the choice of $\eta$. The difference on generators in this lift is exactly the syndrome of the lifted error. Other components cancel. Consequently every loop through good syndromes acts by an element of $W$ up to phase.
+
+The Weyls in $\cB=W^\perp$ preserve each syndrome since the periodic check span $S_{\rm tor}$ is in $W$. Conversely $W$ centralizes the checks, so $S_{\rm tor}\subset\cB\cap W$. On each syndrome the algebra of $\cB$ has matrix size $r_L$ by Lemma~\ref{corner}, since the syndrome projection is central. Join good syndromes by all one-site Weyl steps, retaining loops and parallel edges. Choose frames for the matrix and multiplicity blocks at a root of each connected component. Transport the matrix action by a path to each vertex. The loop property makes it independent of path. In particular every good edge transmits the framed matrix even if it changes a multiplicity coordinate.
+
+Sample syndromes and central blocks with Gibbs weights. Embed a qubit in two dimensions of each matrix, using uniform multiplicity. If $r_L$ is even, use the entire matrix as a qubit times a maximally mixed unused factor. Replace on bad syndromes by their conditional Gibbs state. The even construction has exactly the Gibbs mean. The reader measures the blocks and undoes the frame, completing the channel by replacement elsewhere.
+
+In the normalized Weyl unraveling the rates and no-jump attenuation on any definite syndrome are scalar, and jumps there act by Weyls. Thus the syndrome process remains stationary even for the subspace embedding. Its total rate is $O(N)$. The probability of starting bad or entering the bad set by $t$ is at most $C(1+tN)e^{-c_0 L}$ by stationarity and the outgoing flux bound. All other paths recover perfectly. Decrease $c$ and apply Proposition~\ref{recovery} for the last assertion.
+\end{proof}
+
+\begin{prop}[Odd matrix size]\label{odd}
+For the lists of Section~\ref{tests} let $F_{\rm opt}(t)$ be the supremum of $F(t)$ over thermal writes and all readers. For odd $r=r_L$ the upper bound holds even with frustration under \eqref{generator}, in the original physical coordinates. Under the promise and the scalar bath the lower bound holds at sufficiently low temperature up to $e^{cL}$.
+\[
+  1-\frac{3}{4r}-O(e^{-cL})\ \le\ F_{\rm opt}(t)\
+                   \le\ 1-\frac1{2r}+O(t^{-1/2}).
+\]
+If $|(\cB\cap W)/S_{\rm tor}|\ge2$ the lower loss $3/(4r)$ may be replaced by $1/(2r)$.
+\end{prop}
+\begin{proof}
+Use the first $r-1$ dimensions, if present, for a thermal qubit factor. Leave the last dimension with probability $1/r$ and read that branch as maximally mixed. For the improvement, at each root use the different central characters within the syndrome. They have equal ranks by character orthogonality and the vanishing trace of each nonscalar Weyl. Place a pure reference state on the last dimension of each character, the states equally spaced on a great circle. Their mean is maximally mixed. The resulting joint state, including Gibbs weights and replacement on bad syndromes, has reference marginal $I/2$ and material marginal $\gamma$, so is a normalized channel Choi state. A reader returning the conjugate pure state on that branch gets overlap $1/2$. The same transport and flux argument applies.
+
+For the upper bound, initial joint entropy relative to $\tau$ is at most $2\log2$. The proof of Proposition~\ref{recovery} gives at an intermediate time an invariant approximant within $O(t^{-1/2})$ in trace norm. Contractivity and the triangle inequality give the same order for the distance to the actual $W$-twirl. Its material marginal is $\gamma$. In each central block the multiplicity is uniform and independent, since the twirl takes values in the matrix algebra. Indeed each penalty is a function of checks in $\cB\cap W$, so the energy is central there. Include that multiplicity in the remaining channel. The normalized joint state is $T/r$ with $\tr_R T=I_r$. Twice the pulled-back Bell effect is $J'$ with the same partial trace. Both positive operators have norm at most two by pinching on the reference, and trace $r$. Filling eigenvalues up to two gives squared Hilbert--Schmidt norm at most $2r-1$ for each. Hence $\tr(TJ')/(2r)\le 1-1/(2r)$. Average the bound over blocks.
+\end{proof}
+
+\begin{prop}[A sufficient vanishing test]\label{exttest}
+If at every prime $\Ext^j_{R_0}(C_0,R_0)=0$ for $4\le j\le d$ in the free presentation of Section~\ref{dual}, then $r_L=1$ for every $L$. The converse fails even for jointly satisfiable checks.
+\end{prop}
+\begin{proof}
+Together with the injective dimension bound in Lemma~\ref{syz}, the hypothesis kills all positive Ext of $Q$. Its dual resolution gives exactly the indefinite sequence of embeddings there. Shift past the period resolution of length $d$ and use \eqref{kernel}. For unequal orders use the free lift and \eqref{quotient}. Equivalently shift twice to positive Ext of $J$ in degrees $j-2$. The additional quotient in \eqref{mixedseq} has zero positive Ext by the alternating multiplication resolution with maps $p^b,p^{a-b}$, exact also on dualizing.
+
+Keep just the $X$ stars of the four-dimensional face model. All $X$ labels are in $W$, so $W^\perp\subset W$. The only generating relation of the edge stars is the vertex coboundary by exactness of the Koszul complex on $x_i-1$. Thus $C_0$ is the residue field at the identity up to inversion, and its fourth Ext is that field by Koszul duality.
+\end{proof}

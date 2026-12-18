@@ -1,0 +1,8 @@
+empty_popL_reads_0   u=366       direct=1 counter=1 counter_steps=7284 ok
+push1L_popL_one      u=94091     direct=1 counter=1 counter_steps=2810974 ok
+push0R_popR_zero     u=96204     direct=1 counter=1 counter_steps=2874018 ok
+push1R_popR_one      u=94157     direct=1 counter=1 counter_steps=2812938 ok
+push0L_popL_zero     u=96138     direct=1 counter=1 counter_steps=2872054 ok
+exhaustive u=1..512: 272 halting programs, direct and counter agree unless reported
+tape level u=1..32: 20 halting programs compared with the counter machine
+ALL AGREE

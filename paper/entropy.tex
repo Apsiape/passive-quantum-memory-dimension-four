@@ -1,0 +1,143 @@
+\section{From dephasing to a bound on every decoder}\label{bath}
+
+We isolate the physical input. At time $u$ the entropy production measures how well the state can be approximated by one with bounded Schmidt number. All future evolution, including the chosen readout at $t$, is a local channel on one side of that approximation.
+
+\subsection{Bath and norms}
+
+A site is a cell, an individual qudit, an edge register or a matter register. Physical sites may group nearby registers, with uniformly bounded diameter and dimension. Use a Hermitian Hilbert--Schmidt orthonormal basis $B_{x\nu}$ on each site $x$, with the identity direction optional. For a basis element $B$, spectral projections $\Pi_E$ of $H$, and jump operator $J$, write
+\[
+ B_\omega=\sum_{E'-E=\omega}\Pi_E B\Pi_{E'},\quad
+ r(\omega)=\min(1,e^{\beta\omega}),\quad
+ \mathcal L_J(\rho)=J\rho J^\dagger-\half\{J^\dagger J,\rho\}.
+\]
+We use the weak-coupling form of Davies \cite{davies} for the required part of the material generator,
+\begin{equation}\label{generator}
+ \mathcal L_*=\kappa\sum_{x,\nu,\omega}r(\omega)\mathcal L_{B_{x\nu,\omega}}
+       +\mathcal R_*,\qquad \kappa>0,\quad \mathcal R_*(\gamma)=0.
+\end{equation}
+The floor $\kappa$ is independent of system size and includes $\omega=0$. The remainder can be any quantum Markov generator fixing $\gamma$, including a Hamiltonian part commuting with $\gamma$. For a Davies rate matrix the order bound $G(\omega)\ge\kappa r(\omega)I$ on active directions and balance $G(-\omega)=e^{-\beta\omega}G(\omega)^T$ suffice. Subtraction leaves positive matrices with the same balance. For correlated couplings, lower bounds on diagonal entries alone would not imply the matrix bound.
+
+At $H=0$ every frequency is zero. Removing that direction could leave no dissipation at all. Likewise rescaling the entire generator by $e^{-L}$ would allow a single spin to last exponentially long. The positive example in Section~\ref{layers} chooses an ordinary bounded-rate bath. There is no protection claim against arbitrarily fast additions in \eqref{generator}.
+
+Extend material operators by the identity on $R$. For a positive weight $\xi$, use $\|Z\|_\xi^2=\tr Z^\dagger Z\xi$. The Schatten norms carry numeric subscripts. Put
+\[
+ \calC_\tau(Z)=\sum_{x,\nu}\|[B_{x\nu},Z]\|_\tau^2 .
+\]
+For one $B$ there are at most $n_*$ frequencies with $B_\omega\ne0$, all in $[-\Omega,\Omega]$, with $n_*,\Omega$ independent of system size. Indeed only terms meeting its site enter $e^{itH}Be^{-itH}$, since the summands of $H$ commute. Their sum acts on a set of bounded dimension and has bounded norm, also after the allowed change of basis.
+
+\begin{lem}[Joint entropy production]\label{production}
+For a faithful joint state along the evolution set $X=\sqrt{\rho}$, $Z=X\tau^{-1/2}$ and $\calP=-\frac{d}{du}\D{\rho}{\tau}$. Then
+\begin{equation}\label{prod}
+ \calP\ge 2\kappa\sum_{x,\nu,\omega}r(\omega)
+             \|[B_{x\nu,\omega},Z]\|_\tau^2,\qquad
+ \calC_\tau(Z)\le\frac{n_*e^{\beta\Omega}}{2\kappa}\calP .
+\end{equation}
+\end{lem}
+\begin{proof}
+The remainder tensored with $\id_R$ fixes $\tau$, so its contribution is nonnegative by data processing. Write $J=B_\omega$, $q=e^{-\beta\omega}$. Then $[\log\tau,J]=\beta\omega J$, $J^\dagger J$ commutes with $\log\tau$ and $\tau^{-1/2}J\tau^{1/2}=\sqrt q\,J$. In an eigenbasis of $\rho$ with eigenvalues $p_i$,
+\[
+ -\tr\mathcal L_J(\rho)(\log\rho-\log\tau)
+ =\sum_{ij}|J_{ij}|^2p_j\log\frac{p_j}{q p_i}.
+\]
+Indeed the $\log\rho$ term contributes $\log(p_j/p_i)$ and the $\log\tau$ term contributes $\beta\omega$ inside the sum. Pair $J$ with $J^\dagger=B_{-\omega}$ and use $r(-\omega)=q r(\omega)$. Averaging the two orders replaces the last scalar factor $p_j\log(p_j/(q p_i))$ by
+\[
+ \half(p_j-q p_i)\log\frac{p_j}{q p_i}
+ \ \ge\ 2(\sqrt{p_j}-\sqrt{q p_i})^2 .
+\]
+This includes a Hermitian zero-frequency jump by interchanging $i,j$. Now $[J,Z]\tau^{1/2}=JX-\sqrt q\,XJ$. Summing proves the first inequality. Sum the pieces of each $B$ back by Cauchy--Schwarz and use $r(\omega)\ge e^{-\beta\Omega}$ on its band.
+\end{proof}
+
+\subsection{How much entanglement a twirl leaves}
+
+Let $W$ be a subgroup of periodic Pauli labels centralizing the pool. For a label $w$ take a Weyl representative $P_w$ and set $U_w=VP_wV^\dagger$. Define
+\begin{equation}\label{twirl}
+ \tw_W(Z)=\frac{1}{|W|}\sum_{w\in W}U_w ZU_w^\dagger,\qquad
+ \mathcal B=W^\perp,\quad \mathcal B_0=\mathcal B\cap W,\quad
+ r_L=\sqrt{|\mathcal B/\mathcal B_0|}.
+\end{equation}
+Orthogonality denotes trivial commutation phase. It defines a perfect character pairing on the finite label group. Call $W$ \emph{coisotropic} if $W^\perp\subseteq W$, equivalently $r_L=1$.
+
+\begin{lem}[Matrix size]\label{corner}
+The material range of $\tw_W$ is a direct sum of full matrix algebras of size $r_L$, possibly represented with multiplicities. Every positive element in this range tensored with the reference algebra has Schmidt number at most $r_L$.
+\end{lem}
+\begin{proof}
+The Weyls form an orthogonal operator basis. Averaging a character of $W$ keeps exactly the Weyls with labels in $\mathcal B$. Among these the central ones have labels in $\mathcal B\cap\mathcal B^\perp=\mathcal B_0$, again by character orthogonality. In a minimal central corner with projection $P_0$, the central Weyls act as scalars. The corner is spanned by $P_0 U_b$ for one $b$ per coset of $\mathcal B_0$. Their Weyl expansions have disjoint supports, and none vanishes since $U_b$ is unitary. Each corner therefore has dimension $|\mathcal B/\mathcal B_0|$. The structure theorem for finite-dimensional $*$-algebras gives the stated matrix size.
+
+In each block the multiplicity factor carries an identity. Resolve it into rank-one projections and diagonalize the positive operator on the other factors. This writes the joint operator as a sum of pure substates of Schmidt rank at most $r_L$, the definition of the claimed Schmidt number bound.
+\end{proof}
+
+Here are the two Pauli inputs proved in Sections~\ref{algebra} and~\ref{comparison}. The same $W$ works for both.
+\begin{thm}[Finite-volume comparison]\label{static}
+For the subgroup defined in \eqref{virtual}, with primary components combined as in Section~\ref{mixed}, one has
+\begin{align}
+ &r_L=1\quad(d\le3),\qquad \log_2 r_L\le C L^{d-4}\quad(d\ge4),\label{size}\\
+ &\|Z-\tw_W Z\|_\tau^2\le C_{\rm tw}\calC_\tau(Z) \qquad\text{for every joint operator } Z .\label{comp}
+\end{align}
+Here $C_{\rm tw}$ is independent of $L$ and $K$.
+\end{thm}
+
+\begin{prop}[Finite-size recovery bound]\label{recovery}
+With $c=\kappa/(2C_{\rm tw}n_*e^{\beta\Omega})$, for every $K$ and $t$,
+\begin{equation}\label{finite}
+ c\,t\,(F_K(t)-r_L/K)_+^2\le
+ \D{\rho_0}{\tau}-\D{\rho_t}{\tau}\le C L^d .
+\end{equation}
+\end{prop}
+\begin{proof}
+At each $u\le t$ apply \eqref{comp} to $Z=\sqrt{\rho_u}\tau^{-1/2}$. Since $U_w$ commutes with $\tau$, for $X=\sqrt{\rho_u}$ and $Y=\tw_W X$ we get
+\[
+ \|X-Y\|_2^2\le C_{\rm tw}\calC_\tau(Z)\le\calP(u)/(4c).
+\]
+Here $Y\ge0$ and $\tr Y^2\le1$ by Hilbert--Schmidt contraction. The operator $Y^2$ is still in the range algebra and
+\[
+ \|\rho_u-Y^2\|_1\le\|(X-Y)X\|_1+\|Y(X-Y)\|_1\le 2\|X-Y\|_2 .
+\]
+Apply the remaining material channel and the chosen decoder to both substates. Local Kraus operators preserve the upper bound on each Schmidt rank. For a pure vector of rank at most $r_L$, Cauchy--Schwarz bounds its squared overlap with $\Phi_K$ by $r_L/K$ times its squared norm. Indeed the trace of its coefficient matrix in absolute value is at most its trace norm, which is at most $\sqrt{r_L}$ times its Hilbert--Schmidt norm. By Lemma~\ref{corner} the recovered $Y^2$ thus contributes at most $r_L/K$. Trace-norm contraction gives
+\[
+ c\,(F_K(t)-r_L/K)_+^2\le\calP(u)
+\]
+at \emph{every} intermediate time for the same final decoder. Integrate. Mixing the input with a fraction $\epsilon$ of $\tau$ keeps it faithful throughout. Continuity as $\epsilon\downarrow0$ gives the general case.
+
+The reference remains maximally mixed, so
+\begin{equation}\label{decompose}
+ \D{\rho_u}{\tau}=\D{\rho_{A,u}}{\gamma}+I(A:R)_{\rho_u}.
+\end{equation}
+Mutual information is at most $2\min(\log K,\log\dim\mathcal H_A)$ and $\D{\rho_{A,0}}{\gamma}\le\log\dim\mathcal H_A+2\beta\|H\|$. This gives the volume bound even for arbitrarily large $K$.
+\end{proof}
+
+For $K=2$, \eqref{size} and \eqref{decompose} now give Theorem~\ref{a} with $C_\beta=1/c$. For $d\ge4$, \eqref{finite} gives $F_K(t)\le r_L/K+C_\beta^{\prime\prime}\sqrt{L^d/t}$. Under Theorem~\ref{b} eventually $K\le 2r_L/f_*$. This proves its upper bound subject to Theorem~\ref{static}.
+
+\subsection{Comparison to an abelian algebra}\label{criterion}
+
+The recovery argument has a formulation independent of the Pauli representation. Let $\Alg$ be a unital abelian material $*$-algebra containing $\gamma$. Write $P_i$ for its minimal nonzero projections and $E_{\Alg}$ for trace-preserving expectation onto it, extended by the identity on any reference. Explicitly,
+\[
+ E_{\Alg} Z=\sum_i P_i\otimes
+       \frac{\tr_A((P_i\otimes I_R)Z)}{\tr P_i}.
+\]
+This is a positive Hilbert--Schmidt orthogonal projection. The formula gives
+$E_{\Alg}(T Z T')=T(E_{\Alg}Z)T'$ for $T,T'$ in the range algebra, including its reference factor. Thus it is orthogonal also in $\|\cdot\|_\xi$ for any faithful weight $\xi$ in the range. Indeed $Y\xi$ belongs to the range whenever $Y$ does, so $\tr Y^\dagger(Z-E_{\Alg}Z)\xi=0$.
+
+\begin{lem}[Abelian comparison criterion]\label{criterionlem}
+Under \eqref{generator}, suppose that for every joint operator
+\begin{equation}\label{abelian}
+ \|Z-E_{\Alg}Z\|_\tau^2\le C_0\calC_\tau(Z).
+\end{equation}
+Then \eqref{loss} holds with $c=\kappa/(2C_0 n_* e^{\beta\Omega})$, and the first inequality of \eqref{lifetime} holds with $C_\beta=1/c$.
+\end{lem}
+\begin{proof}
+At time $u$ take $X=\sqrt{\rho_u}$, $Z=X\tau^{-1/2}$ and $Y=E_{\Alg}X$. Since $\tau^{1/2}$ is in the range, $Y=(E_{\Alg}Z)\tau^{1/2}$. Equations \eqref{abelian} and \eqref{prod} give $\|X-Y\|_2^2\le\calP(u)/(4c)$. Write $Y=\sum_i P_i\otimes Y_i$. Then $Y^2=\sum_i P_i\otimes Y_i^2$ is separable with trace at most one. Its recovered Bell overlap is at most $1/2$. The trace-norm estimate in Proposition~\ref{recovery} gives $(F(t)-1/2)_+\le2\|X-Y\|_2$ at every $u\le t$. Integrating and taking the same faithful approximation proves \eqref{loss}. Apply \eqref{decompose}. For $n$ bounded-dimensional sites with bounded norms and incidence, $\log\dim\mathcal H_A+2\beta\|H\|=O_\beta(n)$ after dropping scalar terms.
+\end{proof}
+
+We record two ways to estimate the left side of \eqref{abelian}. For commuting orthogonal projections $Q_j$ on a weighted operator space,
+\begin{equation}\label{meet}
+ \bigl\|Z-\textstyle\prod_j Q_j Z\bigr\|_\xi^2
+ \le\sum_j\|Z-Q_jZ\|_\xi^2 .
+\end{equation}
+Each simultaneous eigenspace excluded by the product is excluded at least once on the right. For $Q$ the average of conjugations by a finite group of unitaries $U$ commuting with $\xi$, or the pinching $Z\mapsto\sum_j P_j Z P_j$ by a resolution of the identity commuting with $\xi$, respectively,
+\begin{equation}\label{commcost}
+ \|Z-QZ\|_\xi^2
+ =\half\,\mathbb E_U\|[U,Z]\|_\xi^2
+ \qquad\text{or}\qquad
+ \|Z-QZ\|_\xi^2=\half\sum_j\|[P_j,Z]\|_\xi^2 .
+\end{equation}
+Both maps are orthogonal projections. For the average, invariance under inversion gives self-adjointness and averaging twice gives the same map. Expand the square using invariance of the norm under these conjugations. For pinching, the blocks $P_j ZP_k$ are mutually orthogonal in this norm. Each off-diagonal block is counted twice by the commutators.

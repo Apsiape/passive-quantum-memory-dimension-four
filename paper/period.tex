@@ -1,0 +1,101 @@
+\section{A computable period in dimension four}\label{period}
+
+The bound on matrix size in Theorem~\ref{b} alone gives no stopping rule for checking successive tori. We will show that only the greatest common divisor of the side with a computable integer matters, including when the characteristic divides the side.
+
+Work at one prime, using \eqref{quotient} to pass to common order $p^a$. Set $R=R_0$ in dimension four. Continue the free presentation of Section~\ref{dual} by relations,
+\[
+ \cdots\to G_2\xrightarrow{D_2}G_1\xrightarrow{D_1}G_0
+ \xrightarrow{D_0}F\xrightarrow{\pi}J\to0,\quad D_0=ib .
+\]
+Put $M=\ker D_1^\dagger=b^*Q^*$, identifying it with $Q^*$, and
+\[
+ E_0=M/\im D_0^\dagger,\qquad E=\ker D_2^\dagger/\im D_1^\dagger .
+\]
+These are the twisted third and fourth Ext of $C_0$ by the shifts of Section~\ref{tor}. Their support dimensions are at most one and zero respectively. In particular $E$ is finite by the layer argument of Lemma~\ref{periods}. Write $B_l=R/I_l$ for the side-$l$ period ring and $C=\lambda^{-1}A_0^\dagger$. On $\ker D_{0,l}^\dagger$ test the Laurent pairing
+\begin{equation}\label{pairtest}
+            (y,y')\longmapsto (Cy)^\dagger\lambda Cy'\quad\text{in }B_l .
+\end{equation}
+Nonvanishing is equivalent to a nontrivial index at this prime by \eqref{annihilator}, since translates test every coefficient. By \eqref{factor} any vector sent to zero by $i_l^*$ gives an element of $W$ and pairs trivially. Thus the test factors through the image under $i_l^*$ inside
+\[
+ K_l=\ker(M\otimes B_l\longrightarrow G_0^*\otimes B_l).
+\]
+
+Choose monomials $t_i=x^{w_i}$ for an integral unimodular basis. This preserves the period ideal. Write
+\[
+ u_i(l)=t_i^l-1,\qquad d_i(l,l')=\sum_{b'=0}^{l'/l-1}t_i^{b'l}
+                         \quad(l\mid l').
+\]
+First find $s$ with $I_s E=0$ by successive trials, possible since the coordinates permute the finite module.
+
+\begin{lem}[Two periods at a time]\label{pairlift}
+There is a natural identification $K_l\simeq\Tor_2^R(E,B_l)$. For every pair $i<j$ and $e\in E$ one can choose $v_{ij,e}\in M$ with image in $(u_i(s),u_j(s))G_0^*$ such that for $s\mid l$ the classes of
+$d_i(s,l)d_j(s,l)v_{ij,e}$ generate $K_l$.
+\end{lem}
+\begin{proof}
+Set $U_h=\im D_{h+1}^\dagger$. The sequences with middle terms $G_0^*,G_1^*$ identify the kernel successively with $\Tor_1(U_0,B_l)$ and $\Tor_2(G_1^*/U_0,B_l)$. The latter module inside Tor is an extension of $U_1$ by $E$. Higher Ext vanishes, so $U_1$ embeds in the exact free tail indefinitely and has zero positive Tor against the period ring by dimension shifting. These arguments work with just the two periods $i,j$ as well, by regularity.
+
+Here is the connecting-map calculation. Resolve the period quotient by its Koszul complex. Include $e$ into $G_1^*/U_0$ and choose a lift $z\in G_1^*$. Choose $a_i,a_j\in G_0^*$ mapping by $D_1^\dagger$ to $u_i(s)z,u_j(s)z$, possible since these vanish modulo $U_0$. The differential of $z$ on the pair wedge lifts to $a_i$ on the $j$ coordinate minus $a_j$ on the $i$ coordinate. Its next differential gives
+\[
+                 v_{ij,e}=u_j(s)a_i-u_i(s)a_j\in M.
+\]
+At $l$ replace $a_h$ by $d_h(s,l)a_h$ for $h=i,j$. This gives precisely the two factors claimed. Inclusion in the four-variable complex uses those same lifts. No multiplier arises from either unused direction. At multiples of $s$ all differentials after tensoring with $E$ vanish, so the six pair summands exhaust the second homology.
+\end{proof}
+
+\begin{lem}[Lifts to the finite test]\label{liftperiod}
+There is a computable choice of basis and $k$ divisible by $s$ for which
+\begin{equation}\label{cutcurve}
+                 d_j(s,k)E_0\subset u_i(s)E_0\qquad (i<j).
+\end{equation}
+For this choice there exist fixed $y_{ij,e}\in F^*$ such that at every multiple $l$ of $k$ the vectors
+\begin{equation}\label{repeat}
+                   d_i(k,l)d_j(k,l)y_{ij,e}
+\end{equation}
+are in the test kernel and span it modulo the radical of \eqref{pairtest}.
+\end{lem}
+\begin{proof}
+Over an algebraic closure of the residue field take the finitely many curve components of the support of $E_0$. On each, exponents of constant monomials form a group of rank below four. Otherwise powers of all variables would be constant. Choose a primitive integer vector outside their rational spans by avoiding finitely many hyperplanes and dividing by the common divisor. Complete it to an integral basis by the Euclidean algorithm. Add suitable multiples of the first vector to each remaining vector to avoid the same spans. Then each $u_i(s)$ cuts the support to dimension zero, so $E_0/u_i(s)E_0$ is finite. On this quotient $t_j^s$ has finite order. A whole orbit sum repeated $p^a$ times annihilates it. Taking common multiples proves existence. Search through bases and multipliers together for \eqref{cutcurve}, using only membership tests.
+
+For $v=v_{ij,e}$ choose $w\in M$ and $y\in F^*$ with
+$d_j(s,k)v=u_i(s)w+i^*y$. Put $y_{ij,e}=d_i(s,k)y$. Its image under $i^*$ equals $d_i(s,k)d_j(s,k)v-u_i(k)w$. In $G_0^*$ this belongs to $(u_i(k),u_j(k))G_0^*$ by Lemma~\ref{pairlift}, and it is $D_0^\dagger y_{ij,e}$ there. Multiplication by the two ratios in \eqref{repeat} gives zero there modulo $I_l$, while in $M/I_l M$ it gives precisely the generating class of Lemma~\ref{pairlift}. Hence any remaining difference pairs to zero.
+\end{proof}
+
+\begin{lem}[Prime-to-characteristic factors and thin periods]\label{thin}
+Write $k=p^v m$ and $L=p^b n$, with $p\nmid mn$. At any fixed $b$, the nondegenerate quotient of \eqref{pairtest} has the same order at $L$ and at $h=p^b\gcd(m,n)$.
+\end{lem}
+\begin{proof}
+For $h\mid L$ with $q=L/h$ prime to $p$, set
+\[
+                  e_h=q^{-4}\prod_{i=1}^4 d_i(h,L)\in B_L .
+\]
+Each cyclic sum squares to $q$ times itself and is fixed by inversion. Thus $e_h$ is a self-adjoint idempotent. It is killed by $I_h$ and reduces to one in $B_h$. Consequently multiplication by $e_h$ splits the reduction map and
+$B_L=e_hB_L\oplus(1-e_h)B_L$, with first factor isomorphic to $B_h$. All kernels, images and the pairing split, since a kernel vector in one factor extends by zero on the other. Cross pairings vanish.
+
+At a maximal ideal of $B_L$ the residue has characteristic $p$ and $t_i^n=1$ for all $i$. If this point lies on the support of $E$, then $I_s E=0$ and $s\mid k$ also imply $t_i^m=1$. Thus $t_i^h=1$ and $e_h$ evaluates to one. At every maximal ideal on the complementary factor the localization of $E$ is therefore zero. Localizing a free resolution shows that $\Tor_2(E,B_L)$ vanishes on that factor, since vanishing at all maximal ideals detects zero. By Lemma~\ref{pairlift} and the factorization before it, the entire complementary pairing is zero. This argument removes whole direct factors and keeps all nilpotents of the surviving factor.
+\end{proof}
+
+\begin{thm}[Period of the full index]\label{indexperiod}
+At a prime with $E\ne0$ put $H_p=p^a k$ as above. Take $H_p=1$ if $E=0$. The primary matrix size at $L$ equals that at $\gcd(L,H_p)$. Thus $H=\operatorname{lcm}_p H_p$ is a computable period of $r_L$.
+\end{thm}
+\begin{proof}
+If $E=0$ Lemma~\ref{pairlift} kills the pairing. Otherwise Lemma~\ref{thin} settles $b<v+a$. For $b\ge v+a$ take $l=\operatorname{lcm}(k,L)$ and project from $B_l$ to $B_L$ by the same splitting. In $B_l$,
+\[
+                  d_i(k,l)^*=d_i(k,l),\qquad
+                  d_i(k,l)^2=(l/k)d_i(k,l)=0 .
+\]
+On the list \eqref{repeat} overlapping pairs therefore pair to zero. Complementary pairs give
+\[
+       \Big(\prod_i d_i(k,l)\Big)c,\qquad
+       c=(Cy_{ij,e})^\dagger\lambda Cy_{uv,e'}\in R .
+\]
+At $L$ each sum runs once through all multiples of $g=\gcd(k,L)$ in its cyclic coordinate. Thus the Gram entries are repeated coefficient arrays from $B_g$, zero for intersecting pairs. The projected list still spans modulo the radical by the splitting.
+
+To see that this preserves the order, use a free module on the list. The kernel of its Gram map consists precisely of combinations representing radical elements, because it tests every translate. Thus the image order equals $|\cB/(\cB\cap W)|$ at this prime. Multiplication of a repeated array by a polynomial factors through reduction to $B_g$, which is onto. Repetition is injective even when the repetition count is not a unit. The image order therefore depends only on $g$, which is unchanged on replacing $L$ by $\gcd(L,H_p)$ in this range. Taking square roots and multiplying over primes proves the claim.
+\end{proof}
+
+\paragraph{Termination and the decision rule.}
+Compute the relations on $S$ and take the kernel of their dual for $J$. Include physical evaluations among the columns generating $J$ so that $A_0$ is a coordinate inclusion. Compute three successive relation modules for $D_0,D_1,D_2$. The searches for $s$ and \eqref{cutcurve} on generators terminate by the preceding lemmas. Enumerate the bases and multipliers by increasing maximum of the absolute entries and the multiplier. For each divisor of $H$ compute the primary pairings at the indicated greatest common divisors, by finite enumeration if necessary. For a divisor $g\mid H$, the sides $g(1+jH)$ have greatest common divisor $g$ with $H$ and tend to infinity. Conversely every side belongs to one of these finitely many divisor classes. For unrestricted writes mark a class if its index exceeds one. The same rule covers thermal writes on 2-primary sites, since then each nontrivial index is even. Choose a common sufficiently low temperature by Theorem~\ref{goodpaths}. On marked classes one pair of channels per size works over the whole exponential interval, hence over $[0,L^j]$ eventually for each fixed $j$. On the other classes $j=5$ already fails for large $L$ by the volume bound. Thus require every class marked for the cofinite predicate and at least one for the infinite predicate. For one prime it suffices to test just $p^b$ for the former and $p^b m$ for the latter, $0\le b\le v+a$, since success persists under prime-to-$p$ multiples by the idempotent splitting.
+
+For clarity, the infinite module computations also terminate over composite primary orders. Use polynomial variables and one inverse for their product, imposing the defining relation on every component. With a component elimination order, reduce a leading coefficient whenever it lies in the ideal of applicable leading coefficients. For each subset of generators leading in the same component align the leading monomials at their least common multiple and try all coefficient tuples canceling that term, including singletons. The coefficient ring is finite. Reduce and adjoin any nonzero remainder, restarting the tests. Each addition strictly enlarges the initial submodule, so Noetherianity gives termination. At termination a representation minimizing the maximal term cannot cancel there, since such a cancellation is a monomial multiple of a tested combination with a lower representation. This proves the membership criterion. Eliminate the first coordinates from graph columns $(Ae_i,e_i)$ with the target ring relations to compute kernels. Over a field pair cancellations suffice.
+
+Theorems~\ref{goodpaths} and~\ref{indexperiod} now prove Theorem~\ref{f}. Proposition~\ref{odd} also decides thermal writing under the promise in dimension four for $1/2<f_*<3/4$, since every nontrivial odd size is at least three. At higher thresholds one can use the two bounds whenever they separate the test. A limiting equality alone gives no such conclusion.
+

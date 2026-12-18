@@ -1,0 +1,100 @@
+\section{Coupling, classical controls and two-site interactions}\label{coupling}
+
+\subsection{Coupling to a periodic pool}
+
+\begin{proof}[Proof of Theorem~\ref{e}]
+Work first in the stated product coordinates. Write $H=\sum_j f_j(g_j,p_j)$, where $g_j$ denotes a local list of the gauge observables and $p_j$ a local list of Pauli checks. The notation denotes joint spectral calculus, including either list being empty. All gauge observables belong to $\gaugeAlg$. Since each check commutes with the group defining the Pauli twirl, it belongs to $\pauliAlg_L$. Thus
+\[
+ H,\gamma\ \in\ \gaugeAlg\otimes\pauliAlg_L .
+\]
+Let $E_g,E_p$ be the respective trace expectations acting on just their own factors. Their extensions commute, preserve $\tau$, and are orthogonal for $\|\cdot\|_\tau$ by the bimodule identity in Section~\ref{criterion}. Their product is the trace expectation onto the displayed abelian algebra on the material.
+
+Choose an orthonormal common eigenbasis of $\pauliAlg_L$, resolving multiplicities, and denote its vectors by $|y\rangle$. In this basis
+\[
+ H_g(y)=\sum_j f_j(g_j,p_j(y)),\qquad
+ \gamma=\sum_y \frac{\tr e^{-\beta H_g(y)}}{\tr e^{-\beta H}}\,
+       \frac{e^{-\beta H_g(y)}}{\tr e^{-\beta H_g(y)}}\otimes |y\rangle\langle y| .
+\]
+Each conditional term is a restriction to a reducing subspace of the joint term. Its norm is at most the original norm. Its gauge list, range and incidence bounds are inherited, independent of $y$. The target $\gaugeAlg$ does not change even if some terms become scalars. Use \eqref{gcomp} with trivial reference on each conditional system and Lemma~\ref{input} with both Pauli and reference indices as spectators. We obtain
+\[
+       \|Z-E_gZ\|_\tau^2\le C_g\sum_{x\ {\rm gauge}}D_x(Z).
+\]
+
+Conversely take a common eigenbasis of $\gaugeAlg$ indexed by $z$. The conditional Pauli Hamiltonian is $\sum_j f_j(g_j(z),p_j)$. These terms can have different values at every translate. They are still functions of lists from the same pool, with the prescribed uniform bounds by the same restriction argument. Corollary~\ref{slices} applies with one $E_p$ and one $C_p$ for all $z$. Lemma~\ref{input} now gives
+\[
+       \|Z-E_pZ\|_\tau^2\le C_p\sum_{x\ {\rm Pauli}}D_x(Z).
+\]
+In both applications the squared norm sums over all output rows. Conditioning is a calculation on the input index of an operator. It imposes no restriction on correlations in the stored state.
+
+By orthogonality,
+\[
+ \|Z-E_gE_p Z\|_\tau^2
+ =\|Z-E_g Z\|_\tau^2+\|E_g(Z-E_p Z)\|_\tau^2
+ \le \max(C_g,C_p)\calC_\tau(Z).
+\]
+This gives \eqref{abelian}. Applying Lemma~\ref{criterionlem} proves Theorem~\ref{e}. Only the actual joint Hamiltonian needs the frequency bound and the bath floor.
+\end{proof}
+
+For example, on a square lattice one can weight a plaquette projection by $J_f+J'_f S_f$ with $S_f$ a nearby Hermitian Pauli check of square $I$. Fixing all fluxes may turn on an irregular subset of the $S_f$. Its containment in the original commuting pool is what permits the second comparison.
+
+\subsection{Changes of basis and onsite classical data}
+
+\begin{cor}\label{controlcor}
+The bounds of Theorems~\ref{d} and~\ref{e} persist under the following operations.
+\begin{enumerate}[label=(\roman*)]
+\item Conjugate by a unitary of uniformly bounded spread on a bounded-degree physical geometry.
+\item Include onsite classical letters in fixed tensor factors. For every complete assignment the data Hamiltonian must have one of the stated descriptions, allowing (i), with uniform bounds and a fixed finite choice of Pauli templates when present.
+\end{enumerate}
+In each case the physical Hamiltonian must be a sum of commuting local terms of uniformly bounded norm, support and incidence on bounded-dimensional sites. The complete physical bath \eqref{generator} includes the letter sites. The data descriptions for distinct assignments may use different bases and incompatible checks.
+\end{cor}
+\begin{proof}
+For (i) conjugate both the expectation and its range. The weighted inequality transfers by unitary invariance if each original test $B_{x\nu}$ is replaced by $V B_{x\nu} V^\dagger$. These contractions have uniformly bounded supports in fixed-radius neighborhoods. Apply \eqref{local} with the physical Gibbs weight, using the physical commuting terms. Summing over the original tests costs a bounded factor because such neighborhoods have bounded overlap. The same reasoning permits grouping nearby registers into one physical site.
+
+For (ii) write the material as letters times data, with
+\[
+ H=\sum_s |s\rangle\langle s|\otimes H_s,\qquad
+ \gamma=\sum_s p_s |s\rangle\langle s|\otimes\gamma_s,\qquad
+ p_s=\frac{\tr e^{-\beta H_s}}{\tr e^{-\beta H}} .
+\]
+Here $\gamma_s$ is the normalized Gibbs state for $H_s$. Let $P$ pinch the full assignment and let $P_{x,a}$ be the projection onto letter $a$ at site $x$. Since these commute with $\tau$, \eqref{meet}, \eqref{commcost} and \eqref{local} give
+\[
+ \|Z-PZ\|_\tau^2\le\half\sum_{x,a}\|[P_{x,a},Z]\|_\tau^2
+                  \le C\calC_\tau(Z).
+\]
+Equivalently, in the sum each block between different assignments is counted twice at every letter where they differ.
+
+In block $s$ use the trace expectation $E_s$ supplied by (i) or the untransformed comparison. Define $E$ by applying $E_s$ to each diagonal block after $P$. This is trace expectation onto a direct sum of abelian algebras containing $\gamma$. Use ordinary data basis tests $B_{x\nu}^{\rm data}$, identical in all assignments. By uniformity, with $\tau_s=\gamma_s\otimes I_R/K$,
+\begin{align*}
+ \|PZ-EZ\|_\tau^2
+ &=\sum_s p_s\|Z_{ss}-E_s Z_{ss}\|_{\tau_s}^2\\
+ &\le C\sum_{s,x,\nu}p_s\|[B_{x\nu}^{\rm data},Z_{ss}]\|_{\tau_s}^2\\
+ &=C\sum_{x,\nu}\|P[B_{x\nu}^{\rm data},Z]\|_\tau^2
+ \le C'\calC_\tau(Z).
+\end{align*}
+The last step uses contraction of the pinching and \eqref{local} on the physical sites. In applying (i) within a block, the conjugates of the commuting model terms supply a uniformly local commuting decomposition of $H_s$. The two errors are orthogonal, proving \eqref{abelian}. Use the physical decomposition of $H$ for \eqref{prod}, and conclude by Lemma~\ref{criterionlem}.
+\end{proof}
+
+The quantifier over assignments is essential to this proof. Orthogonal controls alone can make terms commute, for example $|0\rangle\langle0|\otimes X$ and $|1\rangle\langle1|\otimes Z$. Even if the data checks in an assignment commute, translating them independently can destroy commutation. The conclusion requires the uniform model description in each block.
+
+\subsection{Two-site commuting Hamiltonians}
+
+A separate application avoids periodicity altogether. We give the algebra decomposition of Bravyi and Vyalyi \cite[Lemmas~7--8]{bv} in the form needed for the weighted estimate.
+
+\begin{prop}\label{twosite}
+Let the physical sites have bounded dimensions and the commuting Hamiltonian terms have bounded norms and incidence, each term acting on at most two sites. For the bath \eqref{generator}, the entropy bound \eqref{loss} and the free-energy law hold uniformly in the number of sites.
+\end{prop}
+\begin{proof}
+Group all terms on a pair $xy$ into $h_{xy}$ and all one-site terms at $x$ into $h_x$. The resulting graph has bounded degree. For each neighbor $y$ expand $h_{xy}$ in a Hermitian matrix basis at $y$. Let $\mathcal A_{xy}$ be the unital $*$-algebra at $x$ generated by its coefficients. For $y\ne z$, expanding $[h_{xy},h_{xz}]=0$ in the independent product basis on $y,z$ gives commutation of every pair of coefficients at $x$. Thus the algebras at $x$ for distinct neighbors commute, and $h_x$ commutes with all of them by the same calculation. Also $h_{xy}\in\mathcal A_{xy}\otimes\mathcal A_{yx}$, by expanding on the two sides and intersecting the two resulting tensor subspaces.
+
+Decompose the algebra generated by the incident algebras at $x$ into its minimal central sectors $\alpha$. In each sector its image is a full matrix algebra with multiplicity. The center of any one incident image commutes with the other images and hence is scalar in this sector. Each image is therefore itself a full matrix algebra up to multiplicity. Multiplication represents their tensor product onto the generated image. The map is injective because the tensor product is a full matrix algebra and the map is unital. Choosing matrix units gives
+\[
+ \mathcal H_x=\bigoplus_{\alpha}
+     \left[\left(\bigotimes_{y\sim x}\mathcal H_{xy}^{\alpha}\right)
+                 \otimes\mathcal K_x^\alpha\right] .
+\]
+Here $\mathcal A_{xy}$ acts on its indicated factor, while $h_x$ acts on the multiplicity space $\mathcal K_x^\alpha$. Trivial factors have dimension one. In sectors $\alpha,\alpha'$ at $x,y$, the pair term acts only on $\mathcal H_{xy}^\alpha\otimes\mathcal H_{yx}^{\alpha'}$.
+
+Construct a commuting list of physical projections as follows. Include every onsite sector projection. For each pair and each pair of endpoint sectors, choose an orthonormal eigenbasis of the corresponding pair term on its two indicated factors. Include the rank-one basis projections tensored with identity on the unused factors in those sectors and extended by zero outside the endpoint sectors. Likewise use an eigenbasis for $h_x$ on each $\mathcal K_x^\alpha$. All these projections commute with $H$ and each other. Indeed incompatible sectors multiply to zero, and within compatible sectors different pieces occupy disjoint factors. Their common eigenspaces are one-dimensional, since the sectors and one basis vector on every remaining factor or pair of factors are specified. Thus simultaneous pinching gives expectation onto an abelian diagonal algebra containing $\gamma$.
+
+For each projection $P_j$ in this list pinch by $\{P_j,I-P_j\}$. These pinchings commute and are orthogonal for $\tau$. Their product is the simultaneous pinching just described. By \eqref{meet} and \eqref{commcost} the cost is at most $\sum_j\|[P_j,Z]\|_\tau^2$. Each $P_j$ acts on at most two sites, and the number per site is bounded by the degree and local dimensions, since only the endpoint sectors were specified. Apply \eqref{local} and sum to obtain \eqref{abelian}, even for unequal sector dimensions. Lemma~\ref{criterionlem} gives the result.
+\end{proof}

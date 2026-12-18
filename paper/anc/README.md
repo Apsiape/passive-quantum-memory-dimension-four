@@ -1,0 +1,67 @@
+# Finite calculations for passive quantum memory
+
+Use Python 3.11 or later. The ten Pauli programs use the standard library. The additional gauge program uses NumPy. Run `python -I -B verify.py` from a writable working directory containing these programs and the expected results. The script runs each Pauli program in isolation in a temporary directory under the current directory. Success prints one PASS per calculation and ends with `10 programs and 4 pairs agree`. Assertions must be enabled.
+
+To repeat just one calculation use `python -I -B` followed by its filename. The four programs in the first two groups write their own JSON in the current directory and print summaries. The other programs print the full JSON. Results are compared as parsed data. Integer and rational entries must match exactly. Floating entries use absolute and relative tolerances of 2 × 10⁻¹². Nine-place entropy data are rounded by the two calculations before comparison. The examples illustrate the algebra and the inequalities. They do not test the asymptotic comparison at the onset size.
+
+## Ring, powers and cubical complexes
+
+- `direct.py` uses packed binary elimination, enumeration of deleted terms and sparse multiplication.
+- `dual.py` uses characters, product weights, multinomials and Koszul complexes in shifted variables.
+
+The `masks` rows contain side, number of cycles, number of good masks, the histogram of corrected rank and the least and greatest good masses. The binary multiplier is 1 + x + x². The sign weights are 4 and 2 with deleted weight 1. The `powers` rows give prime, exponent of the modulus, scale, exponent on 1 + x + y, nonconstant digit triples and the count of two-place offsets among seven places. The `toric` rows contain dimension, side, face count, ranks of the second and third boundaries, dimensions of the X and Z subgroups and binary logarithm of the quotient order r_L².
+
+## Finite windows and two-scale words
+
+- `coisotropy_window.py` uses a finite system of binary equations to certify membership in the reduced dual kernel. The variables include the coefficients of finite-support witnesses for each period. The width w is the compact fourth period for a slab. The radius R controls the window. The reported dimensions and quotient order are those of the certified subspace. Coisotropy passes from this subspace to the full subgroup, while a negative result for a subspace alone would be inconclusive. The full four-dimensional case also has a separate homology calculation in the paper.
+- `sparse_two_scale.py` executes each unit shift, records final support, length and peak, and compares with polynomial powering. The spacing tests enumerate signed place offsets. The floating tail experiment uses success probability 0.02, exponential cost exp(h) and polynomial factors (1+h)² and 1+h for two and one scales. Its values are illustrative partial sums.
+
+## Physical moves and characters
+
+- `physical.py` builds checks, follows every prefix and computes exact binary ranks. For a restricted Rayleigh quotient it uses integer leading principal minors.
+- `characters.py` starts from syndrome stencils, enumerates digits and tests annihilating characters. It uses floating Jacobi rotations for the quotient.
+
+H, T and C denote the cubic code, the three-dimensional toric code on edges and a one-qubit non-CSS model with opposite X, Y and Z neighbors on the three axes. The suffix gives the side. The pair trials use scales from 0 through 4. At side 3 there are six active signs of one type, at 0, x, −x, y, z and y+z in displacement notation. All 64 masks and 64 assignments enter. At side 5 the 12 trials are deterministic retention patterns. Residual collisions on these small tori are combined modulo two.
+
+The fields n, pool, W and B give the qubit count and the dimensions of the check span, the reduced dual kernel and its orthogonal. Each ranks row lists the full move rank, the deficit on omitting relation moves and the frequency. The deficit is dim(W + U) − dim(U) for the span U of corrected onsite columns alone. The field maxword gives length and peak maxima for individual corrections. The field first gives pair indices and masses in units of 1/4096 for the all-plus assignment at the origin, restricted to good masks. The mass field gives the extreme good probabilities over assignments.
+
+The operator tests multiply the X operator on the first qubit of every cell by a function h of the six signs. The mask ratio uses h(s) = ((7s + 3 popcount(s)) mod 17) − 8 and the factor 1/4 from the binary character gap. The field lower_milli_twice gives the integer a for which the minimum quotient over h using unnormalized Pauli directions lies in (a/1000, (a+1)/1000]. This quotient is twice the normalized-basis quotient and concerns only this 64-dimensional space.
+
+## Mixed cyclic orders
+
+- `mixed.py` enumerates order-four and order-two physical labels and Fourier characters.
+- `lifted.py` works at uniform order four with the onsite subgroup generated by twice the second clock. For the second lifted clock ideal (x−1, 2), an ordinary dual functional has values a,b satisfying 2b = 0 and 2a = (x−1)b. Thus b = 2t and a = (x−1)t + 2s. This gives the two generators and relations used in the program, up to coordinate inversion.
+
+The physical, virtual and orthogonal entries are the sizes of the physical centralizer, W and its orthogonal. They are 65536, 16384 and 1024.
+
+## Separated trials, stacks and entropy
+
+- `scales.py` uses direct powers, incidence matrices and density-matrix evolution.
+- `series.py` uses multinomials, tensor complexes, a semigroup series and eigenbasis transitions.
+
+The signed powers use 1 + x + x⁻¹ + y. At radix eight the 21 pairs use 189, 21, 189 and 84 distinct term indices in the four trials. The stack rows give face count, two boundary ranks and number of logical qubits. In dimensions four and five at sides two and three the final entries are 6, 6, 12 and 18.
+
+For the entropy test use H = diag(0, ln 2), inverse temperature one, and an untouched reference qubit. The input is 0.8 times the Bell projector plus 0.2 times the maximally mixed state. Lowering and raising rates are 1 and 1/2 with Z/√2 at rate one. At times 0 and 0.2 the rows give Bell overlap, joint relative entropy, entropy production, its square-root lower bound and squared Hilbert–Schmidt error from pinching the material part of the square root.
+
+## Finite-group gauge models
+
+With NumPy installed in the Python environment, run `python -I -B verify.py --gauge` for the complete suite. The final line reads `11 programs and 4 pairs agree`. To see only the gauge results, run `python -I -B check_gauge.py`. This program was tested with NumPy 2.3.5. Its reference output is `expected/check_gauge.json`. It uses the same floating tolerances as the other programs for comparing reported residuals.
+
+- The group S₃ acts by permutations on three matter labels. For the triangle, the three parallel edges, the single edge with two matter sites and the path with one matter site, the configuration counts are 216, 216, 54 and 108. The gauge algebra dimensions are 49, 71, 16 and 23. The program checks all 20 nonempty choices of anchors across these graphs. It enumerates configuration pairs to find the common fixed space, checks the coordinate bijection and both generators of right translation, and projects the fixed space onto the span of the orbit and electric projectors. The maximum entrywise residual must be below 10⁻⁹.
+- On the two-edge cycle, all three nonempty anchor choices are tested with positive mask weights and complex matrices from a seeded random generator. The commutation and weighted self-adjointness defects must be below 10⁻⁸ and 10⁻⁶ respectively. The distance inequality and common range are also tested. These matrix tests use floating point.
+- For the dihedral group of order 18, integer enumeration gives 108 commuting pairs and 44 orbits under simultaneous conjugation. The sum of centralizer class counts also gives 44. Removing all prime factors shared with 18 leaves 11, excluding divisibility by every power of 18.
+
+## Decisions and finite rules
+
+Run from this directory with assertions enabled. The following programs use only the Python standard library.
+
+- `python -I -B decision.py` runs the eleven four-dimensional binary examples and reproduces `decisions.txt`. To select examples append their space-separated names. A single JSON filename instead supplies one input, with the format specified at the top of the program. Joint satisfiability is assumed. The output is a period bound, finite tests used, and answers for all large and infinitely many sides at low temperature. Basis search and large period tests can be slow. The input describes the infinite patterns before taking periods.
+- `python -I -B ranks.py` reproduces `ranks.txt`. It shares the example definitions, then computes 44 values of the binary logarithm of the matrix size by rank calculations without the decision procedure. It compares each value with half the binary rank of the full commutator matrix obtained from the Laurent presentation. It also checks the signed pairs, five cyclic sums in a toy picture model, even parity and a symplectic change of basis.
+- `python -I -B check_rules.py` checks the counter instructions and jump targets structurally. It checks each local update and tile type, the selectors and ports, the Pauli templates and Walsh factors. A separate one-dimensional test matches starts to delimiters across up to three bottom runs. The pair test reads both triples from the table, multiplies their operators and computes the six partition ratios from joint spectral multiplicities. It tests each indicator with both signs at every position, including integer multiplicities at scale 2^626. It tests full products through arity three. At larger arities it exercises singleton, complementary, full and empty subsets through the same coefficient routine used by the iterator. It must report that the broken negative triple was rejected. With the argument `broken.json` the same checks run on the modified table and the negative product fails with a nonzero exit. Run `python -I -B rules.py` to regenerate the finite tables.
+- `python -I -B sim_interpreter.py . 512 32` reproduces `sim_interpreter.txt`. It compares a two-stack interpreter and the counter table on five selected programs and inputs 1 through 512. For inputs 1 through 32 it also executes the tape rows when the counter halts within budget. The limits on the two ranges are 200 direct steps, three million counter instructions and fifty million tape rows. Two timeouts count as agreement only at these cutoffs. No inference of nontermination follows.
+
+The ordered object in `counter.json` maps labels to instruction arrays. I increments and jumps. D branches first on zero, otherwise decrements and takes the second target. H gives an output. The head list is absence, then all return labels, all nonhalting seek labels and all decrement erase labels in instruction order. The compressed JSON-lines files `tiles.gz` and `colors.gz` contain the local rows and complete output-one tiles. A row is (column tag, bit, head, west message, east message, next bit, next head). A tile lists west, east, south and north colors (null for blank), then a signed long port. Positive means outgoing, negative incoming. For output zero substitute the top-left return head for H0 in place of H1. The generator and checker enumerate both conventions.
+
+In `compiled.json` the tile index in the color table is the selector value, low bit first. Each entry (sign, tests, word) is shorthand for the full tensor product of the two terms in each indicator. The empty test list leaves the word unchanged. The signed subset rule and integer multiplicities are in the paper and implemented by `subset_term` for one subset mask and `expand` for lazy iteration. Each copy of a monomial uses its own fresh pair. The box contains all 625 offsets. A CSS row lists its type, direction indices, face slots, minus routing and plus routing. Shift the incoming long sign by minus the program distance. No offset is used to change the number of terms. `broken.json` is a single-key override of this table.
+
+

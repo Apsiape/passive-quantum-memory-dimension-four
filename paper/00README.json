@@ -1,0 +1,168 @@
+{
+  "process": {
+    "compiler": "pdflatex"
+  },
+  "texlive_version": "2025",
+  "sources": [
+    {
+      "filename": "main.tex",
+      "usage": "toplevel"
+    },
+    {
+      "filename": "abstract.txt",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/broken.json",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/characters.py",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/check_gauge.py",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/check_rules.py",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/coisotropy_window.py",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/colors.gz",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/compiled.json",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/counter.json",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/decision.py",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/decisions.txt",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/direct.py",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/dual.py",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/expected/characters.json",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/expected/check_gauge.json",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/expected/coisotropy_window.run.json",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/expected/direct.run.json",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/expected/dual.run.json",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/expected/lifted.json",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/expected/mixed.json",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/expected/physical.json",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/expected/scales.json",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/expected/series.json",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/expected/sparse_two_scale.run.json",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/lifted.py",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/mixed.py",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/physical.py",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/ranks.py",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/ranks.txt",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/README.md",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/rules.py",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/scales.py",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/series.py",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/sparse_two_scale.py",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/tiles.gz",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/sim_interpreter.py",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/sim_interpreter.txt",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/verify.py",
+      "usage": "ignore"
+    },
+    {
+      "filename": "SHA256SUMS",
+      "usage": "ignore"
+    }
+  ]
+}

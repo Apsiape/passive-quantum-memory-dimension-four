@@ -1,0 +1,163 @@
+\section{The commutant on a finite torus}\label{algebra}
+
+The dimension threshold comes from a relation among relations. The checks span a module $S$. Its dual $J$ records the possible assignments of commutation exponents compatible with the infinite-lattice relations. A presentation of $J$ has a relation module $Q$. Because $J$ is already a dual, the obstruction to the needed finite-period injection starts at $\Ext^4$. This section makes that count precise.
+
+\subsection{The subgroup before the change of basis}
+
+Start with $q$ factors per cell of the same order $m=p^a$, for a prime $p$. Use
+\[
+ k=\Z/p^a,\qquad R_0=k[x_1^{\pm1},\ldots,x_d^{\pm1}],\qquad
+ I=(x_1^L-1,\ldots,x_d^L-1),\qquad M_L=M/IM .
+\]
+A monomial translates a finitely supported pattern. Inversion of variables, fixing $k$, is the involution. The conjugate dual $M^*$ consists of antilinear maps to $R_0$, with ordinary multiplication on values. On finite free modules the dual matrix is the conjugate transpose $\dagger$. All modules before period reduction are finitely generated unless otherwise stated.
+
+On $P=R_0^{2q}$ use the alternating matrix $\lambda$ with the usual shift-clock blocks. The commutation exponent on $P_L$ is the identity coefficient of $u^\dagger\lambda v$ modulo $I$, with the phase convention $b\mapsto\exp(2\pi i b/m)$. The translated unit vectors pair perfectly, even when $p\mid L$. Testing all translates reads every coefficient. Pairwise commutation on the infinite lattice thus makes the pool span $S\subseteq P$ isotropic. Define
+\begin{equation}\label{virtual}
+ J=S^*,\qquad (\eps v)(s)=s^\dagger\lambda v,\qquad
+ T=J/\eps P,\qquad W=\ker(\eps_L:P_L\longrightarrow J_L).
+\end{equation}
+An element of $J$ gives a finite pattern on each type of check by evaluation on a generating column and reading its coefficients. The map $\eps$ records physical syndromes. Elements of $J$ need not themselves be physically realizable, hence the quotient $T$.
+
+A label in $W$ centralizes every periodic check, by reducing its evaluations. The converse can fail. Embedding $J$ in a free module by evaluation and then reducing that embedding can lose information. We always reduce the module $J$ itself. This uses the Laurent description of Haah \cite[Sections~1, 4 and~8]{modules} and the dual charge construction of Ruba and Yang \cite[Propositions~13, 21, 24 and~25]{ry}. We keep the actual span $S$, without a saturation hypothesis.
+
+\begin{lem}[Annihilator]\label{ann}
+There is a common $f\in R_0$ killing $T$ with a unit coefficient.
+\end{lem}
+\begin{proof}
+Localize at $(p)$. Every nonzero element of the resulting ring is a unit times $p^j$ for $0\le j<a$, by extracting the least coefficient valuation. All ideals are powers of $p$. An ideal map to the ring sends $p^j$ into $\operatorname{ann}(p^{a-j})=(p^j)$ and therefore extends by multiplication. By the ideal criterion the local ring is self-injective. The pairing identifies $P$ with its dual. After localization, restriction to $S$ is onto since every functional extends. Duals localize here by finite presentation and invariance of the prime under inversion. Thus $T_{(p)}=0$. Clear denominators for finitely many generators and multiply them to obtain $f\notin(p)$.
+\end{proof}
+
+\subsection{A dual presentation that survives reduction}\label{dual}
+
+Choose a finite free cover of $J$ and one of its relations,
+\[
+ 0\longrightarrow Q\xrightarrow{i} F\xrightarrow{\pi} J\longrightarrow0,
+ \qquad b:G\twoheadrightarrow Q,\qquad D_0=i b .
+\]
+Lift $\eps$ to $A_0:P\to F$ for the moment, using freeness of $P$. Right exactness gives $W=\{v:A_{0,L}v\in\im D_{0,L}\}$ and finite character duality gives
+\begin{equation}\label{annihilator}
+ W^\perp=\{\lambda^{-1}A_{0,L}^\dagger y:\ D_{0,L}^\dagger y=0\}.
+\end{equation}
+Indeed, a character trivial on the kernel factors through the image in $F_L/\im D_{0,L}$ and extends to that finite abelian group. Pulling back to $F_L$ represents it by a coefficient pairing with $y$ annihilating $\im D_{0,L}$. The possible overall sign in the alternating pairing does not change this subgroup.
+
+Isotropy gives $\eps S=0$, hence $A_0|_S=i a_S$ for a map $a_S:S\to Q$. Before reduction there is an identity of maps $F^*\to J$,
+\begin{equation}\label{factor}
+ \eps\lambda^{-1} A_0^\dagger=a_S^* i^* .
+\end{equation}
+Evaluation on $s\in S$ gives $(A_0s)^\dagger y$ on either side. Since $D_0^\dagger=b^*i^*$, reduction of \eqref{factor} yields
+\begin{equation}\label{kernel}
+ |\mathcal B/\mathcal B_0|=|\eps_L(\mathcal B)|
+ \le|\ker((b^*)_L: (Q^*)_L\to(G^*)_L)|.
+\end{equation}
+It remains to show that the kernel on the right is small. The original injection $b^*$ can in principle acquire a kernel under tensor product.
+
+\begin{lem}[Third syzygy]\label{syz}
+When $d\le3$, $(b^*)_L$ is injective for every $L$. In particular $W^\perp\subseteq W$.
+\end{lem}
+\begin{proof}
+Dualize a finite free presentation of $S$ and denote its last cokernel by $C_0$. Splicing with the cover of $J$ gives
+\[
+ 0\longrightarrow Q\longrightarrow F\longrightarrow F_1
+ \longrightarrow F_2\longrightarrow C_0\longrightarrow0
+\]
+with $F_1,F_2$ finite free. Thus $Q$ is a third syzygy, and for $j>0$,
+$\Ext^j_{R_0}(Q,R_0)\simeq\Ext^{j+3}_{R_0}(C_0,R_0)$.
+
+We recall why $\Ext^n_{R_0}(-,R_0)=0$ for $n>d$, including composite $m$. The ideal argument in Lemma~\ref{ann} applies to $k$ itself. For a Noetherian ring $A'$ and $B'=A'[x^{\pm1}]$, any $B'$-module $M$ has the exact sequence
+\[
+ 0\to B'\otimes_{A'}M\xrightarrow{x\otimes1-1\otimes x}
+ B'\otimes_{A'}M\to M\to0 .
+\]
+Inspect the highest exponent for injectivity and identify the two actions of $x$ for the cokernel. Inducing a free resolution and using adjunction gives $\Ext^n_{A'}(M,B')$ for the Ext of each induced module with target $B'$. As an $A'$-module, $B'$ is a direct sum of copies of $A'$. Direct sums of injectives over a Noetherian ring are injective by the ideal criterion, since each ideal has finitely many generators. The injective dimension bound increases by at most one per variable. This proves the vanishing by induction.
+
+Consequently all positive Ext groups of $Q$ vanish when $d\le3$. Dualizing a free resolution starting at $G\to Q$ gives an exact sequence
+\[
+ 0\to Q^*\xrightarrow{b^*}G^*\to G_1^*\to G_2^*\to\cdots .
+\]
+Its first cokernel $G^*/Q^*$ embeds in a free module with cokernel again embedding in a free module, indefinitely. The periods form a regular sequence over $k$, since the next monic binomial in a separate variable is injective by its leading term, also for Laurent polynomials. Their Koszul complex resolves $R_0/I$ in length $d$. Shifting along the embeddings raises $\Tor_1(G^*/Q^*,R_0/I)$ to degree above $d$, so it vanishes. The tensor exact sequence proves the injection. Apply \eqref{kernel}.
+\end{proof}
+
+\subsection{The size of the obstruction in higher dimensions}\label{tor}
+
+Keep the resolution $G_\bullet\to Q$ with $G_0=G$. In the dual complex let $U_i$ be the image out of $G_i^*$, so $U_0=G^*/Q^*$. For $i\ge1$ the cokernel $C_i=G_i^*/U_{i-1}$ fits into
+\[
+ 0\to U_{i-1}\to G_i^*\to C_i\to0,\qquad
+ 0\to E_i\to C_i\to U_i\to0 ,
+\]
+where $E_i$ is $\Ext^i_{R_0}(Q,R_0)$ with the conjugation twist. Write $\Tor_j(M)=\Tor_j^{R_0}(M,R_0/I)$. The kernel in \eqref{kernel} is covered by $\Tor_1(U_0)$. For $i\ge1$ the first sequence gives $\Tor_i(U_{i-1})\simeq\Tor_{i+1}(C_i)$. The second bounds its order by the product of the orders for $E_i$ and $U_i$ in degree $i+1$. Iterating to the end of the period resolution gives
+\begin{equation}\label{torbound}
+ \log|\mathcal B/\mathcal B_0|
+ \le\sum_{i=1}^{d-1}\log|\Tor_{i+1}(E_i)|.
+\end{equation}
+The support of $E_i$ has dimension at most $d-i-3$ by the third syzygy calculation and Ruba--Yang \cite[Lemma~59]{ry}. Indeed $R_0$ is a Gorenstein hypersurface, obtained from a Laurent ring over the integers by quotienting by $p^a$. Localization at a prime of height less than $i+3$ kills $\Ext^{i+3}$ because the local injective dimension equals that height. Inversion preserves dimension. A negative bound means the module is zero.
+
+\begin{lem}[Counting periods]\label{periods}
+If $M$ is a fixed finitely generated $R_0$-module of support dimension $s\ge0$, then $\log|\Tor_j(M)|=O_M(L^s)$ for every $j\ge0$.
+\end{lem}
+\begin{proof}
+Filter $M$ by powers of $p$. Long exact sequences bound each log order by the sum for the layers. These have support dimension at most $s$. On a layer the period Koszul complex is exactly the period complex over $\F_p$, so it remains to bound vector-space dimensions.
+
+Choose Laurent coordinates in which a given nonzero layer is finite over the Laurent ring in $s$ variables. To see this over a finite field, suppose more than $s$ variables remain. The annihilator contains a nonzero polynomial. There is a primitive integral weight separating its finitely many exponents, by avoiding finitely many proper hyperplanes and dividing out the common divisor. Take this as the last exponent coordinate of a unimodular monomial change. The two extreme coefficients in the last variable are units in the remaining Laurent ring, each a scalar times a monomial. The relation reduces both large positive and large negative powers. Thus the layer is finite over the smaller ring. The quotient by its annihilator is integral and finite over the smaller quotient by the contracted annihilator, so the support dimension is unchanged. Repeat down to $s$ variables.
+
+The cubic period ideal is unchanged by these coordinate changes since they preserve $L\Z^d$. Compute homology for the first $s$ new periods by tensoring a free resolution of the layer over the smaller ring with its period quotient. The quotient has dimension $L^s$ and the required free ranks are fixed and finite. Each added period gives a mapping cone for multiplication by that period on the preceding complex. Its homology dimension in any degree is at most the sum of the preceding dimensions in that and the next lower degree. There are only $d-s$ additions.
+\end{proof}
+
+The largest possible support dimension in \eqref{torbound} is $d-4$, at $i=1$. This proves \eqref{size} for a uniform primary order, with no assumption on the roots of the period polynomials.
+
+\subsection{Unequal orders and different primes}\label{mixed}
+
+We now prove that the same finite-period bound applies to arbitrary finite abelian qudits. Two issues arise. The physical module may have no free basis over the chosen coefficient ring. Also a change of presentation can alter a kernel if a dual injection is lost on the torus.
+
+\paragraph{Physical duality.}
+At a single prime let the cyclic orders be $p^{a_i}$ with $a=\max_i a_i$. Keep $k,R_0,I$ as above, and put
+\[
+ P=\bigoplus_i (R_0/p^{a_i}R_0)^2.
+\]
+Weight the alternating block of the $i$th pair by $p^{a-a_i}$, lifting coordinates arbitrarily to $R_0$ before pairing. The weight kills the ambiguity. A functional on a cyclic summand has its value on $1$ in
+$\operatorname{ann}(p^{a_i})=p^{a-a_i}R_0$. Multiplication by $p^{a-a_i}$ identifies that ideal with $R_0/p^{a_i}R_0$. This proves that the weighted pairing identifies $P$ with its conjugate dual. It also gives the physical commutation phase of order $p^{a_i}$. Use these pairings in \eqref{virtual}. The localization proof of Lemma~\ref{ann} applies verbatim, since it needs self-injectivity of the localized ring and the dual identification just proved.
+
+\paragraph{Free ambient system.}
+Take a free module $\widetilde P$ with one order-$p^a$ shift-clock pair $X_i,Z_i$ for each factor. Set
+\[
+ K_0=\sum_i R_0 p^{a_i}Z_i\subset\widetilde P .
+\]
+Orthogonality to $K_0$ forces the shift coordinate to be divisible by $p^{a-a_i}$. The assignment
+\[
+ p^{a-a_i}u_i X_i+v_i Z_i\longmapsto
+ (u_i\bmod p^{a_i},v_i\bmod p^{a_i})
+\]
+identifies $K_0^\perp/K_0$ with $P$ and transports the ambient pairing to the weighted one. This description is coefficientwise. In particular $(K_0)_L$ embeds as the same onsite subgroup on the torus, $(K_0^\perp)_L=(K_0)_L^\perp$, and the same quotient gives $P_L$. Write $K'_0=(K_0)_L$ and denote the torus quotient map by $q_L$.
+
+Let $\widetilde S$ be the full preimage of $S$ in $K_0^\perp$. It is isotropic since its pairing factors through $S$. From $0\to K_0\to\widetilde S\to S\to0$ we obtain
+\begin{equation}\label{mixedseq}
+ 0\to J\xrightarrow{\iota}\widetilde J=\widetilde S^*
+ \xrightarrow{\mathrm{res}} K_0^*\to0 .
+\end{equation}
+Exactness on the left and in the middle follows by factoring functionals vanishing on $K_0$. For surjectivity, a functional on $p^{a_i}Z_i$ can take any value killed by $p^{a-a_i}$, that is, any element of $p^{a_i}R_0$. Pairing with a suitable ambient shift gives precisely that value. The sum of those shifts extends the functional even to $\widetilde P$.
+
+\paragraph{Survival on the torus.}
+The module $K_0^*$ is a sum of copies of $R_0/(p^{a-a_i})$, with zero summands discarded. On each the successive period binomials are again a regular sequence by the same leading-term argument. Thus $\Tor_1(K_0^*)=0$, and $\iota_L$ in the reduction of \eqref{mixedseq} stays injective. In particular, for $z\in (K'_0)^\perp$,
+\[
+ \widetilde\eps_L(z)=\iota_L\bigl(\eps_L(q_L z)\bigr).
+\]
+This follows by evaluating upstairs on the preimage of any $s\in S$ before reduction. Conversely $\widetilde\eps_L(z)=0$ forces $z\in(K'_0)^\perp$ by restriction to the onsite generators. We have proved
+\[
+ \widetilde W=q_L^{-1}(W)\subseteq(K'_0)^\perp .
+\]
+Since $K'_0\subseteq\widetilde W$, also $\widetilde W^\perp\subseteq(K'_0)^\perp$. The quotient pairing now gives $\widetilde W^\perp=q_L^{-1}(W^\perp)$. Both groups contain $K'_0$, so taking the quotient cancels exactly the same kernel in numerator and denominator, giving
+\begin{equation}\label{quotient}
+ \frac{\widetilde W^\perp}{\widetilde W^\perp\cap\widetilde W}
+ \ \simeq\ \frac{W^\perp}{W^\perp\cap W}.
+\end{equation}
+This proves both coisotropy in low dimension and the matrix-size bound in higher dimension. The larger system has served only to determine the order of this quotient. The comparison below uses words on the original qudits.
+
+\paragraph{Several primes.}
+Chinese remaindering a cyclic position basis factors its shifts and clocks into primary ones, up to unit changes of clock coordinates. A product of phases of pairwise coprime prime-power orders is one only if each phase is one. Hence the projected pool is isotropic at every prime. Equivalently, a multiple of a label can select just one primary component by the Chinese remainder theorem. Take $W$ to be the direct sum of the primary subgroups. Its orthogonal and its intersection with that orthogonal split the same way, so the logarithms of the quotient orders add. Each primary correction acts on the corresponding onsite tensor factor. An energy function can still couple all these factors. We will expand the original energy terms together and ask for the required deletions in that one expansion.
+
+\begin{ex}[Physical commutation can miss a constraint]\label{small}
+Take one order-four clock $Z_4$ and one order-two clock $Z_2$ per cell in two dimensions, writing labels additively. Put $e_1=Z_4+Z_2$, $e_2=Z_2$ and generate checks by
+$(x-1)e_1,(y-1)e_1,(x-1)e_2$.
+For shifts $u,v$ of orders four and two, physical commutation on a torus asks that $u+2v$ be constant and $(x-1)v=0$. In \eqref{virtual} the first condition becomes $u+2v=0$.
+
+Indeed the $e_1$ summand of $S$ is the ideal $(x-1,y-1)$ over $\Z_4[x^{\pm1},y^{\pm1}]$. Its dual is free of rank one, generated by restriction of the ambient functional. Up to inversion, the values $a,b$ on the generators satisfy $(y-1)a=(x-1)b$. Reducing modulo $x-1$ forces $a=(x-1)c$ and then $b=(y-1)c$ by regularity. The dual coordinate of the syndrome is therefore $u+2v$ itself. The $e_2$ summand is free on its difference over the binary ring, giving the second condition. On a $2\times2$ torus there are four allowed $v$'s and $4^4 2^4$ unconstrained clock labels. Thus $|W|=16\,384$, while the physical centralizer is four times as large.
+\end{ex}

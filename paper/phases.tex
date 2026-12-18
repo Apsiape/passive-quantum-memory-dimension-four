@@ -1,0 +1,68 @@
+\section{The storing phase}\label{phases}
+
+\subsection{Closed bonds and the winding test}
+
+\begin{lem}[Enclosures]\label{enclose}
+In a cube with free sides or on a cubic torus in dimension at least two, group closed nearest-neighbor bonds by adjacency on elementary squares. Suppose every group lies in a box of side at most $r$ much smaller than the side. There is an open component $K$ whose complement has each nearest-neighbor component confined to a box of side $O(r+1)$. On the torus $K$ winds oddly in direction one. If closed bonds at lattice distance at most $2R+2$ are grouped as well, confinement holds also for paths in the complement with steps of length at most $R$.
+\end{lem}
+\begin{proof}
+The binary gradient of each open-component indicator is supported on closed bonds. Its restriction to a group sums to zero on squares. On the torus its periods vanish by moving coordinate circuits off the box. Thus the restriction integrates to a potential zero outside a slightly enlarged box, by commuting steps around squares and canceling backtracks. In a cube intersect the box with the cube. Its exterior is connected because two coordinates have room outside. Fix one such enclosure per group so the normalization is linear.
+
+Each indicator is the sum of its potentials and a constant. The constants sum to one over $\F_2$, since the indicators sum to one. Take $K$ with constant one. Along any path in its complement all its potentials are separately constant by disjointness of the gradient supports. At least one is one, confining the path. For a length-$R$ step take a shortest ordinary path. It encounters at most one group, and the total gradient between endpoints vanishes. This proves the stronger assertion. In a cube $K$ must have macroscopic diameter since a set of small diameter leaves a long complementary path.
+
+If no open component on the torus winds oddly, the parity of crossings of a fixed first-direction seam integrates on each open component. Subtracting the resulting global gradient from the seam cocycle gives a closed-bond cocycle. Splitting it as above forces all periods zero, contradicting its first period. A winding component cannot lie in the confined complement.
+\end{proof}
+
+A specified-set bound $\Pr(\text{all }j\text{ bonds closed})\le\alpha^j$ gives probability at most $CN(C_0\alpha)^r$ of a group of size at least $r$ by a rooted doubled tree walk. One can take $C_0=10^4$ for square adjacency in dimension four. Additional fixed adjacency changes only the constant. The count works also with the same extra event on both sides of every specified-set bound.
+
+\begin{cor}[Classical storage in the plane]\label{magnet}
+For the zero-field nearest-neighbor Ising model on the square torus with fixed positive reward per equal pair and the scalar bath at sufficiently low fixed temperature, a classical bit can be read with error $O(e^{-cL})$ throughout $[0,e^{cL}]$.
+\end{cor}
+\begin{proof}
+Gheissari and Sinclair \cite[Claim~3.4 and Lemma~3.5]{gs} bound the time to zero magnetization for Glauber dynamics on tori of even side. We use a winding test for the scalar bath. Write each bond weight as $1+(e^w-1)1_{\rm equal}$ with $w$ the inverse temperature times the reward. Select the second term for open bonds. Conditional on selections the open clusters have independent fair colors. Opening one bond loses at most a factor two in the color count, so specified closed sets have bound $(2e^{-w})^j$. With exponentially small exception all groups have size below $\eta L$ for sufficiently small fixed $\eta$ and large $w$. Read the spin color with an odd winding along equal-spin bonds, breaking ties arbitrarily. This uses only the spins. Closing all bonds incident to a single edit merges only boundedly many groups. By Lemma~\ref{enclose} the surviving winding color was the old one and cannot change. The two read values thus have Gibbs probabilities $1/2+O(e^{-c' L})$. Write by conditioning on the desired value. Diagonal states evolve by single-site jumps at total rate $O(L^2)$. In stationarity the mean number of changes by $t$ is $O(tL^2e^{-c'L})$, and conditioning costs a bounded factor. Reduce $c$.
+\end{proof}
+
+\begin{lem}[Stability in a small box]\label{boxwind}
+Suppose selected ordinary bonds join equal spins, and every closed group has size below $r$. The test for a plus path winding oddly is unchanged by arbitrary spin edits inside a box of side $a$ if $a+C(r+1)$ is sufficiently small relative to $L$. When the plus test passes, every nearest-neighbor minus island has diameter $O(r+1)$ before the edit.
+\end{lem}
+\begin{proof}
+Close all bonds touching the box. Every merged group lies in the box enlarged by $O(r+1)$ because only old groups touching the new bonds can join. Other groups are unchanged. Lemma~\ref{enclose} supplies a surviving winding component avoiding the edited sites. It belongs to the old winding component, and all paths of the opposite color remain confined. Applying the same argument before the edit gives the island assertion.
+\end{proof}
+
+\subsection{The virtual face code}
+
+\begin{lem}[A passing copy]\label{passing}
+On nonaccepting program inputs, in one copy of \eqref{reward} a change of basis controlled by the spins realizes every enabled virtual star and cube on $A$ as its prescribed physical row. In virtual coordinates, except with probability $O(e^{-cL})$, all direct and dual defect components have size below $r=\lfloor\eta L\rfloor$ and the spin winding test is stable under single-cell edits. The passing probability is $1/2+O(e^{-cL})$. Here $\eta$ can be any sufficiently small fixed positive constant.
+\end{lem}
+\begin{proof}
+On each nearest-neighbor minus component, match the simultaneous sectors of the enabled virtual list with those after moving its cubes to $B$. Their multiplicities agree. A product is scalar precisely when the separate $X$ and $Z$ sums vanish, and its sign is then positive by sorting the commuting rows by type. Expand the joint projectors and take traces. Choose the matching unitary by a fixed rule depending only on this component and its rows. Use the identity elsewhere. Write $U$ for this controlled product.
+
+For probability estimates omit the exponentially small reweighting of Lemma~\ref{field}. Resolve even disabled signs in the virtual list. At fixed signs expand the equal-bond factors as in Corollary~\ref{magnet} with $w=\theta$ and homogeneous-box factors as
+$1+(e^{b_i}-1)1_{\rm mono}$ with $b_i=\theta1_{\text{sign }i=+}$. Selections join spins into independent fair clusters. The closed-set bound $(2e^{-\theta})^j$ holds uniformly by adding ordinary bonds. The preceding lemmas prove the spin assertions.
+
+Conversely, at fixed spins use Lemma~\ref{defects} on the full virtual signs, with penalty zero at missing boxes. For any $k$ specified defects, if at least half their boxes are homogeneous this gives $e^{-\theta k/2}$. Otherwise at least $\lceil k/(2B_0)\rceil$ bonds among at most $2500k$ must be closed, since every mixed box contains unequal neighbors and each bond occurs in at most $B_0=8\cdot 5^4$ boxes. The unconditional closed-bond estimate and the binomial bound give at most
+\[
+     (e\cdot2500\cdot 2B_0\cdot 2e^{-\theta})^{\lceil k/(2B_0)\rceil}
+\]
+for that spin event. We add these estimates, taken under the two different conditionings. Their sum is below $10^{-6k}$ at the chosen strength. The number of connected sets of $k$ direct or dual edges is at most $CN10^{4k}$ by tree walks. Restore the controller factor after the union bound.
+\end{proof}
+
+\begin{lem}[Local decoder and microscopic lift]\label{micro}
+The nonaccepting case of Theorem~\ref{separation} holds with the microscopic pairs present.
+\end{lem}
+\begin{proof}
+Correct the full virtual syndromes as in Section~\ref{layers}, with the following convention. Fill individually each connected component contained in a lifted coordinate box of side below $L/10$ using shortest coordinate intervals and deterministic ties. The remaining sum is a boundary and is filled separately. Use the corrected logical qubit on every syndrome. Its algebra commutes with the full signs and is tracial on each joint sector.
+
+For a Pauli supported in a ball of radius $a$ and an initial syndrome with components smaller than $r$, only old components touching a fixed enlargement of the ball can change. All affected new components, even if very long, and all their individual filling boxes lie in one contractible box when $a+C(r+1)$ is small enough relative to $L$. Unchanged fillings cancel. On both lattices the error plus the filling difference is a closed 2-chain there, hence a 3-boundary. It acts as a stabilizer up to phase. By linearity every operator in the ball intertwines the qubit on those source sectors.
+
+Use the first passing copy, return the maximally mixed state on complete failure, and transport the decoder by $U$. Its adjoint on a traceless qubit Pauli is an observable $O$ squaring to the acceptance projection, with Gibbs mean zero even at fixed spin assignment. Its second moment is $p\ge1-2^{-m}-O(e^{-cL})$. In an onsite matrix block between classical strings the choice of copy is unchanged on good sources. To see the support bound, write the block of the transformed error as $U(s')^\dagger B_{s's}U(s)$. Components with unchanged supports and enabled rows have the same unitary on both sides. Those missing the error cancel. A changed row has its box in a fixed collar of the edited site. An inserted minus site can join only adjacent old islands and deletion splits only its own. On a passing source all these old islands have diameter $O(r+1)$ by Lemma~\ref{boxwind}. The new pieces lie in their union with the edit collar. Thus the block acts on the chosen copy only within radius $C(r+1)$. Take arbitrary matrix coefficients on the other copies first, so no island estimate is needed there. If no copy passes, the traceless action is zero on both sides. Choose $\eta$ small enough for the box argument. It follows that every one-slot Pauli commutator annihilates the good source subspace, giving Gibbs norm $O(e^{-c'L})$ after decreasing the exponent. Lift $O$ by identity on the private pairs, preserving this norm by partial trace.
+
+Write $O_A$ for the lifted adjoint on any qubit matrix $A$. Then
+\[
+                         \mathcal E(A)=2\sqrt\gamma\, O_A\sqrt\gamma
+\]
+is completely positive, trace preserving by the mean condition, and exactly thermal. For bounded words the product rule preserves the small-commutator estimate. Indeed \eqref{rightcost} bounds every suffix by a constant since only a bounded number of terms meet the word. Twirling $O$ by the microscopic checks changes it by exponentially little in Gibbs norm, since these projections commute and their squared distances add as an upper bound. The result commutes with $\gamma$, so Hermiticity gives $\|[\sqrt\gamma,O]\|_2=O(e^{-c''L})$. The initial correlation is $p-\|[\sqrt\gamma,O]\|_2^2/2$.
+
+Each frequency piece is supported on a bounded set for the fixed list. Expand in Paulis and use
+$2\mathcal L_J^*(O)=J^\dagger[O,J]+[J^\dagger,O]J$. Equation~\eqref{rightcost} applies again to each normalized jump operator. Thus $\|\mathcal L^*(O)\|_\gamma\le CN e^{-c'''L}$ including Hamiltonian motion. Stationarity and the unital Schwarz inequality give contraction in this norm. Integration and Hilbert--Schmidt Cauchy--Schwarz cost at most $CtN e^{-c'''L}$ in the correlation. Expanding the Bell projector gives $F\ge(1+3p)/4-o(1)$ uniformly through $e^{cL}$ for small $c>0$.
+\end{proof}

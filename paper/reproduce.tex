@@ -1,0 +1,21 @@
+
+\section{Decision calculations and finite rules}\label{runcode}
+
+\paragraph{Four-dimensional examples.}
+Run \texttt{python -I -B decision.py} for eleven binary lists or append a JSON filename for one list. Assuming joint satisfiability on large sides, it computes a sufficient period and both low-temperature answers by Section~\ref{period}. The face code and its variant with stars multiplied by $1+x+y$ give two yes answers (period bound 2). The edge code and the stack of cubic codes give two no answers (bound 1). Replacing the first difference of the face code by $1+x+x^2$ gives a negative answer for the cofinite test and a positive one for the infinitely-many test (period bound 6). See \texttt{decisions.txt}.
+
+Run \texttt{python -I -B ranks.py} for $L=1,2,3,4$. It uses the examples in \texttt{decision.py} but computes finite ranks without Laurent kernels. For a face complex on a regular sequence, the Koszul calculation in Appendix~\ref{checks} still gives $W$ as the periodized stabilizer span. The specialized examples use $1+y,1+z,1+w$ and a polynomial nonzero after setting those variables to one. This is a regular sequence in that order. If the stars are multiplied by $h$, their infinite module is isomorphic to the original by injectivity of multiplication. The virtual evaluation on that side is therefore multiplied by $h$ up to inversion. With $X,Z$ the unfiltered check columns, the number of surviving pairs is the dimension of the image of $h\ker Z^t$ modulo $\im X$, with the adjoint convention on $h$ fixed by the pairing. Its dimension is
+\[
+ \operatorname{rank}\begin{pmatrix} Z^t&0\\ h&X\end{pmatrix}
+                 -\operatorname{rank} Z-\operatorname{rank} X.
+\]
+For the edge model the star span is free and the plaquette evaluation has periodized vertex gradients as kernel by Koszul exactness. Thus the $X$ part of $\cB$ consists of the stars and the $Z$ part annihilates them. In the cubic stack the two types freely generate the infinite check module. Thus $W$ is the finite centralizer and $\cB$ the check span. For stars alone use Proposition~\ref{exttest}. Direct sums add the logarithms. All 44 dimensions match half the binary commutator rank from the Laurent presentation, including $\log_2 r_L=0,0,12,0$ for the example with period bound six. The program also checks the two triple products, six partition ratios, five cyclic sums in a toy picture model, parity ranks and the symplectic map on a two-slot example. See \texttt{ranks.txt}.
+
+\paragraph{Tiles and compilation.}
+Run \texttt{python -I -B check\_rules.py} with assertions enabled. The counter check is structural (macros and jump targets). The program checks all $36\,544$ local rows, all $435\,686$ tiles for each output, the tile selectors and face incidences of Section~\ref{tiles} and Lemma~\ref{compile}. Unused selectors share one private-sign rule. The Walsh expansion follows by multiplying $(1+zu)/2=1_{\{z=u\}}$. Tests cover both choices per position, signed multiplicities and one-dimensional start--delimiter matching. The checker multiplies both Pauli triples from the table and computes six partition ratios from their joint spectra. It exhausts products through arity three and probes empty, full, singleton and complementary subsets at large arity. Appending \texttt{broken.json} causes the negative product test to fail with a nonzero exit. Regenerate with \mbox{\texttt{python -I -B rules.py}}.
+
+Run \mbox{\texttt{python -I -B sim\_interpreter.py . 512 32}} for a bounded execution test. A direct two-stack interpreter and the counter table agree on five special programs and $1\le u\le512$ (272 halts in that range). Tape rows agree on the 20 counter halts for $1\le u\le32$. See \texttt{sim\_interpreter.txt}. Matching timeouts imply nothing about eventual halting.
+
+\paragraph{Imports.}
+The evidence bound uses \cite[Corollary~1.1 and Section~6]{boundary}. The controlled rows use the Rational bank lemma \cite[Lemma~10.1 and Sections~11--12]{crystal} under the hypotheses of Section~\ref{bank}. Neither enters the planar lifetime or four-dimensional decision proofs.
+

@@ -1,0 +1,149 @@
+\section{Strengths, higher forms and classical controls}\label{extensions}
+
+\subsection{A total classifier at one temperature}\label{stability}
+
+\begin{thm}[Separation under strength changes]\label{robust}
+Fix a positive rational $\beta$ and the scalar bath. There is a computable family of four-dimensional qubit lists, indexed by programs, with the following two types of instances.
+\begin{enumerate}
+\item On output one, a thermal write and one reader have Bell error $O(e^{-cL})$ through $e^{cL}$ for some $c>0$.
+\item On output zero, $F\le1/2+o(1)$ for all writes and readers at and after a polynomial time.
+\end{enumerate}
+No total classifier (an algorithm halting on every input list) returns one on every instance of type 1 and zero on every instance of type 2. A procedure required to halt only on these two types exists, by simulating the encoded program.
+
+Both storage conclusions persist under sufficiently small independent changes of the positive template strengths, keeping the patterns and $\beta$ fixed. The neighborhood may depend on the instance. No radius is supplied to the classifier.
+\end{thm}
+\begin{proof}
+\textbf{Construction and totality.}
+Use both outputs of the interpreter, two independent controllers on one spin and one doubled face system. Enable output-1 starts at plus and output-0 starts at minus. Compile by Lemma~\ref{compile}. On termination the actual output favors its sign by strict bulk log odds by Lemma~\ref{field}, since the other controller's contribution tends uniformly to zero in depth. For the exact strengths, output zero gives Lemmas~\ref{pin}--\ref{pinch} directly with the combined field. For output one, the same expansion as in Lemma~\ref{passing} now favors plus on any selected cluster of size $j$ by odds at least $e^{hj}$ with $h>0$. The winding cluster therefore passes with exponentially small error, as proved below also for perturbed strengths.
+
+The displacement identifies $u$. On the two specified types the program halts, so simulation suffices on that domain. Suppose a total classifier existed. Compile the program simulating machine $i$ on input $i$ and classify its list. This gives a total computable bit $b(i)$ agreeing with that machine whenever it returns a bit. The machine returning $1-b(i)$ on input $i$ contradicts the agreement at its own index. This uses only the exact compiled lists. There is no classification requirement on the answer for a nonterminating program.
+
+\paragraph{Stability at fixed temperature.}
+We next give the estimates with perturbations, including the unperturbed case. All smallness choices below may depend on the terminating program and $\beta$.
+\paragraph{The controller and the perturbed weight.}
+After dropping the scalar in each penalty, changing each microscopic coefficient by at most $\epsilon$ changes each of the two log trace values of a pair by at most $3\beta\epsilon$. The trace is still a function of just one monomial. After regrouping the log weight has errors of norm $O(\epsilon)$ per local table, with fixed incidence. Separate the controller errors from the spin and data errors, the latter involving at most one row per monomial.
+
+Average a selector and private sign first, with port signs fixed, normalizing as in Lemma~\ref{field}. The result is $1+r_x$ with $\|r_x\|_\infty\le d_T/D+O(\epsilon)$. Expand in selected $r_x$ and integrate the remaining signs. Connected sets of selected sites in the graph of shared arguments have activities bounded by $\|r\|_\infty^{|C|}$, with adjacency exclusion as well as intersection exclusion. In the ratio recursion a selected component removes its closed neighborhood, of size at most $7|C|$. At $|\zeta|\le2$ the induction now costs at most $2^{8|C|}$ times the activity bound and $100^{|C|}$ for shapes. The chosen padding gives the same uniform tail for small $\epsilon$, with locality radius at most twice the degree plus two in graph steps. Each finite truncation is uniformly continuous in the errors, since the local patterns, spins and boundary values it tests are finite. For either controller removing a site removes its spin dependence. In the perturbed gas this means omitting its selected term while retaining all boundary signs. Thus the log odds still use the two removal ratios. Fix a truncation so their total tail error is below one quarter of the unperturbed field margin. There are only finitely many local truncations up to translation for this input, so choose $\epsilon$ making their combined change smaller than another quarter. This gives a common $h>0$ of the required sign, on the torus and in the interior with arbitrary pinned boundary signs.
+
+\paragraph{Output one.}
+For estimating spins, sample virtual counting variables for the full physical signs $X^A,Z^A,Z^B$ before reweighting. Independent binary $Z$ errors on $A$ give the star signs, and independent $X$ errors on $A,B$ give the two cube lists, with uniform fibers by linearity. At fixed spins exchange the two $X$ error bits on every face anchored at minus. This bijection puts the homogeneous cube rewards on the first list and leaves star signs unchanged. Noncontroller errors in these variables remain bounded local functions. At fixed rearranged errors the extra factor therefore favors plus by single-site log odds at least $h/2$ for small $\epsilon$. Indeed one spin change exchanges only boundedly many error bits and changes only boundedly many error terms in the rearranged coordinates. Their total log change is at most $C\epsilon$. Choose $C\epsilon<h/2$. Expand the unperturbed bonds and homogeneous boxes at fixed rearranged errors. The row coefficients now depend on these errors alone. Flipping one selected cluster of $j$ sites preserves all selected factors. Changing its spins successively in the remaining weight gives conditional minus odds at most $e^{-hj/2}$. With one ordinary bond absent, its endpoint clusters are both plus with probability at least $1/4$ by successive conditioning. Inserting that bond on the equal-color event gains $e^\theta-1$, and deleting it recovers its source. With any other bonds required closed this comparison is unchanged, so iteration gives the specified closed-set estimate $[4/(e^\theta-1)]^j$. The winding cluster has at least $L$ sites, so plus passes stably except with exponentially small probability by Lemmas~\ref{enclose} and~\ref{boxwind}.
+
+For the decoder one needs a physical unitary. On a minus component take the binary one-copy label space with symplectic form $\omega$ and the mutually orthogonal, disjoint enabled star and cube spans $U_X,U_Z$. Choose $K$ self-adjoint for $\omega$, zero on $U_X$ and identity on $U_Z$. Indeed prescribe $\omega(Kv,w)$ on their sum against all $w$. On the prescribed subspace this form is symmetric since $\omega(U_X,U_Z)=0$ and the alternating form in characteristic two is symmetric. On a complementary basis take the transposed cross block and a zero complementary square block. Nondegeneracy gives $K$. On the doubled space use
+\[
+                (a,b)\longmapsto(a+K(a+b),b+K(a+b)).
+\]
+This is an involution. In its pairing the two quadratic terms cancel and the cross terms cancel by self-adjointness. It reroutes exactly the enabled rows and fixes all diagonal labels $(v,v)$. Realize the map by choosing Hermitian images of the standard clocks and shifts. Their clock-plus projection has trace one and their shifts generate its joint eigenbasis. A Pauli corrects the signs on a basis of enabled rows by perfect pairing, hence on all rows by equality of relations. This defines the controlled $U$ as in Lemma~\ref{passing}.
+
+Fix spins and consider a set $D'$ of direct or dual defect edges which is a boundary. Apply a correcting Pauli with that syndrome on both copies. In the decoder coordinates it is unchanged up to phase. Physically it flips at most $2|D'|$ row signs. On the event that all of $D'$ are virtual defects the ratio of the conjugated weight to the original is bounded below by
+\[
+          \exp\Big(\theta\sum_{i\in D'}h_i-C\epsilon |D'|\Big).
+\]
+Indeed the two weights commute, and on the common homogeneous defect sector the ideal gain is exact. The event projection lies in that sector, so tracing the order inequality against it is valid even if it does not commute with the perturbed weight. More precisely, if $P'$ is the virtual event in the physical frame, $W'$ the conditional weight and $V'$ the correcting Pauli, then
+\[
+ \tr W'=\tr(V'W'V'^\dagger)\ge\tr(P'V'W'V'^\dagger)
+       \ge e^{\theta\sum_{i\in D'}h_i-C\epsilon |D'|}\tr(P'W').
+\]
+The last inequality uses compression to the homogeneous defect sector. The perturbed terms that can change are incident to flipped signs, with bounded multiplicity. Use the inverse bound or one, whichever is smaller. Averaging over spins and splitting on mixed boxes as in Lemma~\ref{passing} gives probability at most $10^{-6|D'|}$ for small $\epsilon$. A large connected component need not bound alone. Its homology class is a sum of at most four independent classes among the others, since the full syndrome bounds. The union with those components bounds. At total size $k$ there are at most $(CN)^5(k+1)^5 10^{4k}$ such unions. This still gives exponential decay at $k\ge\eta L$.
+
+For each traceless corrected logical Pauli, apply an anticommuting logical representative on both copies. It preserves all physical signs and negates the corrected action, since diagonal labels are fixed up to phase and Pauli corrections only change signs. The decoder thus has exactly zero Gibbs mean on traceless inputs. The local support and microscopic lift of Lemma~\ref{micro} apply with $p=1-O(e^{-cL})$. This proves the first case.
+
+\paragraph{Output zero.}
+Choose $R_*$ larger than every data row diameter. At zero error Lemma~\ref{crossing} holds. For any fixed box the perturbed bound costs a factor $e^{O_a(\epsilon)}$. Log errors disjoint from the larger box are absorbed by positive sandwich into the insertion. The rest have total norm $O_a(\epsilon)$ and commute with the spin event and the two weights. Indeed split the perturbation into $\delta_{\rm out}$ supported outside the larger box and $\delta_{\rm in}$ touching it. Replace $T$ by $e^{\delta_{\rm out}/2}Te^{\delta_{\rm out}/2}$ in Lemma~\ref{crossing}. The remaining factors in numerator and denominator cost at most $e^{2\|\delta_{\rm in}\|}$ in the ratio. The crossing estimate is therefore uniform in $T$. Choose $a$ large before decreasing $\epsilon$.
+
+Some weak rows can remain on mixed boxes. Split each local log error $\delta_i$, $\|\delta_i\|\le d_0=C\epsilon\le1$, by
+\[
+             e^{\delta_i}=e^{-2d_0}I+(e^{\delta_i}-e^{-2d_0}I).
+\]
+For $d_0>0$ both terms are positive definite and the second has uniformly bounded eigenvalue ratio. Write the base weight with its original normalization as $\tau_0=\sum_M\tau_M$ according to the selected second terms. At each joint eigenvector the selections are independent with probabilities at most $3d_0$, so uniform bounds on mask probabilities hold in positive order times $\tau_0$. Distortion under a one-slot Pauli is bounded uniformly in $M$ by deletion of incident factors.
+
+After \eqref{remove} twirl $Y_0$ also by $X_e^A,Z_c^A,Z_c^B$, obtaining $Y$. This costs $O(\calC_0(Y_0))$ in squared distance by the local product estimate and bounded incidence. The commutator sum cannot increase since Pauli conjugations commute. Now $Y$ commutes with every $\tau_M$ and $\tau_0$. In a classical string mark plus cells and the data support of every selected data term. For the joint weights $\tr\tau_M E Y^\dagger Y$ the probability mass of any marked component larger than $C\log L$ tends to zero at a sufficiently large polynomial time. Here are details. Use the grid of Lemma~\ref{islands} and $R_*$-step connectivity. From $j$ visited cells select $m'\ge j/B_1$ separated centers. Each test box has a plus crossing or a selected data term reaching the box, by following a path to its first exit. At least half witness one kind. For fixed crossing witnesses sum out all masks and apply the iterated box bound to $Y$. For selection witnesses the eligible term sets are disjoint, since long controller terms have no data. The operator bound gives probability at most $(C_a d_0)^{m'/2}$. Thus the exceptional mass is at most
+\[
+ CN(2B_2)^j\big(\eta^{j/(2B_1)}+(C_a d_0)^{j/(2B_1)}
+                              +C'_a\sqrt\Delta\big),
+ \qquad \eta=e^{O_a(\epsilon)}\eta_a .
+\]
+Choose $a$, then $d_0$, then the coefficient of $\log L$ in $j$, then the time power. Both exponential bases after counting can be made below $1/2$. Here the cost of assigning the two witness types is at most $2^j$. For the crossing alternative, dropping all mask requirements leaves exactly $\tau_0$ and the iteration uses the preceding perturbed estimate with the fixed-region comparison. For the selection alternative, fix the string first. Each witness needs one of at most $C_a$ relevant selections, and distinct boxes have disjoint choices after increasing the spacing by a fixed collar. The joint eigenvector estimate thus applies to the entire prescribed subfamily. The bounded volume of a grid cell at fixed $a$ gives the asserted logarithmic cutoff.
+
+Outside marked components pinch in $X$ on $A$ and $Z$ on $B$. Each remaining row restricts to at most one component. Its external part is diagonal in those slot bases, so all restrictions commute. Complete the restrictions independently of outside signs. The proof of Lemma~\ref{pinch}, with the uniform distortion just established, gives diagonal approximants $D_M$ zero on irregular strings with
+\[
+       \sum_M\|Y-D_M\|_{\tau_M}^2
+                         \le o(1)+\operatorname{poly}(L)\calC_0(Y).
+\]
+Indeed the sum over masks of each individual commutator cost is precisely the cost in $\tau_0$. By commutation,
+$\sqrt{\tau_0}Y^\dagger Y\sqrt{\tau_0}=\sum_M\sqrt{\tau_M}Y^\dagger Y\sqrt{\tau_M}$. Replace $Y$ by $D_M$ separately on the right. Weighted Cauchy--Schwarz over masks gives vanishing trace-norm error, and the result is separable. The material channel
+\[
+       T\longmapsto\sqrt\gamma
+          ((\gamma_0^{-1/2}T\gamma_0^{-1/2})\otimes I_{\rm pairs})
+               \sqrt\gamma
+\]
+is trace preserving by partial trace. It lifts the base expression to the full one, preserving the approximation. Use \eqref{remove} and the remaining local channel as before. This proves the second case in an instance-dependent open neighborhood. The choices on each branch leave a positive tolerance. The construction requires no algorithm to find that tolerance.
+\end{proof}
+
+\subsection{A product of binary two-form fields}
+
+\begin{lem}[Parity and the winding test]\label{parity}
+Replace each classical bit species of \eqref{reward} by the product, at its anchor, of direction-one and direction-two $X$ stars on two separate additional face fields. Counting measure gives the original bit law conditioned on one even parity per species. In the nonaccepting case the winding success probability conditioned on these parities tends to $1/2$.
+\end{lem}
+\begin{proof}
+In the face $X$ basis, changing a face of type $ij$ in a field using direction $i$ toggles precisely two bits separated in direction $j$. Choose $i$ among 1 and 2 different from $j$. All nearest-neighbor pairs occur. The image is the even subspace by path pairing on the connected lattice and all fibers have equal size. Different species use distinct fields.
+
+At fixed temperature the probability of any parity vector in the unconstrained law is bounded below uniformly in $L$. Flip at most one bit per species at one designated site. Bounded incidence compares weights by a fixed factor. This already transfers exponentially small exceptional probabilities. For the limiting success probability choose $\lfloor\sqrt L\rfloor$ cells in a box of side $o(L)$, no two in a common reward, possible by bounded range for this input. Given all other bits and a full simultaneous physical data sign assignment, these tuples are independent with every value of conditional probability at least $c_\theta>0$. Every nontrivial character of their total parity has expectation of modulus at most $(1-2c_\theta)^{\lfloor\sqrt L\rfloor}$. By Lemma~\ref{boxwind} replacing the box by a fixed spin color changes the test only on an exponentially rare event. The modified test depends only on the exterior. To make the conditioning explicit, let $q$ be the number of species, $P$ their total parity vector, $A$ the winding event and $A'$ the modified event. For every character $\chi\ne1$, the exterior parity contributes only a sign after conditioning. Independence in the sampled cells gives
+\[
+ |\E[1_{A'}\chi(P)]|,\ |\E\chi(P)|
+       \le(1-2c_\theta)^{\lfloor\sqrt L\rfloor}.
+\]
+Indeed each cell gives both character values with probability at least $c_\theta$. Replacing $A'$ by $A$ costs at most $\Pr(A\triangle A')$, exponentially small by the closed-bond estimate. Fourier inversion gives $\Pr(A,P=0)=2^{-q}\Pr(A)+o(1)$ and $\Pr(P=0)=2^{-q}+o(1)$. Use Lemma~\ref{passing} before conditioning and divide. For the exceptional events the fixed-factor comparison alone suffices.
+\end{proof}
+
+\begin{cor}[Higher-form energies]\label{twoform}
+The undecidability conclusions of Theorem~\ref{g} in dimension four hold also for rational local functions of the electric stars and magnetic cubes of a fixed product of binary two-form fields, on the full face Hilbert space.
+\end{cor}
+\begin{proof}
+Use \eqref{reward} directly with an integer scale large enough for the temperature floor. Apply Lemma~\ref{parity}. The decoder is diagonal on spectator face $X$ labels. An edit changes at most two nearby bits per slot, so the local support proof applies. At fixed bits and spectator labels the virtual sector weights act as identity on the logical qubit. Thus its traceless observables have zero conditional trace and the write of Lemma~\ref{micro} is thermal also after parity conditioning. Each update of a whole cell edits only a bounded set of neighboring bits. Taking matrix blocks between spectator strings confines the relative change of decoder to the same enlarged island collar. The conditioned exceptional probability remains exponentially small, so the commutator bound still gives exponential time. A fixed number of copies works at every fixed $\beta$ above the floor because the limiting probability is $1/2$.
+
+For loss, pinch spectator slots in their $X$ basis by the local form. In the comparison box include an extra fixed collar and freeze all spectator slots except those for pairs entirely inside the free cube. The free slots give all strings of specified parity in the cube with equal multiplicities, leaving the exterior bits unchanged. Drop parity restrictions in the numerator of Lemma~\ref{crossing}. In the denominator one interior bit flip per species compares every parity to the required one by a fixed factor, in positive order on the commuting physical projections before taking the exterior trace. For detail, interior face slots implement the edges of a connected graph on the cube for each species. Choose one slot for every interior nearest-neighbor edge. Any other free slots only multiply the common fiber size. At fixed frozen slots the attainable strings form one coset of the even subspace. For each other parity vector, toggle the differing species at the same interior site to map its coset bijectively to the required one. Only a bounded number of simultaneous check energies change, so the unrestricted denominator is at most $2^q e^{C\beta}$ times the restricted one, where $q$ counts species and the fixed scale is included in $C$. The insertion does not read the free slots. Consequently the same constant bounds the loss in $\eta_a$, independently of $a$. Lemmas~\ref{region}--\ref{pinch} then apply with the enlarged collar. No constraint on the bath to preserve a physical subspace is imposed.
+\end{proof}
+
+\subsection{Letter-selected rows in dimension three}\label{bank}
+
+\begin{thm}[A fixed alphabet with classical controls]\label{bankthm}
+With the Rational bank lemma \cite[Lemma~10.1, (U1)--(U2)]{crystal}, thermal and arbitrary-write superpolynomial storage under the scalar bath are undecidable in dimension three for fixed finite alphabets of classical letters controlling CSS rows with a variable displacement. This holds at each prescribed positive rational $\beta$ and for the low-temperature test, with either size quantifier. The row lists need commute only for each consistent letter assignment.
+\end{thm}
+\begin{proof}
+We state the import precisely. Two fixed integer banks have letter energies and enabled positive-sign CSS rows, with record $\xi$ consisting of letters and all enabled signs. The size-selected constituent has acceptance and good projections $P\ge G$ made of records and a common qubit representation $\pi$ with unit $P$ acting on a factor on every accepted record. Uniformly for $1\le\theta\le2$, for constants $a,\nu>0$,
+\[
+ \Pr(G^c)\le Ce^{-cL^a},\qquad [B,\pi(X)]G=0
+      \quad\text{for any matrix $B$ in a ball of radius $L^\nu$}.
+\]
+Record weights on each constituent separately may be multiplied by
+$\exp(\sum_U\psi_U)$ with translation-invariant connected local functions, including paths and sign lookups, satisfying
+$\sup_y\sum_{U\ni y}e^{A|U|}\|\psi_U\|_\infty\le e^{-A}$ for large fixed $A$. This includes the allowed torus-dependent terms of (U2).
+
+Wrap each constituent separately as in \cite[Sections~11--12]{crystal}, using the controller in Section~\ref{tiles}. Keep the letter energy, double the data slots, pay a large integer $D_s$ per unequal spin bond and replace each enabled row cost by $J I-J h_i(I+S_i(s))/2$ with its fixed connected support box. Fixing all letters makes the sector matching proof of Lemma~\ref{passing} applicable. In the virtual coordinates the original full record weight is multiplied after controller summation by
+\[
+ W(s)\exp\left(-\theta D_s|\partial s|-
+               \sum_i b_i(1-h_i)\right),\qquad
+ b_i=\theta J\,1_{\{\text{enabled with sign }+\}},
+\]
+where $\partial s$ is the unequal-bond set. The full signs are resolved even at mixed boxes.
+
+Without acceptance drop the negligible reweighting of Lemma~\ref{field}. To verify the hypothesis on logarithms, group wall bonds on common squares or in one possible row box. Components smaller than $\epsilon_0 L$ have zero periods by Lemma~\ref{enclose}'s integration argument. Their compatible unions are gradients, with two spin preimages. The activity of one component $D$ is bounded by $e^{-D_s|D|}$ because all $b_i$ are nonnegative. Dropping exclusions against larger components bounds the relative error of using just this small gas by $O(L^3e^{-cL})$ uniformly on records. Buffered support costs $C_2|D|$ sites and at most $C_3^j$ shapes of size $j$ reach a site. The connected logarithm estimate in \cite[Section~12.1.1, (U16)]{crystal} now applies directly. In detail, weight activities by $e^{(AC_2+2)|D|}$ and choose $D_s$ so the rooted sum at each site is below $e^{-A}/(2C_2)$. In the logarithm, the alternating sum on connected incompatibility subgraphs is bounded by the spanning-tree count by partitioning according to a greedy tree. Each tree allows a Boolean interval of extra edges. Root at a support reaching the tested site.
+
+Write $z_D$ for a wall activity and $U_D$ for its connected buffered support, including every lookup used in that activity. Incompatible components have intersecting buffers. Put $w_D=|z_D|e^{(AC_2+1)|D|}$. The total weight $T_m(D)$ of trees rooted at $D$ of depth at most $m$, with the factorials for unordered children, satisfies
+\[
+ T_{m+1}(D)\le w_D\exp\Big(\sum_{E:\,U_E\cap U_D\ne\varnothing}T_m(E)\Big),
+ \qquad T_0(D)=w_D .
+\]
+By the rooted sum choice, $T_m(E)\le w_E e^{|E|}$ implies that the exponent is at most $|U_D|e^{-A}/(2C_2)\le |D|$. Induction and summation at a site give the claimed norm for the connected logarithm. Indeed root any contributing tuple at one of its buffers containing the site. This only overcounts, and the union is connected with size at most $C_2\sum |D|$. The extra $e^{|D|}$ in $w_D$ permits the logarithm series to converge beyond unit activity. Terms with the same union can be summed, giving translation-invariant local functions. Uniform relative errors from large groups and from the already summed distant port change probabilities by $O(L^3e^{-c'L})$ at fixed displacement. They need no representation by short templates.
+
+Use $r=L^\kappa$ for $0<\kappa<\min(1,\nu)$ in the spin argument. Choose the first winding-plus copy of the size-selected constituent and use its accepted bank frame. In blocks between letters the component unitaries can change only near edited letters or spins, on radius $O(r+1)$ on the passing source as in Lemma~\ref{micro}. Conditional on any full record, expand the spin bonds and the nonnegative box factors. The open clusters have fair colors and the closed-bond bound is $(2e^{-\theta D_s})^j$. Thus the winding test fails stability with probability $O(L^3e^{-cr})$, uniformly before the small controller correction. The winding test is therefore fair up to the same error. The good record estimate is needed only after averaging the spins. A union bound suffices. In the chosen constituent, take matrix entries of the transformed error on the spare slots and on the unused constituents. Each remaining matrix is supported within $O(r+1)<L^\nu$ and so intertwines the common frame on $G$. This also covers letter changes since (U1) applies to every matrix on that ball. Use the winding choice alone to select the copy and return the maximally mixed state on bank rejection. On good sources the projection $P=\pi(I)$ itself intertwines, so the selected copy cannot switch to rejection. Each accepted record has the tracial qubit factor. The resulting Gibbs mean and second moment therefore satisfy Lemma~\ref{micro} with the same fixed-copy amplification and errors $O(e^{-cL^{\min(a,\kappa)}})$ after reducing $c$. The microscopic calculation gives stretched-exponential time.
+
+With acceptance condition also on the bank letters in Lemma~\ref{pin}. All selected rows on a consistent assignment commute. An unpinned cluster can change color with identical multiplicities by the CSS trace argument for its sublist. Thus Lemmas~\ref{crossing}--\ref{pinch} work with volume $O(a^3)$, pinching letters as well by onsite phases and completing the commuting rows separately on each island. Deleting incident commuting terms works on the combined sites even though different assignments need not share data checks. In fact, in each fixed letter block the row projectors for overlapping selected boxes use a common color. Separate clusters have disjoint data slots. Only a detached cluster is recolored, so its CSS trace is unchanged. Summing the resulting unnormalized inequalities over letters retains uniformity in the exterior insertion. A clock average on each finite letter alphabet removes off-diagonal entries at the cost of the local form. Hence the small-island projections give loss for all writes by the same trace-norm estimate.
+
+Finally write the integer costs, after scalar shifts, as sums of unit commuting failure projections $P_i$. For each attach a private four-valued letter $a_i$ and use $gP_i1_{a_i\ne0}$. Its trace realizes
+\[
+           \theta=\log\frac4{1+3e^{-\beta g}}\in[1,2]\qquad(\beta g\ge4).
+\]
+Choose the integer $g$ for the required floor. Indeed the four-letter sum is $4(I-P_i)+(1+3e^{-\beta g})P_i=4e^{-\theta P_i}$. The private letters have independent indices conditional on the simultaneous blocks, so multiplying gives precisely the desired marginal. Conditional right weights in Lemma~\ref{region} still commute. In Lemma~\ref{micro} twirl by the corresponding local involutions $I-2P_i1_{a_i\ne0}$, using deletion of incident terms for bounded right multiplication. All data except the distance are fixed. These controls fall outside a single commuting pool and hence outside the negative answer of Corollary~\ref{chain}.
+\end{proof}
+

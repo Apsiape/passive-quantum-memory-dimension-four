@@ -1,0 +1,170 @@
+\section{Loss from every initial state}\label{lossproof}
+
+The accepting computation makes plus islands unlikely. An encoder can nevertheless prepare the entire sample in the plus phase. We need an estimate that controls the weight seen by a slowly changing state even if that state gives extraordinary weight to a rare event.
+
+\subsection{Uniformity in the exterior}
+
+Write $\tau_0=\gamma_0\otimes I_R/2$ for the normalized base weight with the reward \eqref{reward}. In one copy let $Q_a=[-a,a]^4$ and let $E_a$ denote the existence inside $Q_a$ of a plus path of maximum-norm diameter at least $a/4$. All boxes may be translated. The following estimates allow any fixed step bound $R_*$ in lattice distance for this path, increasing the strength floor once if needed.
+
+\begin{lem}[Pinned expansion]\label{pin}
+Fix exterior classical values and all port signs crossing $Q_{4a}$. Allow any positive insertion outside $Q_{4a}$, including on other copies and a reference. After summing interior controller variables the remaining spin factor is a positive scalar $W_{\rm box}(s)$ satisfying \eqref{odds} on $Q_{3a}$ for sufficiently large $a$. There is a positive expansion into selections of bonds and boxes, including crossing ones, with the following properties.
+\begin{enumerate}
+\item Each selected cluster meeting the exterior is pinned to its color. On any free cluster $C$ contained in $Q_{3a}$, conditional on the other colors and selections, plus odds are at most $e^{-h|C|}$.
+\item With colors fixed, deleting $j$ selections leaves at least $e^{-c_0j}$ times the original weight for a fixed $c_0$.
+\end{enumerate}
+\end{lem}
+\begin{proof}
+\emph{1. Condition at the boundary.}
+All factors are diagonal in the classical registers. In the trace one can therefore replace the insertion by its diagonal blocks in those registers, each a positive operator on the other slots. Fix an exterior string and the crossing signs, even those stored at interior tails. Every exterior port now reads a fixed sign. The sum over interior selectors and the remaining controller signs is strictly positive in its original exponential form. Up to a common constant it gives $W_{\rm box}(s)$. Points of $Q_{3a}$ have depth $a$ in $Q_{4a}$, so Lemma~\ref{field} gives \eqref{odds} there, uniformly in the pinning, once $a$ is large for this program.
+
+\emph{2. Expand in physical coordinates.}
+Set $b=e^\theta-1$. For every ordinary bond and every row box touching $Q_{4a}$, including those based outside it, use respectively
+\[
+          1+b1_{\rm equal},\qquad
+          I+b\sum_{\sigma=\pm}1_{\{\text{all spins in }C_i=\sigma\}}
+                                      (I+S_i^\sigma)/2 .
+\]
+Selecting a nonconstant term joins all its vertices. Inconsistent exterior colors give zero. At fixed spins each selection set $D$ contributes, apart from common factors,
+\[
+          W_{\rm box}(s)b^{|D|}\tr(T\,H_{\rm out}\Pi_D),
+\]
+where $\Pi_D$ is the product of the selected row projections and $H_{\rm out}$ the unexpanded exterior weight. They are commuting positive operators in the physical check algebra. Their product has nonnegative trace against $T\ge0$ by positive sandwiching, with no commutation required of $T$.
+
+\emph{3. Compare two colors and then two selections.}
+Each row acts on slots anchored in its box. A free cluster $C\subset Q_{3a}$ therefore carries its selected rows on a tensor factor disjoint from the insertion and from all other selected or unexpanded rows. Unselected factors are identities. On that factor expand the product of the projectors. Only products with zero total $X$ and zero total $Z$ label have nonzero trace. These conditions and the positive sign of each such product are unchanged by moving all its cubes from $A$ to $B$, as in Lemma~\ref{passing}. The full cluster trace is thus independent of color, including unused slots. Changing the spins of $C$ one at a time in the scalar function alone multiplies the minus to plus weight ratio by at least $e^{h|C|}$ in total. Intermediate strings need satisfy no selection constraint. This gives the first assertion.
+
+At fixed colors deletion only relaxes equalities. Removing commuting projections increases their product in positive order, also after multiplication by $H_{\rm out}$ and tracing against $T$. The scalar loss for $j$ deletions is at most $\max(1,b)^j$, proving the second assertion.
+\end{proof}
+
+\begin{lem}[Crossings under exterior insertions]\label{crossing}
+For every positive $T$ acting outside $Q_{4a}$, uniformly for sufficiently large $a$ and $L$ large compared with this fixed box,
+\[
+          \tr\tau_0 E_a T\le\eta_a\tr\tau_0 T,\qquad
+                   \eta_a\le C a^4 e^{-c\sqrt a}.
+\]
+\end{lem}
+\begin{proof}
+\emph{1. Separate a cluster from the boundary.}
+Work in any nonzero conditioned weight of Lemma~\ref{pin}. Let $G$ mean that no selected plus cluster meeting $Q_a$ exits $Q_{2a}$. Fix a root $x\in Q_a$ of a violating cluster. For $a\le j\le2a$ let $U_j$ be its component using only selections wholly in $Q_j$, $v_j=|U_j|$, and $b_j$ the number of incident selections not wholly in $Q_j$. For an integer $s$ greater than every selection diameter,
+\[
+ b_j\le C(v_{j+s}-v_j).
+\]
+Each counted selection reaches a new vertex and incidence is bounded. Follow a path to its first exit to get $ca\le v_j\le Ca^4$ for $3a/2\le j\le2a-s$. Indeed a path to the exterior of $Q_{2a}$, stopped before its first selection leaving $Q_j$, has already covered distance at least $j-a-s$. On a progression of step $s$ in this range there are $\Omega(a)$ ratios $v_{j+s}/v_j$. Their product telescopes to at most $Ca^4$. Choose the least minimizer of the log ratio. Then $v_{j+s}/v_j\le\exp(C\log(a)/a)$, so $b_j\le C'v_j\log(a)/a$.
+
+\emph{2. Pay for the cut.}
+Delete these crossing selections. The new component of $x$ is exactly $U_j$, free and in the field region. Recolor it minus, gaining weight at least $\exp(hv_j-c_0b_j)$ relative to the original. Given the image and the root, restore the old color on its component and put back the list of deleted selections. At fixed parameters there are at most $(Ca^4)^{b_j}$ such lists. The combined logarithmic cost is $O(v_j\log^2(a)/a)<hv_j/2$ eventually. Summing polynomially many choices of root and integers proves $\Pr(G^c)\le e^{-c'a}$. For contained clusters conditional color odds alone bound the probability of any plus cluster of size at least $k$ meeting $Q_a$ and contained in $Q_{2a}$ by $|Q_a|e^{-hk}$.
+
+\emph{3. Control ordinary bonds without conditioning on $G$.}
+For $j$ specified ordinary bonds of $Q_a$ we have
+\[
+ \Pr(G,\ \text{all specified bonds closed})\le [4/(e^\theta-1)]^j .
+\]
+Indeed endpoint clusters reaching outside $Q_{2a}$ are minus on $G$. Recolor the remaining endpoint clusters minus without loss, at most $2^{2j}$ choices having this image. Insert the specified ordinary bonds, gaining $(e^\theta-1)^j$. Deletion recovers the previous partition and recolored spins. The exceptional event $G^c$ is therefore paid for only once.
+
+More explicitly, deleting just the inserted bonds recovers the old selections. The only unknown colors are those of at most $2j$ endpoint clusters in this recovered partition. Thus the multiplicity bound holds even when the inserted bonds create a cycle. Dividing by the full partition function bounds the intersection with $G$ directly.
+
+\emph{4. Exclude the crossing.}
+Group closed bonds inside $Q_a$ as in Lemma~\ref{enclose} for step bound $R_*$. Except with probability $Ca^4 e^{-c\sqrt a}+\Pr(G^c)$ every group has size below $\sqrt a$. The resulting macroscopic open component can be plus on $G$ only at the cost of a contained plus cluster of size at least $ca$. Indeed the open component has diameter $\Omega(a)$ and is part of one selected cluster meeting $Q_a$, which on $G$ must stay in $Q_{2a}$ if plus. Otherwise all plus paths of the permitted step size lie in its complement and have diameter $O(\sqrt a)<a/4$. The three error bounds sum to at most $Ca^4e^{-c\sqrt a}$. They are uniform, so summing the unnormalized inequalities over the conditioned values gives the result for $T$.
+\end{proof}
+
+\subsection{From entropy production to an abelian algebra}
+
+Choose an intermediate time with production at most the initial divergence divided by $t$. Set $Z=\sqrt\rho\,\tau^{-1/2}$. Let $\calC(Z)$ be the sum of squared Gibbs commutators with individual Pauli generators (all three one-qubit Paulis suffice). By Lemma~\ref{production} and the volume entropy bound, $\calC(Z)\le CN/t$. The basis change costs a fixed factor, even with the long fixed displacement. Use faithful admixture and a limit as in Section~\ref{bath}. The base version of the form will be written $\calC_0$.
+
+\begin{lem}[Fixed regions and auxiliary pairs]\label{region}
+For a region of $b$ slots the squared distance to operators identity there in Gibbs norm is at most $e^{Cb}$ times the commutator sum there. There is an operator $Y_0$ on the base and reference, diagonal in all classical labels, with $\|Y_0\|_{\tau_0}\le1$ and, suppressing pair identities,
+\begin{equation}\label{remove}
+ \|Z-Y_0\|_\tau^2+\calC_0(Y_0)
+           \le C\Delta,\qquad \Delta=(1+N)\calC(Z).
+\end{equation}
+\end{lem}
+\begin{proof}
+\emph{1. A region of $b$ slots.}
+Delete all terms touching it and normalize, giving $\tau'$. At most $C_1b$ bounded commuting terms disappear. Comparing their exponentials and the normalizations gives $e^{-C_2b}\tau'\le\tau\le e^{C_2b}\tau'$. In the primed norm the region is tracial and independent. The Pauli conjugation averages there are commuting orthogonal projections onto the corresponding commutants. For any such projections $P_i$, simultaneous diagonalization gives $I-\prod P_i\le\sum(I-P_i)$. For one involution the squared distance is one quarter of the squared commutator norm. This bounds the cost of replacing the region by identity. Compare both the distance and the commutator norms back to $\tau$, absorbing constants into $e^{Cb}$. The same argument applies to the base weight.
+
+\emph{2. Project away the auxiliary pairs.}
+Diagonalize the two generating signs of each pair. If $q=(q_1,\ldots,q_m)$ lists their joint eigenvalues (here $m$ counts pairs), the block weight is proportional to $w_0\prod_j w_j(q_j)$ with commuting strictly positive base matrices. For fixed row and column indices on the other pairs, off-diagonal entries of pair $j$ are orthogonal to identity there. If the remaining diagonal blocks of the operator are $Z_d$, the minimizing common block $B$ solves
+\[
+         \sum_d (Z_d-B)w_j(d)=0,\qquad
+         B=\Big(\sum_d Z_dw_j(d)\Big)\Big(\sum_d w_j(d)\Big)^{-1}.
+\]
+Indeed the norm weights each column on the right, and the common invertible weight of the other column indices cancels from the normal equation. Thus no commutation of $Z_d$ with the weight is assumed. Different pair projections commute since the right coefficients commute and their index sums are independent. By step 1 and the projection inequality the simultaneous projection $Y'$ satisfies
+\[
+              \|Z-Y'\|_\tau^2\le C\calC(Z),\qquad
+              \|Y'\|_{\tau_0}=\|Y'\|_\tau\le1 .
+\]
+Here and below a base operator is extended by identity on the pairs. The norm equality is partial trace.
+
+\emph{3. Transfer the form.}
+For each one-slot base Pauli $P$, \eqref{rightcost} gives
+$\|[P,Z-Y']\|_\tau\le(1+e^{C})\|Z-Y'\|_\tau$.
+Squaring the triangle inequality and summing over $O(N)$ slots yields
+$\calC_0(Y')\le C(1+N)\calC(Z)$.
+Finally project onto the classical strings by conjugation averages of their clocks. These are orthogonal for $\tau_0$ and each conjugates any tested Pauli to itself up to sign, so the commutator sum cannot increase. The projection inequality bounds the squared distance to the result $Y_0$ by $\calC_0(Y')$. Combining the two distances proves \eqref{remove}.
+\end{proof}
+
+\begin{lem}[Small islands in the written state]\label{islands}
+At $t\ge L^k$ for sufficiently large fixed $k$, outside classical strings of mass $o(1)$ in the subprobability $\nu(A)=\|Y_0 A\|_{\tau_0}^2$, every plus island in every copy has $O(\log L)$ cells. The statement holds for paths of the fixed step bound $R_*$.
+\end{lem}
+\begin{proof}
+\emph{1. Pass the crossing bound to the written state.}
+The classical event projections commute with $\tau_0$, so $\nu$ is additive and has mass at most one. Take $\Delta\le1$. For a classical event $A$ outside $Q_{4a}$, choose $V$ acting as identity on $Q_{4a}$ by Lemma~\ref{region}, so $\|V-Y_0\|_{\tau_0}\le C_a\sqrt\Delta$. Right multiplication by either $A$ or $AE_a$ contracts this norm since the projections commute with the weight. Thus for either $P=A,AE_a$,
+\[
+ \big|\|Y_0P\|_{\tau_0}^2-\|VP\|_{\tau_0}^2\big|
+       \le (\|Y_0\|_{\tau_0}+\|V\|_{\tau_0})C_a\sqrt\Delta .
+\]
+Since $V$ acts only outside the box, $\|VE_a A\|_{\tau_0}^2=\tr\tau_0 E_a A V^\dagger V A$. Lemma~\ref{crossing} and the two replacements give
+$\nu(E_a A)\le\eta_a\nu(A)+C'_a\sqrt\Delta$.
+Iterate with $A$ the remaining events on disjoint enlarged boxes. No conditioning on a possibly tiny event is needed. For $m$ such boxes this gives
+\[
+ \nu\Big(\bigcap_{i=1}^m E_a^{(i)}\Big)
+          \le\eta_a^m+C'_a\sqrt\Delta/(1-\eta_a).
+\]
+
+\emph{2. Extract disjoint tests.}
+Partition each cyclic axis into intervals of lengths between $\ell=\lfloor a/20\rfloor$ and $2\ell$. Center a test at each product cell. An island visiting more cells than can meet one $Q_a$ exits every visited cell's test box. Starting in that cell and stopping just before the first exit gives a plus path in $Q_a$ of diameter at least $a-2\ell-R_*>a/4$. Cell adjacency for the allowed steps has bounded degree once $\ell>R_*$. An island visiting at least $j$ cells contains a connected set of exactly $j$ visited cells, obtained by growing a tree. From such a set greedily choose centers and discard those within $8a$ of each choice. Each choice discards at most $B_1$ centers by spacing, so at least $j/B_1$ disjoint enlarged boxes remain. Both this bound and the maximum number of cells meeting $Q_a$ are independent of $a$.
+
+\emph{3. Choose the scales.}
+A root and a doubled tree walk give at most $CN B_2^j$ connected sets, including all copies. Use a fixed tie order for the extraction. Step 1 therefore bounds the exceptional mass by
+\[
+              CN B_2^j(\eta_a^{j/B_1}+C''_a\sqrt\Delta).
+\]
+Choose $a$ so $B_2\eta_a^{1/B_1}<1/2$, then $j=\lceil C_2\log L\rceil$ so $N2^{-j}=o(1)$. The second coefficient is now polynomial in $L$. Since $\Delta\le C(1+N)N/t$, increasing $k$ makes its contribution vanish uniformly for $t\ge L^k$. The fixed cell volume converts the bound on visited cells to $O(\log L)$ lattice cells.
+\end{proof}
+
+\begin{lem}[Conditional pinching]\label{pinch}
+Under the hypotheses of Lemma~\ref{islands}, increasing $k$ if necessary, $Z$ is within $o(1)$ in $\tau$-norm of an operator in an abelian material algebra tensored with the reference matrices.
+\end{lem}
+\begin{proof}
+\emph{1. Choose the material basis.}
+Disintegrate $\tau_0$ into classical strings $s$ of weights $p_s$ and normalized conditional weights $\tau_s$ including the reference. Write $Y_s$ for the blocks of $Y_0$. In each regular string use the plus islands of Lemma~\ref{islands}, taking the step bound larger than a row diameter. The slots of any enabled plus row belong to a single island because every spin of its box is plus. Enabled minus rows touch only minus slots and use $X$ on $A$ and $Z$ on $B$. Complete each commuting island list to a maximal independent commuting family after taking a basis of its span. In binary symplectic coordinates this amounts to adjoining orthogonal vectors until the span equals its perpendicular. The joint eigenspaces then have rank one by the Pauli trace formula. Complete the exterior in the indicated single-slot bases. The resulting rank-one pinching fixes the conditional energy.
+
+\emph{2. Estimate the cost at fixed string.}
+For every basis generator $P=P_b\cdots P_1$ use one-slot Paulis with $b\le C\log L$. The generator commutes with $\tau_s$ and its conjugation average is orthogonal. Each prefix touches at most $C'b$ energy terms. By \eqref{rightcost}, telescoping and Cauchy--Schwarz give
+\[
+ \|[P,Y_s]\|_{\tau_s}^2
+       \le b e^{C''b}\sum_{i=1}^b\|[P_i,Y_s]\|_{\tau_s}^2 .
+\]
+Indeed suffixes on the left are unitary and prefixes on the right cost at most $e^{C''b/2}$ after enlarging the constant. There are $O(N)$ generators. Sum their squared costs using the commuting projection inequality of Lemma~\ref{region}. This bounds the block error by a fixed polynomial in $L$ times the sum over all one-slot data Paulis.
+
+\emph{3. Assemble the blocks.}
+Call the pinched block $D_s$ on regular strings and set $D_s=0$ otherwise. The direct sum $D$ belongs to the stated algebra since different strings have orthogonal supports, even though their bases may differ. Multiply step 2 by $p_s$ and sum. For each fixed data Pauli the sum of block costs is its contribution to $\calC_0(Y_0)$. The exceptional cost is exactly its $\nu$-mass. Hence
+\[
+ \|Y_0-D\|_{\tau_0}^2\le \nu(\text{exceptional})
+                       +\operatorname{poly}(L)\calC_0(Y_0).
+\]
+The polynomial is fixed once the island cutoff is chosen. Increase $k$ in \eqref{remove} and extend by pair identities to conclude.
+\end{proof}
+
+\begin{proof}[Proof of Theorems~\ref{separation} and \ref{g}]
+The positive operator $\sqrt\tau D^\dagger D\sqrt\tau$ is separable by material filtering. Its trace-norm distance from $\rho$ is at most $(2+e)e$ for $e=\|Z-D\|_\tau$. The remaining evolution and recovery cannot increase this distance or create entanglement. A separable positive operator has Bell overlap at most half its trace. Lemma~\ref{pinch} proves the negative case and Lemma~\ref{micro} the positive one.
+
+For $d>4$ take independent four-dimensional layers. One suffices for writing, leaving the others thermal. Exterior insertions allow all other layers, and the counts and pinchings use only polynomial factors with $N=L^d$. Use $\beta_*=1$ for the low-temperature problem and the requested $\beta$ for the fixed test. Nonacceptance reduces to each predicate, with strict slack and on every large side. Conversely on this syntax family read the long offset, regenerate the list and compare. The delimiter monomial uses the distant bond, and $n$ exceeds the short offsets. This recognizes the family and reduces success there to nonacceptance. The two branches exhaust the family. The exponential interval contains every fixed polynomial interval eventually, while the losing estimate rules out even one sufficiently high power since $f_*>1/2$. Both assertions are eventual in $L$, so the two size quantifiers agree here. A program simulating any given machine and accepting on its termination supplies the co-halting reduction. This proves completeness on the family and undecidability for the ambient class.
+\end{proof}
+
+\begin{cor}[Equal spans]\label{equalspan}
+The compiled lists in dimension four have $r_L\ge 2^6$ even on the losing branch. Their label spans also have jointly satisfiable generators on the same qubits.
+\end{cor}
+\begin{proof}
+The first two private labels remove the pair part of the third. Each enabled data row occurs alone in the expansion because its box indicator has positive mean. All remaining base labels are sums of such rows and classical $Z$ strings. The $A$ part therefore splits off as the full face code with index $r_L=2^6$ by Appendix~\ref{checks} (the quotient has order $2^{12}$). Take those CSS generators, the spare cube checks, the classical strings with positive sign and the two independent generators of each pair. They are jointly satisfiable. Theorems~\ref{goodpaths} and~\ref{separation} show the difference at the same span.
+\end{proof}

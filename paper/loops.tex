@@ -1,0 +1,128 @@
+\section{Exact loop averages on a random grid}\label{loops}
+
+A microscopic path will move a defect from one coarse cell to another. Two matters require care. Not every compatible assignment of defects is a physical error. Also, almost invariant probabilities for one path do not by themselves give a simultaneous decomposition into channels.
+
+\subsection{The finite alphabet of transported charges}\label{alphabet}
+
+In this section work in the original Laurent coordinates at a prime $p$, over $R=(\Z/p^a)[x_1^{\pm1},\ldots,x_d^{\pm1}]$. Write $S_0$ for the original span. For the erasure argument use
+\[
+            S=S_0^{\perp\perp},\qquad J=S^*,\qquad T=J/\eps P .
+\]
+The subgroup $W$ in what follows is computed for this enlarged span. It is separate from the test of Theorem~\ref{f}, which uses the given span itself. Use the physical pairing of Section~\ref{algebra} with weights $p^{a-a_i}$ on the summands of order $p^{a_i}$. Choose an onsite free cover $b_P:E\to P$ and a free presentation $G\xrightarrow{D}F\xrightarrow{\pi}J\to0$. Lift $\eps b_P$ to $A:E\to F$. Set
+\begin{equation}\label{pmaps}
+ M=[A,-D]:V_0=E\oplus G\to F,\quad B(u,v)=b_P u,\quad
+          \im K=\ker M
+\end{equation}
+with $K$ given by a finite generating list. Use $B^\dagger$ for character pullback, including the physical commutation pairing.
+
+\begin{lem}[Local exactness and charge dimension]\label{charge}
+The span $S$ is isotropic. The support of $T$ has dimension at most $d-2$ and
+\[
+       \ker K^\dagger=\im M^\dagger\quad\text{over }R,\qquad
+       W=B_L\ker M_L .
+\]
+For $d\le3$ one has $W^\perp\subseteq W$. For $d=2$ the group $T$ is finite.
+\end{lem}
+\begin{proof}
+Isotropy gives $S_0\subseteq S\subseteq S_0^\perp$, and $S$ is orthogonal to $S_0^\perp$. Evaluating on generators of $S_0^\perp$ embeds $P/S$ into a finite free module. At a prime of height at most one the local ring is Gorenstein with injective dimension that height, as in Section~\ref{tor}. Writing $C$ for the localized cokernel of the embedding, $\Ext^1(P/S,R)$ there equals $\Ext^2(C,R)=0$. Thus restriction of ordinary duals from $P$ to $S$ is onto. For conjugate duals use the same argument at the inverted prime. Finite presentations allow localization of Hom, and the physical pairing gives self-duality by $\operatorname{ann}(p^{a_i})=p^{a-a_i}R$. Hence $T$ vanishes at those primes. In dimension two the annihilator quotient of nonzero $T$ is Artinian, with finite residue fields by finite type over $\F_p$ after killing nilpotents. A finite composition series proves finiteness.
+
+For nonzero $T$, its annihilator has height at least two and contains a regular pair $f,g$ since $R$ is Cohen--Macaulay. Equivalently avoid associated primes of $R$ and then of $R/(f)$. Now $\operatorname{Hom}(T,R/(f))=0$ by regularity of $g$ modulo $f$. The multiplication sequence for $f$ makes multiplication by $f$ on $\Ext^1(T,R)$ injective, although it is zero by functoriality. Thus this Ext vanishes, also trivially for zero $T$. A functional vanishing on $\ker M$ descends to $\im M$ and extends to $F$ since $\coker M=T$. This proves exactness before taking periods. Right exactness gives the formula for $W$, and Lemma~\ref{syz} with the mixed-order lift \eqref{quotient} gives coisotropy.
+\end{proof}
+
+In dimension two let $H_0$ be the free coefficient module with one symbol $[\tau]$ per element of $T$, mapping to it by name. Translations permute symbols. The free Laurent module $H'$ on them presents $T$ by a map $N_0:C\to H'$ with edge columns $x_i[\tau]-[x_i\tau]$ and vertex columns for \emph{all} elements of $\ker(H_0\to T)$. Indeed move every finite sum to the origin, then impose the vertex relations. Those relations need not be free. For a positive $i$-step a source letter $a$ arrives with the inverse permutation $x_i^{-1}a$. Along a path $\gamma$ write $T_\gamma$ for the resulting transport and $c_\gamma(a)$ for the sum of its edge columns in the domain, reversing signs on reversed edges. Thus
+\[
+ N_0 c_\gamma(a)=(T_\gamma a)_{\rm end}-a_{\rm start}.
+\]
+Transport depends only on displacement in a lift. Use the actual permutation on each seam.
+
+Choose maps $u:F\to H'$, $v:H'\to F$ lifting identity on the cokernels and further maps with
+\begin{equation}\label{comparisonmaps}
+ MJ_1=vN_0,\qquad N_0J_2=uM,\qquad MP_1=I-vu .
+\end{equation}
+Lift columns individually from free sources. In particular $I-J_1J_2-P_1M$ factors through $K$ and $\eps BJ_1=\pi vN_0$. Columns of $BK$ centralize the checks. Include all their translates in the local averages of Corollary~\ref{localflags}, adding misses to the hole list. Only original checks are measured. Extra conjugation invariances commute as superoperators even when their representatives fail to commute.
+
+\subsection{Finding many paths with small local usage}
+
+Use one prescribed fine vertex in each coarse cell. On a coarse edge transport all letters along a prescribed short fine path in the two cells. At each representative include every vertex relation. A \emph{conserved flow} on a coarse subgraph is an assignment of coefficients to these paths and relations with zero total $N_0$ boundary in the free vertex alphabet, on the vertices incident to retained edges.
+
+Split each Boltzmann factor of the auxiliary process at the cut into a positive constant equal to half its minimum and the remaining positive function. The choices, called the mask, are conditionally independent given the configuration and each deletion has probability at least $\eta>0$. A fine vertex is hidden if all energy terms using any original check changed by evaluating any $\pi v[\tau]$ there are deleted, with all primes included. This requires at most $b_*$ deletions. In each microscopic cell and a fixed surrounding stencil ask that every vertex needed have a hidden vertex within $Cb_0$. Choose the first success by a fixed order. At least $c b_0^2$ disjoint trials are possible per call, so failure costs at most $C b_0^2 e^{-c\eta^{b_*}b_0^2}$ using independent uniforms below the deletion floor. These uniforms bound failures only. Paths use the actual mask.
+
+Give each fine vertex $v_0$ a short path $\gamma_{v_0}$ to its chosen hidden vertex. For a fine step $e:v_0\to v_1$ use the corrected column
+\begin{equation}\label{corrected}
+ c_e(a)+c_{\gamma_{v_1}}(T_ea)-c_{\gamma_{v_0}}(a).
+\end{equation}
+Its two ends carry precisely the transported letters at the hidden vertices, with opposite signs. To prescribe a hidden source letter, start with its inverse transport. The physical word obtained by $BJ_1$ changes only hidden lists. Consecutive corrections telescope. Use a common sampled fine corner in each coarse cell, obtained from a uniform microscopic cell there, shared by all incident edges. The hidden endpoint need not be on the route. At this endpoint test every vertex relation as well. Take the clock tests of Section~\ref{boxes} on a fixed collar covering the possible words, including physical Clifford spread.
+
+\begin{lem}[Crossings and usage]\label{usage}
+For any fixed small $\xi>0$, choose $b_0,M,M'$ large, $\alpha$ small, then $r$ sufficiently large. Away from the forced collar an incident pair of cells admits a route between its sampled corners through usable microscopic cells except with probability at most
+$C\xi+O(1/r)+Ce^{-cr}$. Conditional on the geometry, clocks and mask before sampling corners, each microscopic site has probability at most $C(b_0)/r$ of use, counting failures as no use. Vertex tests have the same bounds.
+\end{lem}
+\begin{proof}
+Fix the amplitudes independently of clocks. Discard $u_i<5M$ and local guard failures by an unconditional union bound. For the crossing count we bound unusability by witnesses without conditioning on passing guards. Missing a recent ring or exceeding $M'$ costs arbitrarily little by Poisson tails at the stated choices. A violation of either overshoot test gives a forward chronological chain from a ring at least $M/2$ above its local height to a requested ring, at the relevant amplitude. By the Lipschitz bound, for $n$ steps all times lie in a specified interval of length at most $C\alpha(n+1)$ and this length is at least $M/2$. The ordered-time volume and bounded step choices cost at most
+\[
+ C(b_0)\frac{(C\Gamma\alpha(n+1))^{n+1}}{(n+1)!}
+                   \le C'(b_0)(C''\alpha)^n .
+\]
+Group lengths into radii $j$ comparable to $1+n/b_0$ in microscopic cells. Together with the independent deletion-floor witnesses this gives, for any preassigned $A_*>0$, failure witnesses in balls of radius $O(j)$ of probability at most $e^{-A_* j}$, independent on disjoint balls. Fixed-radius costs are made small first. On a torus one may discard chains reaching the guard length by \eqref{guard}. The witness events themselves use the unconditioned clocks.
+
+In a $w$ by $h$ rectangle, fewer than $(1-\xi)h$ vertex-disjoint usable left-right side crossings give a cut of fewer than that many usable vertices by unit vertex capacities. Delete the cut and unusable cells. Trace the right boundary of cells side-reachable from an added left column. The blocked neighbors give a top-bottom walk allowing diagonal steps. Simplify it to a simple walk. Its usable cells lie in the cut. Select disjoint witness balls greedily by decreasing radius on its unusable cells. Tripled balls cover them. Traverse the walk, jumping at the first covered cell to the last visit to one covering enlarged ball and continuing after it. No retained ball is used twice. Uncovered steps use distinct cut cells. If $J$ is the sum of retained radii, counting rows gives $h\le|\text{cut}|+CJ$, hence $J\ge c\xi h$. Encode the start, ordinary steps, interleaving, composition of $J$, and offsets to each center and exit. This costs at most $w C^{h+J}$ possibilities, since polynomial factors per radius are at most exponential. The disjoint witnesses cost $e^{-A_*J}$. Summing for large $A_*$ gives $Cw e^{-c\xi h}$. Interchange the axes for vertical crossings.
+
+Choose maximum-cardinality disjoint families with deterministic ties. Discard horizontal paths longer than $2w$ cells. There are at most $\xi h$ of these by the excess area budget, leaving coverage at least $(1-2\xi)wh$. The analogous vertical statement holds. Each half has at least a third of the area by alignment. The combined failure of the first corner to lie on a retained horizontal and the second on a retained vertical path costs at most $12\xi$. These paths meet by planar separation. Use the two portions to a deterministically chosen intersection. Each cell belongs to at most one path in each family, so the probability of using it is at most $(2w+2h)$ divided by the smaller half-area. Consecutive cells use fixed short fine paths. The fixed enlarged stencil changes only $C(b_0)$. A hidden vertex within $Cb_0$ of a uniform corner has usage at most $C(b_0)/r^2$, and the same membership test suffices.
+\end{proof}
+
+\subsection{One translation and the simultaneous flags}
+
+\begin{lem}[Conditional translation cost]\label{variation}
+Fix the measured block and an edge or vertex test outside the forced collar of misses. On availability let $p$ be the law of the net error in $B_i$ conditional on the moves off $B_i$ through the cut, clocks, heights, sampled corners and mask. Let $w$ be the routed physical shift. For each multiple $jw$ at this prime, charge the total variation between $p$ and its translate by $jw$, with unit cost for unavailability or route failure. The mean over all the conditioning data is at most
+\[
+       C\xi+O(1/r)+Ce^{-cr}+C(b_0,M,M',\alpha)\sqrt{\epsilon(r)} .
+\]
+\end{lem}
+\begin{proof}
+Conditional tables use realized moves, including holds, and do not freeze the uniforms used to generate them. Given clocks and initial values, likelihood is the product of local probabilities on the preceding moves. With an annulus wider than twice the stencil fixed, no factor sees both the interior and the far exterior. Mask factors have the same property. Only interior moves, exterior likelihoods reading the box and mask factors touching it enter the conditional table. The guards after \eqref{guard} localize this finite computation. We never condition on a later state-dependent observation.
+
+For the estimate refine the conditioning by revealing $B_i\setminus D_i$ at the common ideal of Lemma~\ref{entry}. Those values do not change during additions in $D_i$, and exterior moves off $B_i$ are exactly the common ones. The shift is supported strictly in $D_i$. Convexity bounds the original variation by the mean refined variation. Leave the added attempts in $D_i$ hidden. Before revealing the mask, let $g=\nu/\pi_D$ be the cut density in $D=D_i$ for this exterior. For mask $m$ put $\xi_m=\pi_D\Pr(m\mid e)$, including or summing out exterior-only factors. Then $\sum_m\xi_m=\pi_D$ and the unnormalized weights after revelation are $g\xi_m$. Multiplication by the mask probability cancels the normalization in total variation.
+
+On a passing route each corrected column translation preserves $\xi_m$, since every affected term has been replaced by a constant. Denote its translation operators by $T_j$ and the average over their span by $Q$. For any $w'$ in the span,
+\begin{align*}
+ \|(I-T_{w'})g\|_{1,\xi_m}
+ &\le 2\|g\|_{1,\xi_m}^{1/2}\|(I-T_{w'})\sqrt g\|_{2,\xi_m}\\
+ &\le 4\|g\|_{1,\xi_m}^{1/2}\|(I-Q)\sqrt g\|_{2,\xi_m},\\
+ \|(I-Q)f\|_{2,\xi_m}^2
+ &\le [4\sin^2(\pi/b)]^{-1}\sum_j\|(I-T_j)f\|_{2,\xi_m}^2 ,
+\end{align*}
+where $b=p_{\rm prime}^a$ denotes the common exponent of the primary labels. The last inequality follows by simultaneous character decomposition. Each nontrivial character detects a column, even with several orbits. Sum by Cauchy--Schwarz using $\sum_m\|g\|_{1,\xi_m}=1$.
+
+For each mask average the squared sum over corner choices before dropping restrictions on the mask. Lemma~\ref{usage} costs $C(b_0)/r$ for each location and there are boundedly many candidate words there. Keep clock usability and bound the sum of the restricted weights by $\pi_D$. Telescope a word in that full weight, with bounded distortion for its bounded prefixes. For a one-site shift at $x$ compare $\sqrt g$ with the constant on its fiber $\sqrt{\nu_{-x}/\pi_{D,-x}}$. The squared distance is $\mathcal H_x$ and translation costs a bounded factor by the conditional floor. Consequently the squared sum costs at most $C(b_0)r^{-1}\sum_{x\ {\rm usable}}\mathcal H_x$. Equation~\eqref{gradient}, averaging the outer values and then Lemma~\ref{entry} give $C r^{-2}\E D_i^0\le C\epsilon(r)$. Jensen's inequality and the exceptional probabilities in Lemma~\ref{usage} give the result.
+\end{proof}
+
+\begin{lem}[Finite dependence]\label{dominate}
+Indicators of probability at most $a^{D+1}$ with dependency graph of degree $D$ are covered by independent indicators of probability $2a$, for $0<a<1/4$. Independence here is from the joint family of nonneighbors.
+\end{lem}
+\begin{proof}
+We adapt the product domination argument of Liggett, Schonmann and Stacey \cite[Section~1]{lss}. Take the union at each site with an independent coin of probability $a$. Induct on the number of other specified outcomes to bound each augmented conditional probability between $a$ and $2a$. Condition first on the nonneighbors. The original probability is unchanged. The at most $D$ neighbor conditions have joint conditional probability at least $a^D$ by exposing them in turn with the shorter bounds, also for zeros since $1-2a\ge a$. If none is specified use independence directly. Thus the original event has conditional probability at most $a$, and the fresh coin adds at most $a$. Sequential sampling by common uniforms proves domination.
+\end{proof}
+
+\begin{thm}[Simultaneous loop averages]\label{loopflags}
+Fix an arbitrarily small positive bad-edge density. At a fixed coarse mesh and time, uniformly for large sides and all missed sets, the scalar channel on the invariant domain is a mixture with independent edge flags of that density, together with forced failures in a bounded coarse collar of misses. Each branch preserves the domain, is covariant under check-centralizing Paulis, and absorbs at its input the twirl by the physical $BJ_1$ images of all conserved flows on the surviving prescribed grid.
+\end{thm}
+\begin{proof}
+Use Lemma~\ref{front} with both intervals. For one available test with proposed shift $w$ of exponent dividing $b$ define $h(e)=\min_{0\le j<b}p(e+jw)$. At net $e$ succeed with probability $h(e)/p(e)$ on its support. On success for exponent $j$ redraw the interior history conditional on the same frozen data and net $e+jw$. One may keep the history at zero exponent. On failure do nothing. Every fixed exponent preserves the entire history law after averaging the success and resampling seeds. Indeed outgoing mass $h(e)$ equals incoming mass $h(e-jw)$ and the split is constant within each net. The deficit is at most $\sum_{j=1}^{b-1}\operatorname{TV}(p,p(\cdot+jw))$. On unavailability do nothing and count a failure. Every changed attempt in an available box was in $I_c$, so the front Weyl changes by exactly the prescribed increment up to phase.
+
+Color all tests, including all primes, edge letters and vertex relations, with disjoint enlarged read and write regions within each color. Use independent uniform exponents and independent success and conditional-draw seeds, including for unused tests. Run in color order. Draw a directed edge from each earlier test to each later test whose read set it can affect. Both degree and depth are bounded in coarse units. For each test $j$ let $A_j$ consist of $j$ and all its ancestors. Declare $i$ unsafe if some $j$ equal to $i$ or descended from $i$ fails for \emph{any} assignment of the exponents on $A_j$. Compute this with the initial history and all non-exponent seeds fixed. The number of choices is bounded. For any fixed assignment extend it to all preceding exponents. The pretest history has the original law by fixed-exponent preservation. Thus a union bound costs only a fixed multiple of Lemma~\ref{variation}, without conditioning on earlier successes.
+
+Only a basic collar of misses disables actual tests. Force failures for guarantees on a second larger collar so no descendant required by an unforced guarantee is disabled by proximity to misses. Add a local clock guard for the whole finite computation of each guarantee with an outer margin. On guard failure declare it unsafe without reading histories. Otherwise the predecessor and successor traces of Section~\ref{boxes} generate all required initial moves and mask arguments from the local independent seeds at fixed $z$. Updates under every counterfactual setting use only the indicated conditional tables. This enlarged guard does not recursively require other guarantees' guards. Its extra cost is $Ce^{-cr}$. Flag an edge if any letter test or either endpoint's vertex tests are unsafe. The resulting unforced indicators have a dependency graph of degree fixed before $r$ is chosen.
+
+The dependence degree is uniform in $z$. Apply Lemma~\ref{dominate} at fixed $z$. Choose the desired cover probability first, then $\xi,b_0,M,M',\alpha,r$ in that order to meet the lemma's bound. Sample the cover conditionally on those indicators and $z$, independently of the actual exponents. Its marginal is the same product law for every $z$ after independent supplementation to the target density. Add dummy coins on forced edges. With these data fixed every guaranteed exponent affects no other success decision, since every possibly affected later test succeeds under every relevant setting. Its own increment is prescribed by the fixed mask and geometry. Therefore the front net is the sum of the guaranteed exponents times their shifts plus a function of the other exponents. Indeed, take two exponent assignments agreeing off the guaranteed tests. At every affected later test the same prescribed shift is added for the same exponent, even when the redrawn histories differ. Thus only changes of guaranteed exponents contribute to the difference of final nets. Averaging uniform exponents gives uniform translation on the generated subgroup.
+
+For a prescribed flow transport the endpoint coefficients along connectors to the sampled corners and then the hidden vertices. On a lifted two-cell rectangle the alternative route and the prescribed path with connectors have the same transported ends. After trivializing the local permutations their difference is a cycle filled by squares letter by letter. Moving a vertex relation differs by a sum of one-edge transports of that relation with the corresponding endpoint relations. Connector contributions cancel by free-alphabet conservation, including the vertex columns. The hidden corrections in \eqref{corrected} use the same connector for every incidence. This argument lifts across a seam before filling and imposes no global triviality of the permutations. Each elementary difference lies in $\ker N_0$, so its $J_1$ image is in $\im K$. There are finitely many elementary types and fixed Laurent expressions. Enlarge the collar once to avoid every missed $BK$ in those expressions. Thus the alternative and prescribed actions agree on the invariant domain.
+
+More explicitly, for flags $F$ of common probability $p_F>0$, and resampled history $h'$, use
+\[
+ \Phi^F(\rho)=p_F^{-1}\sum_z\E_z\!
+ \left[1_{\{\text{flags}=F\}}\mathcal R
+   (W_{h'|I_c}\Pi_z\rho\Pi_z W_{h'|I_c}^\dagger)\right].
+\]
+This is completely positive and trace preserving by the common flag probability. The unflagged channel is \eqref{frontlaw} by preservation for each fixed exponent. The measured projections and front conjugations preserve the extra invariances, since $BK$ centralizes the original checks and Weyl conjugations commute with one another. The remainder also preserves these commutations. A conserved flow centralizes the checks by \eqref{comparisonmaps}, so its average moves from the front output to the input through the Weyls and the pinching. Covariance follows by the same commutations.
+\end{proof}
+

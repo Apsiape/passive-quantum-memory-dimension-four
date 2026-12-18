@@ -1,0 +1,34 @@
+\section{A memory attaining the bound}\label{layers}
+
+We give the low-temperature argument for the four-dimensional toric memory in the experiment of Section~\ref{intro}. It follows the topological memory construction \cite{dklp} and the stability of dressed observables proved by Alicki, Horodecki, Horodecki and Horodecki \cite{ahhh}. The point here is to keep the material marginal exactly Gibbs and to bound the error on the entire register after stacking.
+
+\subsection{A stationary ensemble of short loops}
+
+Put one qubit on every face of the periodic four-dimensional cubical complex. Use an $X$ star at each edge and a $Z$ boundary at each cube, with energy $(I-S)/2$ for check $S$. All chains in this section have binary coefficients. Commutation follows from $\partial_2\partial_3=0$. The violated stars form a 1-boundary on the primal lattice and the violated cube checks a 1-boundary on the dual lattice. Indeed the allowed signs annihilate all check relations, so they belong to the images of the transposed check maps. Face $Z$ and $X$ errors realize these two images independently. Pauli translation gives the same dimension for every allowed joint eigenspace. In corrected coordinates there are six logical qubits since the second Betti number of the four-torus is $\binom42=6$. A coordinate 2-torus and a complementary dual 2-torus intersecting once already give one logical pair.
+
+It follows that the two Gibbs defect sets are independent. Each has the law of an even subgraph $s$ with weight proportional to $e^{-\beta|s|}$, conditioned on zero total homology. Let $\mathcal G$ be the syndromes for which every component in both graphs has fewer than $L/100$ edges.
+
+\begin{lem}\label{peierls}
+For all sufficiently large fixed $\beta$, the Gibbs syndrome law $\mu$ satisfies $\mu(\mathcal G^c)\le C e^{-aL}$ with $a>0$.
+\end{lem}
+\begin{proof}
+In the unconditioned even-subgraph law, deleting a specified connected component of $r$ edges maps its occurrence injectively to even subgraphs. The probability is at most $e^{-\beta r}$. There are at most $C L^4 C_1^r$ connected edge sets of that size, by choosing a vertex and a walk of length $2r$ traversing every edge of the doubled graph. Nonzero homology requires a component of at least $L$ edges. Summing the geometric tail for $\beta>\log C_1$ shows that conditioning on zero homology costs at most a factor two for large $L$. Sum again from $L/100$ and include both graphs, absorbing the polynomial factor by reducing the exponent.
+\end{proof}
+
+\subsection{Correction along a trajectory}
+
+For each short component choose once and for all a filling by faces in a box around the component. Starting at an incident vertex, the component lifts into a box of radius at most its edge count. Its lifted cycles close since none winds, and the box is contractible. The filling depends only on that component. Use the product of the corresponding primal and dual corrections, denoted $C_s$, to identify a good syndrome subspace with the code space. For a bad syndrome use any correction.
+
+Consider a single face error between good syndromes $s,s'$. In either affected graph only components meeting the face boundary at a vertex can change. Identical component fillings cancel. All remaining old and new fillings and the face fit in a common contractible box, for instance of radius $3L/100+4$ at large $L$. Their sum is a closed 2-chain since the two syndrome boundaries differ by the boundary of the face. In this box it is a 3-boundary, hence a stabilizer on the code space. The argument applies on both graphs for a $Y$ error, up to an irrelevant phase. Thus $C_{s'} P C_s^\dagger$ acts as a scalar on the code space for every such Pauli step $P$. Corrected logical information is constant on every path inside $\mathcal G$.
+
+To encode, sample $s$ from $\mu$, write in the code space with unused logical qubits maximally mixed, and apply $C_s^\dagger$. For half a maximally entangled input, averaging away the reference leaves the normalized identity in each syndrome subspace with its Gibbs weight. The marginal is exactly $\gamma$. The reader measures the syndrome, applies its correction and extracts the register.
+
+Use independent normalized $X,Y,Z$ directions on every face with Metropolis rates as in \eqref{generator}, and take $\mathcal R_*=0$. In a definite syndrome the energy and the no-jump attenuation are scalar. Each allowed frequency-resolved jump is a scalar times the face Pauli there, since the initial and final energies are fixed by the syndrome and the face. The syndrome therefore follows a classical continuous-time chain independent of the logical state. Its law is stationary by the Gibbs initialization and balance. Its total rate is at most $CL^4$.
+
+The stationary flux into $\mathcal G^c$ equals the outgoing flux, at most $CL^4\mu(\mathcal G^c)$. Count the probability of starting outside $\mathcal G$ and the expected number of later entries. By Lemma~\ref{peierls} the failure probability is at most
+\begin{equation}\label{failure}
+ C(1+tL^4)e^{-aL}.
+\end{equation}
+On every remaining trajectory the recovered channel is the identity, also on an entangled input.
+
+In $d\ge4$ place a copy in the first four coordinate directions at each of the $L^{d-4}$ positions in the other directions. The check pool and scalar bath still have fixed local data. Encode one qubit per layer. A union bound gives total error at most $CL^{d-4}(1+tL^4)e^{-aL}$. This tends to zero uniformly for $t\le e^{a'L}$ with $0<a'<a$. The success event protects the entire register, so its probability lower bounds $F_K(t)$ for $K=2^{L^{d-4}}$. The same argument protects all six logical qubits per layer. This completes Theorem~\ref{b}.

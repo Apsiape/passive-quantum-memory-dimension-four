@@ -1,0 +1,130 @@
+\section{One variable distance in a periodic list}\label{program}
+
+We prove Theorem~\ref{g} in four dimensions. The controller below produces a field of one sign if a finite computation exists. In its absence the field on the torus is exponentially small. A spin selects which of two copies carries each cube check. In one phase the stars and cubes protect a qubit together. In the other phase the two kinds act on separate qubits and have a product eigenbasis.
+
+\begin{thm}[Uniform specification and separation]\label{separation}
+Fix $1/2<f_*<1$ rational and a rational $\beta_*>0$. There is a computable family of periodic lists of unsigned real Hermitian qubit Paulis, each with energy $g(I-P)$ for the same positive integer $g$. Only a displacement $n$ varies. For each involution the penalty $g(I-P)$ is $2g(I-\Pi_1(P))$. For each fixed finite $\beta\ge\beta_*$ under the scalar bath the following hold on all sufficiently large sides.
+\begin{enumerate}[label=(\roman*)]
+\item If the program never accepts, one thermal writer and one reader attain $F>f_*$ throughout $[0,e^{cL}]$ for some $c>0$.
+\item If it accepts, there is an integer $k$ such that $F(t)\le1/2+o(1)$ uniformly in all writers, readers and $t\ge L^k$.
+\end{enumerate}
+The alphabet, number of patterns, arities, incidence and strengths are fixed before choosing the program. The time exponents and size cutoffs may depend on the program and temperature.
+\end{thm}
+
+\subsection{The reward and the physical checks}
+
+Use a classical spin $s_x=\pm1$ and binary classical registers in each cell, read as $Z$ signs. Put two qubits $A,B$ on each face, assigned to its base cell. Use the fixed commuting list $X_e^A,Z_c^A,Z_c^B$ of stars and cubes of Section~\ref{layers}. Each row $i$ has a box $C_i$ of cells at maximum distance at most two from its anchor. Let $h_i$ indicate that all its spins agree. On a plus box take both kinds of row on $A$. On a minus box use stars on $A$ and cubes on $B$. Denote the chosen row by $S_i(s)$, with an arbitrary choice when disabled. The base reward is
+\begin{equation}\label{reward}
+ \mathcal U=\sum_x q_x+\sum_{\langle x,y\rangle}1_{s_x=s_y}
+      +\sum_i h_i(s)(I+S_i(s))/2 .
+\end{equation}
+The second sum counts each nearest-neighbor bond once. The local signs $q_x$ are specified below. Use $m$ independent copies with $1-3\cdot2^{-m}/4>f_*$. All estimates allow contact on a whole cell.
+
+\begin{lem}[Positive penalties]\label{compile}
+An integer $M$ independent of $n$ and private pairs of qubits suffice to realize the Gibbs marginal proportional to $e^{\theta\mathcal U}$, where
+\[
+           \theta=M\operatorname{arctanh}(\tanh^3(\beta g)).
+\]
+\end{lem}
+\begin{proof}
+Expand each sign test $1_{u=z}$ as $(1+zu)/2$ before translating, separating the two homogeneous cases. On clearing denominators write $M\mathcal U$ up to a constant as a sum of Pauli monomials with coefficients of either sign $\epsilon T$, $\epsilon=\pm1$, with repetitions. Each uses at most one data row. For each occurrence allocate a fresh pair at the anchor and use three checks
+\[
+  \epsilon=+1:\quad ZI,\ IZ,\ ZZ\,T,\qquad
+  \epsilon=-1:\quad XX,\ ZZ,\ YY\,T .
+\]
+They commute including across pairs, and $(XX)(ZZ)=-YY$. All three strings are real matrices. The first two signs $a,b'$ have rank-one joint sectors, and the third is $\epsilon ab'T$. With $v=\beta g$ the partial trace up to a constant gives
+\[
+ \sum_{a,b'=\pm1}e^{v(a+b'+\epsilon ab'T)}
+       =4\cosh^3 v\,(1+\epsilon T\tanh^3 v).
+\]
+Multiplication proves the formula. The effective strength satisfies
+\[
+ \operatorname{arctanh}(\tanh^3 v)=\frac12\log\frac{e^{4v}+3}{3e^{2v}+e^{-2v}}\ge v-\log 2 .
+\]
+Take $\beta_*g\ge10^6+2$ or increase this fixed choice for the bounded-degree variants below.
+\end{proof}
+
+The negative phase is essential to the implementation. For instance, conflicting monomials can be retained separately, as the two constant-in-selector contributions of opposite sign involving a private bit. Multiplying their triples yields $-I$. This compilation specifies a marginal only. We will work with the physical dynamics in both directions.
+
+\subsection{A complete finite tile rule}\label{tiles}
+
+We specify the machine as well as the colors. This avoids a choice of universal table in reproducing the reduction. In the first two coordinate directions use horizontal tape space and upward time. Let $n=8u$ for a positive program integer $u$. All other coordinates index independent planes.
+
+\paragraph{Program convention.}
+Read $u$ from the low bit, with zero padding forever. A record has three opcode bits, least significant first, followed by $1^a0\,1^b0$. Addresses start at zero. Opcodes 0 and 1 stop with that bit. Codes $2,3,4,5$ push respectively $0,1$ on the left stack and $0,1$ on the right stack, then go to $a$. Codes 6 and 7 pop the left and right stack respectively and jump to $a$ on zero, $b$ on one. A stack is an integer with top at the low bit and zero tail. Start at record zero with empty stacks. Acceptance means output 1. For the main reduction a halt of the simulated machine is compiled to output 1.
+
+These operations simulate a binary tape with the current square atop the right stack and its left neighbor atop the left stack. Pop to read, push the written bit on the left for a right move, or push it back on the right and transfer the popped left bit to the right for a left move. Branch addresses encode finite control. Fixed binary blocks with the blank encoded by zeros simulate any finite tape alphabet. Finite input can be written by preliminary instructions. Thus acceptance is computably enumerable complete and its complement is co-halting-complete. Both output bits will also be used in Section~\ref{stability}.
+
+\paragraph{Counter table.}
+Number eight tracks $0,\ldots,7$ with registers $P,C,I,L',R',A',B',T$ respectively. The two primed registers $A',B'$ are unused. Initially $P=u$ and all others vanish. The elementary instructions are increment and jump, test zero and jump (otherwise decrement and take the other jump), and stop with specified output. Here are the full loop conventions defining the finite control.
+\begin{enumerate}
+\item Transfer drains one register into another, by a zero test with decrement and one increment per success. Clear uses only the decrement loop. Push bit $b$ drains the stack into empty $T$ with two increments per success, transfers $T$ back and increments once more for $b=1$. Pop repeatedly attempts two decrements, incrementing $T$ after each complete pair. Failure on the first or second test records bit zero or one in the control. Transfer $T$ back and take that branch.
+\item At dispatch clear $C$, drain $P$ incrementing both $C,T$ on each success, and restore $P$ from $T$. While a decrement of $I$ succeeds, skip a record by three pops of $C$ and two loops popping through the next zero. At zero index pop three bits into the control in order and execute the corresponding operation.
+\item For a push or a zero pop read $a$ into the now empty $I$ by popping $C$ and incrementing $I$ for each one until zero. For a one pop skip that field through its zero and read $b$ the same way. Return to dispatch. Halts have no further instruction.
+\end{enumerate}
+Jumps need no extra instruction. Unroll the eight opcode choices as a binary tree, with distinct copies of each transfer loop at its call site. These conventions give the 152 instructions in the finite table.
+
+\paragraph{Tape update.}
+A column of index $i$ counted from zero carries tag $j=i$ for $i<8$, otherwise $j=8+(i\bmod8)$. Write $j^+=j+1$ except $15^+=8$. Register $r$ occupies the columns $j\bmod8=r$ in unary, ones followed by zeros. A letter carries a bit and optionally a head. The following head states are indexed by instruction $k$.
+\begin{itemize}
+\item Return $b_k$ moves left without writing until $j=0$, where it stays, entering seek $s_k$ or remaining at $b_k$ for a stop.
+\item Seek $s_k$ moves right without writing until the first zero on the requested track. Increment writes one there and stays in the return state of the successor. A decrement test with $j<8$ stays at zero and enters the zero successor's return state. Otherwise it moves left in erase $e_k$.
+\item Erase $e_k$ moves left to the next column on that track. It requires a one there, erases it and stays in the return state of the nonzero successor.
+\end{itemize}
+Only decrement tests have erase states and stops have no seek state. There are 383 head values including absence. No head may leave the rectangle.
+
+\paragraph{Colors and tiles.}
+The following Cartesian rules specify every tile, with no default transitions. Use a distinct blank on exposed sides (no port). A tile has column status $c\in\{\mathrm L,\mathrm M,\mathrm R\}$ and row status $v\in\{\mathrm B,\mathrm M,\mathrm T\}$. The west, east, south, north sides are blank exactly at left, right, bottom, top respectively. A nonblank horizontal bond carries
+\[
+ (v,\ \text{ordered column pair},\ \text{tag at right},\
+              \text{scan bit},\ \text{head message}),
+\]
+and a vertical one carries $(c,\text{ordered row pair},\text{letter above the bond})$. Allowed column pairs are LM, MM, MR, and row pairs BM, MM, MT. Each tile uses its own status on its side of each pair. Tag zero means left, tag one has predecessor L, all other positive tags have predecessor M. On an east bond write $j^+$. Match colors by equality. Use zero for absent messages and for the scan off the bottom row.
+\begin{enumerate}
+\item At the bottom, start with scan zero and require final scan one. Before the change, write bit $1_{j\bmod8=0}$ and keep scan zero. The change $0\to1$ is allowed exactly at tag 8, writes zero and marks the delimiter. After it, write zeros. Only the first column carries a head, $b_{\rm start}$. That column is a start mark. At all other heights read the current letter from the south.
+\item Below the top, a head applies the tape update. A stay writes the next head above. A move writes no head above and puts the next head on the traversed horizontal edge, positive for right and negative for left. All other messages are zero. A headless site copies its bit, taking no head with zero messages or receiving exactly one head, positive from the west or negative from the east, and writing it above. No other message patterns occur. At the top all messages vanish and only the leftmost head is tested, requiring the return state of stop 1 (stop 0 for the other output).
+\item Use a separate bond from each site to the site $n$ steps east. Its outgoing port is occupied precisely at a start and its incoming port precisely at a delimiter. Require equality of occupancies, including across different rectangles.
+\end{enumerate}
+
+A picture assigns one tile to each of a set of occupied sites. Every occupied port must have an equal partner across its bond, and unused sites carry no ports. Connectivity uses matched nonblank bonds, including the long ones. The messages implement the nearest-neighbor triple rule. Treat each blank side as a sentinel that cannot send or receive. Given three successive letters, the two neighbors determine incoming moves and the center determines outgoing moves. At a head the rule forbids any incoming move, and at an empty head position it forbids two. Thus the center update is exactly the one read from this triple, with the shared messages fixed by the moving head. Encoding unary input on every eighth site changes only the computable choice of the distance.
+
+\begin{lem}[Finite pictures and specification constants]\label{pictures}
+A finite matched plane picture containing a start exists exactly on acceptance. A connected picture of size $k$ on the torus with $2k(n+1)<L$ lifts to the plane. All local tables and their arities are independent of the running time and of $n$ except for the position of one bond endpoint.
+\end{lem}
+\begin{proof}
+Follow nonblank ordinary bonds from the start. Finiteness forces a right end and then a top. The two copied statuses force whole identical intervals in the successive rows. Choose the leftmost start on a marked row of the component including the long bonds. Its delimiter needs a supplying start on that row. No earlier one is available, and a later one before the delimiter would interrupt its own bottom run. Thus the delimiter is exactly $n$ columns from the start. The track convention initializes $P=u$. Starting with one head, the message rule gives the unique successor at each step. The top forces the specified output. Conversely any accepting computation fits with enough blank tape and height, and its one extra bond joins the prescribed sites. A spanning tree lifts a small torus picture consistently because every additional edge closes a walk of displacement strictly less than $L$ in each coordinate. The table uses only the displayed finite cases. The lifting cutoff, unlike the table size, depends on $n$.
+\end{proof}
+
+\subsection{A field detectable inside a finite box}
+
+Store at each tail an independent sign for every possible nonblank color on each positive ordinary bond and one sign for the long bond. At each site add a private sign and a selector with $D$ equiprobable values, $D$ the least power of two greater than $10^8(d_T+1)$ for $d_T$ tiles. Here independence and fairness refer to counting measure before weighting. Assign one selector value to each tile, leaving the rest unused. Let $q_x$ be the product of the signs for the selected tile's occupied ports. For an unused selector or a start at a plus spin use the private sign instead.
+
+Explicitly, begin with the private sign and for each tile add its selector indicator times (port product minus private sign), also multiplying by $1_{s_x=-}$ at a start. This is the factored table used in Lemma~\ref{compile}. With $d_T=435\,686$, $\log_2 D=46$ and $M=2^{626}$ suffices, since a homogeneous row uses $5^4$ spin tests and one data test. A block $\epsilon \prod_{i=1}^b1_{u_i=z_i}T$ gives for every subset $A$ exactly $M2^{-b}$ occurrences of $T\prod_{i\in A}u_i$ with sign $\epsilon\prod_{i\in A}z_i$, ignoring constants. This is an effective finite list even though expanding it in memory would be costly.
+
+\begin{lem}[Controller odds]\label{field}
+Normalize the controller trace by the counting volume and $(\cosh\theta)^{\#\text{sites}}$, writing $W(s)$ for the result. On the torus for a nonaccepting program it is a spin-independent factor times $1+O(Ne^{-c_n L})$, uniformly in $s$. On acceptance, for some $h>0$,
+\begin{equation}\label{odds}
+             W(s_x=-)/W(s_x=+)\ge e^h .
+\end{equation}
+This holds for all other spins on large tori and sufficiently deep in a finite box with \emph{arbitrary} crossing signs fixed. Without acceptance the absolute log odds in such interiors tend uniformly to zero with depth.
+\end{lem}
+\begin{proof}
+Expand $e^{\theta q_x}/\cosh\theta=1+q_x\tanh\theta$. Summation kills private signs and unpaired colors. Connected components of matched ports have disjoint sites, may abut along blanks, and have activity
+\[
+          z_C=(\tanh\theta/D)^{|C|}
+                 \prod_{x\text{ a start in }C}1_{s_x=-}.
+\]
+In a box fix all crossing signs, including those stored inside, before summing the other variables. Ports leaving the box then contribute their fixed signs. Use only internal matched ports for connectivity. The same absolute bound holds, although these boundary activities can be negative.
+
+At most $(100(d_T+1))^k$ colored connected sets of size $k$ meet a fixed site by a doubled tree walk on a graph of degree at most six. On a torus without acceptance every marked component has size at least $L/(2(n+1))$ by Lemma~\ref{pictures}. Dropping mutual exclusions for these objects bounds their relative contribution by $\exp(O(Ne^{-c_n L}))-1$. With acceptance let $B$ be a fixed accepting rectangle rooted at $x$. In the positive gas, the sum of activities meeting $B$ is at most $|B|$. The plus partition sum is at most $e^{|B|}$ times that avoiding $B$. At minus, adjoining $B$ to each avoiding family adds distinct terms. The ratio is at least $1+\delta_B$ for
+$\delta_B=e^{-|B|}(\tanh\theta/D)^{|B|}$. This also holds when all configurations using outgoing boundary ports are deleted, provided $B$ fits.
+
+To control signed boundary terms multiply activities by $\zeta^{|C|}$ and denote the sum on sites $U$ by $Z(U)$, retaining the original port rules at holes. For $y\in U$,
+\[
+ R_y(U)=\frac{Z(U)}{Z(U\setminus\{y\})}
+  =1+\sum_{C\subset U:\ y\in C}\zeta^{|C|}z_C
+             \frac{Z(U\setminus C)}{Z(U\setminus\{y\})}.
+\]
+The last ratio is a product of inverse removal ratios in a fixed order. For $|\zeta|\le2$, induction gives $|R_y-1|<1/4$ by the walk bound with extra factor $4^{|C|}$. Hence the logarithm from zero is analytic and bounded by one there. The coefficient of degree $j$ reaches only distance $j$ in the bond graph. Indeed following a component of size $k$ consumes $k$ powers, and inversion and the logarithm preserve this locality. Removing $x$ erases the dependence on its spin, so log odds are differences of two such logarithms. Deleting boundary objects changes no coefficients through degree $j$ at depth greater than $(j+2)(n+1)$. Cauchy's estimate bounds the tail at one by $O(2^{-j})$. The positive interior gas has either zero log odds or the preceding lower bound. Choose $j$ first, obtaining $h=\frac12\log(1+\delta_B)$ in the second case. No part of the finite specification requires knowing that depth.
+\end{proof}
+

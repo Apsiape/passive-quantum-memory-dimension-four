@@ -1,0 +1,173 @@
+\section{A uniform comparison from two length scales}\label{comparison}
+
+We prove \eqref{comp}. Throughout this section a word means a sequence of onsite Pauli moves. Its \emph{peak} is the largest number of pool checks whose outcomes differ from their initial values at any prefix. We first work before conjugation by $V$. The reference factor stays in all weights, and constants denoted by $C$ may increase between estimates.
+
+\subsection{A positive expansion, tested one eigenvector at a time}\label{expansion}
+
+Split each term of the Gibbs weight as in missing-interaction expansions \cite{hastings,sy},
+\[
+ e^{-\beta h_a}=s_a I+(e^{-\beta h_a}-s_a I),
+ \qquad s_a=\half e^{-\beta\lambda_{\max}(h_a)} .
+\]
+Both terms are strictly positive. Multiply out with the original normalization and reference factor, writing $\tau=\sum_M\tau_M$ in these coordinates. A mask $M$ lists the indices at which the scalar was chosen. We call these terms deleted in that summand. This is an identity for the weight. The physical generator never changes.
+
+For each joint check eigenvector $\xi$, the relative scalar weights define independent choices over term indices. The probability of deleting $a$ is
+\[
+ s_a e^{\beta h_a(\xi)}\in[\eta,1/2],\qquad
+ \eta=\half e^{-\beta J_*},\qquad J_*=\sup_a\osc(h_a).
+\]
+If a mask event $\mathcal A$ has probability at most $u$ under every one of these product laws, simultaneous diagonalization gives
+\begin{equation}\label{order}
+ \sum_{M\in\mathcal A}\tau_M\le u\tau .
+\end{equation}
+We may trace this order inequality against any positive operator, including one that is off-diagonal in the check basis. Syndromes sampled from the Gibbs state need not be independent.
+
+For a basis element $e$ of a free cover $\pi:F\to J$ at one prime let $c_e=\pi e$. Its evaluation on the check types is a fixed finite pattern. Call a translate of that pattern \emph{hidden} if every term using an affected check is deleted. The required indices lie in a ball of fixed radius, and there are boundedly many. Hiding a pattern also hides all its scalar multiples. The goal is to realize $c_e$ by a physical word up to hidden translates, even when $c_e$ itself is outside $\eps P$.
+
+\subsection{Words with sparse syndromes}
+
+Multiply the annihilator $f$ in Lemma~\ref{ann} by a monomial and a unit so that its constant coefficient is one. Fix a label $v_e$ satisfying $\eps v_e=f c_e$. For $j\ge0$ put
+\begin{equation}\label{frobenius}
+ \phi_j=f^{p^{j+a-1}}=\phi_0(x_1^{p^j},\ldots,x_d^{p^j}),\qquad
+ u=[x^0]\phi_0,\quad g_j=u^{-1}\phi_j,\quad b_j=1-g_j .
+\end{equation}
+To see the equality, reduce $f^{p^j}$ modulo $p$ and use Frobenius substitution. If two elements agree modulo $p^r$, $r\ge1$, their $p$th powers agree modulo $p^{r+1}$ by the binomial theorem. Applying this $a-1$ times proves the formula over $k$. Since $u\equiv1\bmod p$, the normalization is valid. The support of $b_j$ is $p^j\mathcal V$ for one finite digit set $\mathcal V\subset\Z^d\setminus\{0\}$.
+
+\begin{lem}[Two-scale correction]\label{word}
+For $0\le i<j$ there is a word $r_e(i,j)$ of length at most $C e^{Cj}$ and peak at most $C(1+j)$ with
+\begin{equation}\label{residual}
+ \eps r_e(i,j)=(1-b_i b_j)c_e .
+\end{equation}
+Its residual pattern is supported on copies of $c_e$ at offsets $p^i v+p^j w$, $v,w\in\mathcal V$.
+\end{lem}
+\begin{proof}
+Set $v_{e,j}=u^{-1}f^{p^{j+a-1}-1}v_e$. It has syndrome $g_j c_e$ and obeys
+$v_{e,j+1}=(\phi_j)^{p-1}v_{e,j}$. Choose a fixed word for $v_{e,0}$. The recurrence uses a bounded list of translated words at the preceding level, with at most $p^a-1$ repetitions for a coefficient. Each completed child changes only a bounded number of checks by \eqref{frobenius}. During the next child the count is at most that child's peak plus the total left by the completed children. The peak therefore increases by at most a constant per level while the length grows by at most a fixed factor. This is the sparse growth mechanism in Haah's fractal operators \cite[Section~5]{modules}.
+
+Concatenate a word for $v_{e,i}$ and the bounded list of copies in $b_i v_{e,j}$. The syndrome identity is $g_i+b_i g_j=1-b_i b_j$. The same counts hold after wrapping, since identifying checks cannot increase the support of a pattern.
+\end{proof}
+
+For example over $\F_2$ with $f=1+x+y$ we have $b_j=x^{2^j}+y^{2^j}$. A one-scale correction leaves two copies of the original pattern. A pair leaves four, at offsets recording \emph{both} choices of scale. This increase from two copies to four makes it possible to try many more disjoint sets of terms.
+
+\subsection{Finding hidden translates}
+
+For $\mathcal V=\varnothing$ use a fixed word realizing $c_e$. Otherwise choose $s\ge1$ so $P_*=p^s>2\max_{v\in\mathcal V}\|v\|_\infty+1$. Take $i=s\ell$, $j=sh$ and use all pairs
+\[
+ \ell_0\le\ell<h\le H_L,\qquad
+ H_L=\left\lfloor\log_{P_*}(L/C_0')\right\rfloor .
+\]
+For a given translated generator, all formal offsets $P_*^\ell v+P_*^h w$ are distinct, even across trials. Indeed, pad the two nonzero digits by zeros. At the least differing place there is a coordinate difference of nonzero magnitude below $P_*$. After dividing out the lower power of $P_*$ it cannot vanish modulo $P_*$. Distances in maximum norm are at least $P_*^{\ell_0}$. Choose $\ell_0$ so this exceeds twice the radius of a deletion neighborhood. Choose $C_0'$ so large that all displacements lie within $L/8$ of zero. For large $L$ the neighborhoods then remain disjoint on the torus.
+
+A pair succeeds if all terms required at its offsets are deleted. We may require deletions even at offsets whose coefficient vanishes. With at most $b_*$ required indices per pair, its success probability in every eigenvector law is at least $\zeta=\eta^{b_*}$. Try the pairs in order of $h$, then $\ell$, and select the first success. Independence for this one generator gives
+\begin{equation}\label{tail}
+ \Pr(\text{reach row }h)
+ \le(1-\zeta)^{\binom{h-\ell_0}{2}}\le C e^{-c_0\zeta h^2}
+ \qquad(\ell_0<h\le H_L+1),
+\end{equation}
+with fixed $c_0>0$. Reaching row $H_L+1$ means total failure.
+
+Call a mask good if every translated generator of every primary cover succeeds. Use the worst fixed constants over the finitely many types and primes. Since each $H_L$ grows as a positive multiple of $\log L$, a union bound over at most $C L^d$ translated generators gives
+\begin{equation}\label{good}
+ \Pr(\text{bad})\le C L^d e^{-c_1\zeta(\log L)^2}\le\half,
+ \qquad \sum_{M\ {\rm good}}\tau_M\ge\tau/2
+\end{equation}
+for $L\ge L_0$. The weight bound follows from \eqref{order}. No independence between generators or primes is needed. At a single scale the number of trials through level $h$ would be only linear. The resulting exponential decay need not dominate an exponential word cost at low temperature.
+
+\subsection{Generating the subgroup on one good mask}\label{moves}
+
+Fix a good $M$. Work at each prime on the original physical factors. Extend the selected words on translated basis elements of $F_L$ to a $k$-linear map $r_M:F_L\to P_L$. This uses the cell basis over $k$. The choices usually break translation symmetry. By construction $\pi_L u-\eps_L r_M(u)$ evaluates to zero on every check used by any retained term.
+
+Take a free cover $b_P:E\to P$ by the onsite shifts and clocks, and a lift $A_1:E\to F$ satisfying $\pi A_1=\eps b_P$. This avoids lifting a map out of a nonfree physical module. Recall $D_0:G\to F$ from Section~\ref{dual}. The moves are all translated basis columns of the two maps
+\begin{equation}\label{columns}
+ b_{P,L}-r_M A_{1,L}:E_L\to P_L,\qquad
+ r_M D_{0,L}:G_L\to P_L .
+\end{equation}
+
+\begin{lem}\label{span}
+Conjugation by any of these columns preserves $\tau_M$. Their additive span contains $W$.
+\end{lem}
+\begin{proof}
+The first assertion follows from the vanishing evaluations, $\pi A_1=\eps b_P$ and $\pi D_0=0$. Thus the corresponding Weyls preserve each retained term. For $w\in W$ at this prime, take $b_{P,L}z=w$. Then $\pi_L A_{1,L}z=0$, so $A_{1,L}z=D_{0,L}z'$ by right exactness. Hence
+\[
+ w=(b_{P,L}z-r_M A_{1,L}z)+r_M D_{0,L}z'.
+\]
+This proves the assertion prime by prime and therefore for the direct sum.
+\end{proof}
+
+The second list accounts for relations in the presentation. A physical syndrome can return to zero while the chosen representatives in $F_L$ differ by a relation. In the side-five toric example of Appendix~\ref{checks}, the first list alone misses up to 88 binary dimensions of $W$ modulo its span.
+
+Each column type uses a bounded number of calls at a fixed stencil of centers. Record the selected pairs in a tuple $\alpha$, and let $h(\alpha)$ be the largest row used, or zero for fixed words. Bounded repetitions implement coefficients. By Lemma~\ref{word} and the bounded final support of each call, the column has length at most $C e^{Ch}$ and peak at most $C(1+h)$ against the full pool. There are at most $C(1+h)^C$ tuples through height $h$. For a specified tuple at one column the event of its selection on a good mask has weight at most
+\begin{equation}\label{tuple}
+ C e^{-c_0\zeta h(\alpha)^2}\tau .
+\end{equation}
+Indeed one specified call reaches that row, so \eqref{tail} and \eqref{order} apply. This estimate does not sum over the other columns.
+
+\subsection{Summing the comparisons}
+
+Return to physical coordinates, conjugating the weights and words by $V$. Denote the column unitaries at cell $x$ and of type $b$ by $U_{x,b}(M)$. For a fixed good mask their conjugations are commuting unitaries on the operator space with inner product weighted by $\tau_M$. Commutation holds for the maps even if the corresponding Paulis commute only up to phase. Each simultaneous eigenspace carries a character of the column group. On it $\tw_W$ is exactly the identity if the character restricts trivially to $W$, and zero otherwise, by Lemma~\ref{span}. In the latter case at least one column has eigenvalue different from one. For common label exponent $m_*>1$ its distance from one is at least $2\sin(\pi/m_*)$. Trivial factors may be discarded.
+
+Right multiplication by a column is isometric for this weight. Resolving $Z$ in the simultaneous eigenspaces gives
+\begin{equation}\label{maskineq}
+ \|Z-\tw_W Z\|_{\tau_M}^2\le
+ \frac{1}{4\sin^2(\pi/m_*)}\sum_{x,b}\|[U_{x,b}(M),Z]\|_{\tau_M}^2 .
+\end{equation}
+This charges a nontrivial character once, independently of how many columns are needed to express a particular $w$.
+
+For fixed $x,b,\alpha$ write $U_{x,b,\alpha}$ for the resulting word. Sum \eqref{maskineq} over good masks. The same $\tw_W$ occurs on the left for all masks. On the right regroup separately for each $x,b$ by its tuple. The squared commutator for that tuple is a fixed positive test against the sum of the weights. By \eqref{good} and \eqref{tuple},
+\begin{equation}\label{regroup}
+ \half\|Z-\tw_W Z\|_\tau^2
+ \le C\sum_{x,b,\alpha}e^{-c_0\zeta h(\alpha)^2}
+                  \|[U_{x,b,\alpha},Z]\|_\tau^2 .
+\end{equation}
+Using the worst word on the torus before this regrouping would discard the probability that pays for a late choice.
+
+For a word $U=u_n\cdots u_1$, write $W_i=u_i\cdots u_1$, $W_0=I$. The product rule, left unitary invariance and the bound for right multiplication give
+\[
+ \|[U,Z]\|_\tau\le\sum_{i=1}^n
+ \|[u_i,Z]\|_\tau\,\|\tau^{-1/2}W_{i-1}\tau^{1/2}\|.
+\]
+If a prefix changes $B'$ checks, it conjugates $H$ to another function of the same commuting checks in the same basis. The norm of the difference is at most $CB'$ by bounded incidence. The prefix factor is therefore at most $e^{C\beta B'}$, by combining the two commuting exponentials.
+
+Each $u_i$ acts on a ball of fixed radius about its original site $y$. For every contraction $u$ on this ball,
+\begin{equation}\label{local}
+ \|[u,Z]\|_\tau^2\le C e^{C\beta}
+ \sum_{z\ {\rm near}\ y,\nu}\|[B_{z\nu},Z]\|_\tau^2 .
+\end{equation}
+Indeed expand in products of onsite basis elements. There are boundedly many products with bounded coefficients. Apply the product rule, bounding right multiplication by each factor $B$ by $\|\tau^{-1/2} B\tau^{1/2}\|$. Only commuting terms meeting its support enter the imaginary-time conjugation, bounding this norm by $C e^{C\beta}$. This reasoning also allows fixed Hermitian bath directions generating each onsite algebra by products of bounded length with bounded expansion coefficients, with the same rate condition on those directions.
+
+For fixed type and tuple choose the same formal word translated to every $x$ before applying $V$. At step $i$ its original site is $x$ plus a fixed displacement. Summing \eqref{local} over $x$ therefore counts each physical site only boundedly many times, even for spatially varying $V$. Including centers where the tuple was never selected only increases the bound. Cauchy--Schwarz in the steps, the squared length and the peak estimate yield
+\[
+ \sum_x\|[U_{x,b,\alpha},Z]\|_\tau^2
+ \le C e^{C(1+\beta)(1+h)}\calC_\tau(Z).
+\]
+The sum over sites has been used exactly once. Summing \eqref{regroup} over types and tuples proves \eqref{comp} for $L\ge L_0$.
+
+\subsection{Small tori and the size of the constants}\label{cost}
+
+For $L<L_0$ average directly over all $w\in W$. Jensen's inequality bounds the left side of \eqref{comp} by the average squared commutator, since these unitaries preserve $\tau$. Every label uses at most $CL^d$ onsite moves and changes at most $CL^d$ checks at any prefix. The same telescoping and \eqref{local} give a bound uniform in all allowed coefficients on these sizes. This completes Theorem~\ref{static}.
+
+For clarity, with fixed local data one may choose $L_0=\lceil\exp(C/\zeta)\rceil$ with $C$ sufficiently large in \eqref{good}. One possible majorant for $C_{\rm tw}$ is
+\begin{equation}\label{constants}
+ C\left[
+ e^{C(1+\beta)L_0^d}
+ +\sum_{h\ge0}(1+h)^C
+  \exp\!\bigl(C(1+\beta)(1+h)-c_0\zeta h^2\bigr)
+ \right],\qquad
+ \zeta=(e^{-\beta J_*}/2)^{b_*}.
+\end{equation}
+The series converges at every fixed $\beta$. Completing the square gives an upper bound $\exp(C'(1+\beta)^2/\zeta)$ for it. The small-volume term can already be triply exponential in $\beta$. The lifetime coefficient further includes $2 n_* e^{\beta\Omega}/\kappa$ from Proposition~\ref{recovery}. These are proof costs. They say little about physical crossover sizes or optimal temperature dependence.
+
+\begin{cor}[Uniformity under conditioning]\label{slices}
+Fix a periodic pool in $d\le3$ on its original factors. There is a single abelian algebra $\pauliAlg_L$ containing every pool check on that torus. For any family
+$H_p(y)=\sum_a h_a(y)$ of Hermitian local functions of the checks with common bounds on norm, range, list length and incidence, the Gibbs weights $\gamma_p(y)$ satisfy
+\begin{equation}\label{slicecomp}
+ \|Z-E_{\pauliAlg_L}Z\|_{\gamma_p(y)}^2
+ \le C_p\sum_{x,\nu}\|[B_{x\nu},Z]\|_{\gamma_p(y)}^2
+\end{equation}
+uniformly in $L$ and $y$. The parameter $y$ may specify different functions at every position.
+\end{cor}
+\begin{proof}
+Use $V=I$. The subgroup \eqref{virtual} depends only on the pool and $L$. It centralizes each check, so the range $\pauliAlg_L$ of its twirl contains every check. By \eqref{size} and Lemma~\ref{corner} this algebra is abelian. The twirl is its trace-preserving expectation, by Hilbert--Schmidt orthogonality.
+
+For clarity, all constants of \eqref{comp} can be chosen before $y$ is specified. The covers, words, offsets, stencils and peak bounds use only the pool. All deletion neighborhoods fit in a common ball by the range bound. Their term counts have a common upper bound by incidence. If $\|h_a(y)\|\le J$, take $\eta=e^{-2\beta J}/2$ for every eigenvector and every $y$. This fixes a common lower bound on $\zeta$ in \eqref{tail}, hence a common $L_0$ in \eqref{good}. A changed check affects at most a bounded number of terms, each by at most $2J$. This gives the same prefix and local bounds in the summation for all $y$. The translated \emph{words} used there need no translation symmetry of their weights. The small-torus bound and \eqref{constants} are therefore uniform too. Taking $K=1$ in \eqref{comp} proves \eqref{slicecomp}.
+\end{proof}
